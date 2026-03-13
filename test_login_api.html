@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login API Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f0f0f0; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        h1 { color: #333; }
+        .test { margin: 15px 0; padding: 15px; background: #f9f9f9; border-left: 4px solid #667eea; }
+        .btn { padding: 10px 20px; background: #667eea; color: white; border: none; cursor: pointer; border-radius: 5px; }
+        .btn:hover { background: #5567d8; }
+        .result { margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px; max-height: 400px; overflow-y: auto; }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        pre { background: #fff; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Login API Test</h1>
+        
+        <div class="test">
+            <h3>Test 1: Admin Login (admin@emptrack.com / admin123)</h3>
+            <button class="btn" onclick="testAdminLogin()">Test Admin Login</button>
+            <div id="result1" class="result"></div>
+        </div>
+
+        <div class="test">
+            <h3>Test 2: Employee Login (n02@gmail.com / n@0212)</h3>
+            <button class="btn" onclick="testEmployeeLogin()">Test Employee Login</button>
+            <div id="result2" class="result"></div>
+        </div>
+
+        <div class="test">
+            <h3>Test 3: Check API Response</h3>
+            <button class="btn" onclick="testAPIEndpoint()">Check API Endpoint</button>
+            <div id="result3" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        async function testAdminLogin() {
+            const result = document.getElementById('result1');
+            result.innerHTML = '<p>Testing...</p>';
+            
+            try {
+                const response = await fetch("backend/api/auth/login.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        username: "admin@emptrack.com",
+                        password: "admin123",
+                        role: ""
+                    })
+                });
+
+                const data = await response.json();
+                
+                result.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>' +
+                    '<p class="' + (data.success ? 'success' : 'error') + '">' +
+                    (data.success ? '✓ SUCCESS' : '✗ FAILED') + '</p>';
+            } catch (e) {
+                result.innerHTML = '<p class="error">ERROR: ' + e.message + '</p>' +
+                    '<p>Check browser console for details</p>';
+                console.error(e);
+            }
+        }
+
+        async function testEmployeeLogin() {
+            const result = document.getElementById('result2');
+            result.innerHTML = '<p>Testing...</p>';
+            
+            try {
+                const response = await fetch("backend/api/auth/login.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        username: "n02@gmail.com",
+                        password: "n@0212",
+                        role: "Employee"
+                    })
+                });
+
+                const data = await response.json();
+                
+                result.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>' +
+                    '<p class="' + (data.success ? 'success' : 'error') + '">' +
+                    (data.success ? '✓ SUCCESS' : '✗ FAILED') + '</p>';
+            } catch (e) {
+                result.innerHTML = '<p class="error">ERROR: ' + e.message + '</p>' +
+                    '<p>Check browser console for details</p>';
+                console.error(e);
+            }
+        }
+
+        async function testAPIEndpoint() {
+            const result = document.getElementById('result3');
+            result.innerHTML = '<p>Testing...</p>';
+            
+            try {
+                const response = await fetch("backend/api/auth/login.php");
+                
+                result.innerHTML = '<p>HTTP Status: ' + response.status + '</p>' +
+                    '<p>Content-Type: ' + response.headers.get('content-type') + '</p>' +
+                    '<p class="' + (response.status === 405 ? 'error' : 'success') + '">' +
+                    'Response received (' + response.statusText + ')' + '</p>';
+            } catch (e) {
+                result.innerHTML = '<p class="error">ERROR: ' + e.message + '</p>';
+                console.error(e);
+            }
+        }
+    </script>
+</body>
+</html>

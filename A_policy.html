@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Policy - Emp Track</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand: #2563eb;
+            --brand-light: #e0e7ff;
+            --bg: #f0f2f9;
+            --surface: #ffffff;
+            --border: #e4e7f0;
+            --text: #141928;
+            --muted: #7b82a0;
+            --green: #16a34a;
+            --green-bg: #d1fae5;
+            --orange: #ea8c1a;
+            --orange-bg: #fef3c7;
+            --red: #e03535;
+            --red-bg: #fee2e2;
+            --purple: #7c3aed;
+            --purple-bg: #ede9fe;
+            --sw: 230px;
+            --r: 13px;
+            --shadow: 0 1px 4px rgba(0, 0, 0, .06), 0 2px 12px rgba(0, 0, 0, .04);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 13.5px;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Header ─────────────────────────────── */
+        .header {
+            height: 68px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+
+        .h-logo {
+            width: var(--sw);
+            min-width: var(--sw);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-right: 20px;
+            border-right: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .logo-ring {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--brand-light);
+            border: 2px solid var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-text .app-name {
+            font-size: .92rem;
+            font-weight: 800;
+            color: var(--brand);
+            display: block;
+            line-height: 1.2;
+        }
+
+        .logo-text .app-tag {
+            font-size: .67rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .h-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: auto;
+        }
+
+        .h-user {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+            margin-left: 16px;
+            margin-right: 14px;
+        }
+
+        .h-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--brand-light);
+            border: 2px solid var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .h-avatar i {
+            font-size: 27px;
+            color: var(--brand);
+            margin-top: 6px;
+        }
+
+        .h-user .uid {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+
+        /* BODY */
+        .body-wrap {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* ── Sidebar ───────────────────────────────── */
+        .sidebar {
+            width: var(--sw);
+            min-width: var(--sw);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 18px 12px;
+            gap: 2px;
+            position: sticky;
+            top: 0;
+            height: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            color: var(--muted);
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .12s, color .12s;
+            font-size: 13.5px;
+            margin-bottom: 2px;
+        }
+
+        .nav-item i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--brand-light);
+            color: var(--brand);
+        }
+
+        .nav-item.active {
+            font-weight: 700;
+            position: relative;
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 18%;
+            bottom: 18%;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: var(--brand);
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            color: #fff;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+        }
+
+        .nav-badge.red {
+            background: var(--red);
+        }
+
+        .nav-badge.orange {
+            background: var(--orange);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* CONTENT */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        .page-title-row {
+            margin-bottom: 8px;
+        }
+
+        .page-title-row h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .page-title-row p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .policy-card {
+            background: var(--surface);
+            border-radius: var(--r);
+            border: 1px solid var(--border);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: transform .15s, box-shadow .15s;
+        }
+
+        .policy-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
+        }
+
+        .policy-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--brand);
+        }
+
+        .policy-content {
+            line-height: 1.6;
+            color: var(--text);
+            font-size: 13.5px;
+            white-space: pre-wrap;
+        }
+
+        .edit-btn {
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid var(--brand);
+            color: var(--brand);
+            background: #fff;
+            transition: .2s;
+        }
+
+        .edit-btn:hover {
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .last-updated {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 12px;
+            display: block;
+            font-style: italic;
+        }
+
+        .modal-content {
+            border-radius: var(--r);
+            border: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .textarea-custom {
+            border-radius: 10px;
+            font-size: 13.5px;
+            padding: 12px;
+            min-height: 160px;
+        }
+
+        .btn-save {
+            background: var(--brand);
+            color: #fff;
+            border-radius: 8px;
+            font-weight: 700;
+            padding: 8px 20px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="h-logo">
+            <div class="logo-ring">
+                <img src="public/logo.png" alt="EMP Logo" style="width:75px; margin-bottom:2px;">
+            </div>
+            <div class="logo-text">
+                <span class="app-name">Emp Track</span>
+                <span class="app-tag">Policy Center</span>
+            </div>
+        </div>
+        <div class="h-greeting">
+            <span class="g-label" id="greetLabel">Good Morning</span>
+            <span class="g-name" id="userNameHeader">Admin 👋</span>
+        </div>
+        <div class="h-actions">
+            <div class="h-user">
+                <div class="h-avatar" onclick="location.href='A_settings.html'">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <span class="uid" id="user_id_display">ID: ---</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="body-wrap">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div id="nav-container" style="display:contents">
+                <!-- Dynamic Nav -->
+            </div>
+            <div style="flex:1"></div>
+            <a class="nav-item" href="javascript:void(0)" onclick="handleLogout()"
+                style="margin-top:8px; background:var(--bg); border:1px solid var(--border);">
+                <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+                <span style="color:var(--red); font-weight:600;">Logout</span>
+            </a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="page-title-row">
+                <h2>Company Policy</h2>
+                <p>Official guidelines, rules, and procedures for all employees.</p>
+            </div>
+
+            <div id="policy-list">
+                <!-- Policies rendered here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal fade" id="editPolicyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form id="editPolicyForm">
+                    <input type="hidden" id="edit_section_id">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-800" id="edit_title">Edit Policy</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label class="form-label fw-700 mb-2">Policy Content</label>
+                        <textarea id="edit_content" class="form-control textarea-custom" required></textarea>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-light fw-700" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-save" id="saveBtn">Update Policy</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = 'backend/api';
+        let user = JSON.parse(localStorage.getItem('user') || '{}');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!user.id) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Set dynamic header info
+            if (document.getElementById('user_id_display')) {
+                document.getElementById('user_id_display').innerText = 'ID: ADM-' + String(user.id).padStart(3, '0');
+            }
+
+            // If the policy page is shared, handle greeting if it exists
+            const greetName = document.getElementById('userNameHeader');
+            if (greetName) {
+                greetName.textContent = (user.name || 'Admin') + ' 👋';
+            }
+
+            renderSidebar();
+            loadPolicies();
+        });
+
+        function renderSidebar() {
+            const nav = document.getElementById('nav-container');
+            const role = user.role;
+            let links = [];
+
+            if (role === 'Admin') {
+                links = [
+                    { icon: 'speedometer2', label: 'Dashboard', url: 'A_dashboard.html' },
+                    { icon: 'people', label: 'Employees', url: 'A_Employee.html' },
+                    { icon: 'calendar-event', label: 'Leave', url: 'A_leave.html' },
+                    { icon: 'cash-stack', label: 'Payroll', url: 'A_payroll.html' },
+                    { icon: 'bar-chart-line', label: 'Reports', url: 'A_reports.html' },
+                    { icon: 'book', label: 'Policy', url: 'A_policy.html', active: true },
+                    { icon: 'gear', label: 'Settings', url: 'A_settings.html' }
+                ];
+            } else if (role === 'HR/Manager') {
+                links = [
+                    { icon: 'speedometer2', label: 'Dashboard', url: 'HR_dashboard.html' },
+                    { icon: 'people', label: 'Team Members', url: 'HR_employee.html' },
+                    { icon: 'calendar-check', label: 'Attendance', url: 'HR_attendance.html' },
+                    { icon: 'cash-coin', label: 'Payroll Approvals', url: 'HR_payroll.html' },
+                    { icon: 'book', label: 'Company Policy', url: 'A_policy.html', active: true }
+                ];
+            } else {
+                links = [
+                    { icon: 'speedometer2', label: 'Quick Overview', url: 'E_dashboard.html' },
+                    { icon: 'calendar-week', label: 'Leave Manager', url: 'E_Leave.html' },
+                    { icon: 'list-check', label: 'My Tasks', url: 'E_Tasks.html' },
+                    { icon: 'book', label: 'Company Policy', url: 'A_policy.html', active: true }
+                ];
+            }
+
+            nav.innerHTML = links.map(link => `
+        <a href="${link.url}" class="nav-item ${link.active ? 'active' : ''}">
+          <i class="bi bi-${link.icon}"></i>
+          <span>${link.label}</span>
+        </a>
+      `).join('');
+        }
+
+        async function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                await fetch(`${API_BASE}/auth/logout.php`, { method: 'POST', credentials: 'include' });
+                localStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+
+        async function loadPolicies() {
+            const container = document.getElementById('policy-list');
+            container.innerHTML = '<div class="text-center p-5"><div class="spinner-border text-primary"></div></div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/policies/index.php`, { credentials: 'include' });
+                const result = await response.json();
+
+                if (result.success) {
+                    container.innerHTML = result.policies.map(p => `
+            <div class="policy-card">
+              <div class="policy-title">
+                ${p.title}
+                ${(user.role === 'Admin' || user.role === 'HR/Manager') ?
+                            `<button class="btn btn-outline-primary edit-btn" style="display:block" onclick="openEditModal('${p.section_id}', '${p.title}', \`${p.content.replace(/`/g, '\\`')}\`)">Edit</button>` : ''}
+              </div>
+              <div class="policy-content">${p.content}</div>
+              <span class="last-updated">Last modified: ${new Date(p.updated_at).toLocaleString()}</span>
+            </div>
+          `).join('');
+                }
+            } catch (err) {
+                container.innerHTML = `<div class="alert alert-danger">Error loading policies: ${err.message}</div>`;
+            }
+        }
+
+        function openEditModal(section_id, title, content) {
+            document.getElementById('edit_section_id').value = section_id;
+            document.getElementById('edit_title').innerText = `Edit: ${title}`;
+            document.getElementById('edit_content').value = content;
+            new bootstrap.Modal(document.getElementById('editPolicyModal')).show();
+        }
+
+        document.getElementById('editPolicyForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Updating...';
+
+            const data = {
+                section_id: document.getElementById('edit_section_id').value,
+                content: document.getElementById('edit_content').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/policies/index.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                    credentials: 'include'
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    bootstrap.Modal.getInstance(document.getElementById('editPolicyModal')).hide();
+                    loadPolicies();
+                } else {
+                    alert('Failed to update: ' + result.message);
+                }
+            } catch (err) {
+                alert('Error communicating with server.');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = 'Update Policy';
+            }
+        }
+    </script>
+</body>
+
+</html>

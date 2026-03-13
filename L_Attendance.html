@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leader - Attendance - EmpTrack</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ─────────────────────────────────────────
+   EMPTRACK DESIGN SYSTEM (Unified)
+───────────────────────────────────────── */
+    :root {
+      --brand: #4a55e0;
+      --brand-dark: #3540b8;
+      --brand-light: #eef0ff;
+      --bg: #f3f5fb;
+      --surface: #ffffff;
+      --border: #e6e9f2;
+      --text: #141928;
+      --muted: #7b82a0;
+      --green: #16a34a;
+      --blue: #2563eb;
+      --yellow: #d97706;
+      --red: #dc2626;
+      --green-bg: #f0fdf4;
+      --red-bg: #fef2f2;
+      --blue-bg: #eff6ff;
+      --sw: 220px;
+      --r: 14px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, .05);
+      --shadow-md: 0 8px 25px rgba(0, 0, 0, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ═════════ HEADER ═════════ */
+    .header {
+      height: 68px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .h-logo {
+      width: var(--sw);
+      min-width: var(--sw);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-right: 18px;
+      border-right: 1px solid var(--border);
+    }
+
+    .logo-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text .app-name {
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .logo-text .app-tag {
+      font-size: .68rem;
+      color: var(--muted);
+    }
+
+    .h-greeting .g-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .h-greeting .g-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .h-search {
+      flex: 1;
+      max-width: 340px;
+      position: relative;
+      margin-left: auto;
+    }
+
+    .h-search input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      outline: none;
+      transition: .18s;
+    }
+
+    .h-search input:focus {
+      background: #fff;
+      border-color: var(--brand);
+    }
+
+    .h-search i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .h-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .h-user .uid {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ═════════ LAYOUT ═════════ */
+    .body-wrap {
+      display: flex;
+      flex: 1;
+      overflow: hidden
+    }
+
+    .sidebar {
+      width: var(--sw);
+      min-width: var(--sw);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      gap: 4px;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      text-decoration: none;
+      transition: .17s;
+    }
+
+    .nav-item:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .nav-item.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--brand);
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 26px 40px;
+    }
+
+    /* ═════════ STATS CARDS ═════════ */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: var(--r);
+      box-shadow: var(--shadow-sm);
+      transition: .18s;
+      border: 1px solid var(--border);
+    }
+
+    .stat:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat h3 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .stat h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    /* ═════════ CONTENT GRID ═════════ */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    /* TABLE */
+    .table-box {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 12px 10px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:hover {
+      background: #fafbff;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .present {
+      background: #d1fae5;
+      color: var(--green)
+    }
+
+    .absent {
+      background: #fee2e2;
+      color: var(--red)
+    }
+
+    .leave {
+      background: #dbeafe;
+      color: var(--blue)
+    }
+
+    .holiday {
+      background: #fef3c7;
+      color: var(--yellow);
+    }
+
+    /* SIDE CARD */
+    .side-card {
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* CALENDAR */
+    .cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .cal-month {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cal-navs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .cnav {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 11px;
+      transition: all .14s;
+    }
+
+    .cnav:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+      border-color: #c7cbff;
+    }
+
+    .cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    .cal-table th {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+      letter-spacing: .5px;
+      text-transform: none;
+    }
+
+    .cal-table td {
+      font-size: 12px;
+      padding: 7px 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background .13s;
+      vertical-align: middle;
+    }
+
+    .cal-table td:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .cal-table td.today {
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 7px;
+    }
+
+    .cal-table td.selected {
+      border: 2px solid var(--brand) !important;
+      font-weight: 800;
+      box-shadow: 0 0 10px rgba(74, 85, 224, 0.3);
+    }
+
+    .cal-table td.empty {
+      color: transparent;
+      pointer-events: none;
+    }
+
+    .cal-table td.c-present {
+      background: var(--green-bg);
+      color: var(--green);
+      border-radius: 6px;
+    }
+
+    .cal-table td.c-absent {
+      background: var(--red-bg);
+      color: var(--red);
+      border-radius: 6px;
+    }
+
+    .cal-table td.c-leave {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-radius: 6px;
+    }
+
+    .cal-table td.c-holiday {
+      background: #fef3c7;
+      color: var(--yellow);
+      border-radius: 6px;
+    }
+
+    .cal-table td.disabled-date {
+      color: #cbd5e1;
+      cursor: not-allowed;
+      pointer-events: none;
+      opacity: 0.6;
+      background: transparent !important;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .leg-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:992px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr
+      }
+
+      .sidebar {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ HEADER ══════════════════════════ -->
+  <header class="header">
+
+    <div class="h-logo">
+      <div class="logo-ring">
+        <img src="public/logo.png" alt="EMP Logo" style="width:75px; margin-bottom:2px;">
+      </div>
+      <div class="logo-text">
+        <span class="app-name">EmpTrack</span><br>
+        <span class="app-tag">Task Manager</span>
+      </div>
+    </div>
+
+    <div class="h-greeting">
+      <span class="g-label" id="greetingLabel">Good Morning..</span><br>
+      <span class="g-name" id="userNameDisplay">User 👋</span>
+    </div>
+
+    <div class="h-search">
+      <i class="bi bi-search"></i>
+      <input type="text" id="searchInput" placeholder="Search attendance…">
+    </div>
+
+    <div class="h-user">
+      <div class="h-avatar" id="topAvatar">
+        <i class="bi bi-person-fill"></i>
+      </div>
+      <span class="uid" id="topUid">Role</span>
+    </div>
+
+  </header>
+
+  <!-- ═══ BODY ════════════════════════════ -->
+  <div class="body-wrap">
+
+    <aside class="sidebar">
+      <a class="nav-item" href="L_dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="nav-item" href="L_profile.html"><i class="bi bi-person"></i> Profile</a>
+      <a class="nav-item active" href="L_Attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
+      <a class="nav-item" href="L_tasks.html"><i class="bi bi-list-task"></i> Tasks</a>
+      <a class="nav-item" href="L_leave.html"><i class="bi bi-calendar-event"></i> Leave</a>
+      <a class="nav-item" href="L_Payroll.html"><i class="bi bi-cash-stack"></i> Payroll</a>
+      <a class="nav-item" href="L_policy.html"><i class="bi bi-book"></i> Policy</a>
+      <a class="nav-item" href="L_Settings.html"><i class="bi bi-gear"></i> Settings</a>
+      <div style="flex:1"></div>
+      <a class="nav-item" href="javascript:void(0)" onclick="handleLogout()"
+        style="margin-top:8px;background:var(--bg);border:1px solid var(--border);">
+        <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+        <span style="color:var(--red);font-weight:600;">Logout</span>
+      </a>
+    </aside>
+
+    <main class="content">
+
+      <!-- PAGE HEADER -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <div>
+          <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 5px;">Attendance</h1>
+          <p style="color: var(--muted); font-size: 14px;">Monitor team attendance and working status.</p>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats">
+        <div class="stat">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div
+              style="width:40px; height:40px; border-radius:10px; background:#e0f2fe; color:#0369a1; display:flex; align-items:center; justify-content:center; font-size:18px;">
+              <i class="bi bi-clock-history"></i>
+            </div>
+            <div>
+              <h3>Today's Status</h3>
+              <h2 id="todayStatus" style="font-size:1.2rem;">---</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div
+              style="width:40px; height:40px; border-radius:10px; background:var(--brand-light); color:var(--brand); display:flex; align-items:center; justify-content:center; font-size:18px;">
+              <i class="bi bi-calendar3"></i>
+            </div>
+            <div>
+              <h3>Present Days</h3>
+              <h2 id="statPresentDays" style="font-size:1.2rem;">0 Days</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div
+              style="width:40px; height:40px; border-radius:10px; background:#fff7ed; color:#ea580c; display:flex; align-items:center; justify-content:center; font-size:18px;">
+              <i class="bi bi-calendar-x"></i>
+            </div>
+            <div>
+              <h3>Absent Days</h3>
+              <h2 id="statAbsentDays" style="font-size:1.2rem;">0 Days</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div
+              style="width:40px; height:40px; border-radius:10px; background:var(--green-bg); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:18px;">
+              <i class="bi bi-graph-up-arrow"></i>
+            </div>
+            <div>
+              <h3>Total Hours</h3>
+              <h2 id="statTotalHrs" style="font-size:1.2rem;">0 hrs</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT GRID -->
+      <div class="content-grid">
+
+        <!-- ATTENDANCE TABLE -->
+        <div class="table-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h3 style="font-size: 16px; font-weight: 700; margin:0;">Attendance Records</h3>
+            <button id="resetFilterBtn" onclick="resetAttendanceFilter()"
+              style="display:none; padding:4px 12px; font-size:11px; border-radius:6px; border:1px solid var(--brand); background:var(--brand-light); color:var(--brand); font-weight:700; cursor:pointer;">View
+              All</button>
+          </div>
+          <table id="attendanceTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Day</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Total Hours</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTableBody">
+              <!-- Dynamic rows will be inserted here -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- CALENDAR SIDE CARD -->
+        <div class="side-card">
+          <div class="cal-head">
+            <span class="cal-month" id="calMonthYear">April 2025</span>
+            <div class="cal-navs">
+              <button class="cnav" id="prevMonth" onclick="changeMonth(-1)"><i class="bi bi-chevron-left"></i></button>
+              <button class="cnav" id="nextMonth" onclick="changeMonth(1)"><i class="bi bi-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <table class="cal-table">
+            <thead>
+              <tr>
+                <th>S</th>
+                <th>M</th>
+                <th>T</th>
+                <th>W</th>
+                <th>T</th>
+                <th>F</th>
+                <th>S</th>
+              </tr>
+            </thead>
+            <tbody id="calendarBody">
+              <!-- Calendar dates dynamically map here -->
+            </tbody>
+          </table>
+
+          <div class="legend">
+            <div class="leg-item">
+              <div class="leg-dot" style="background:var(--green)"></div> Present
+            </div>
+            <div class="leg-item">
+              <div class="leg-dot" style="background:var(--red)"></div> Absent
+            </div>
+            <div class="leg-item">
+              <div class="leg-dot" style="background:var(--blue)"></div> Leave
+            </div>
+            <div class="leg-item">
+              <div class="leg-dot" style="background:var(--yellow)"></div> Holiday
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Modal for Attendance Details -->
+  <div class="modal fade" id="attendanceModal" tabindex="-1" aria-labelledby="attendanceModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="attendanceModalLabel">Attendance Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="attendanceModalBody">
+          <!-- Content will be injected here -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ========================================
+    GREETING AUTO UPDATE & INIT
+    ======================================== */
+    function updateGreeting() {
+      let hour = new Date().getHours();
+      let greeting = "Good Morning";
+      if (hour >= 12 && hour < 17) greeting = "Good Afternoon";
+      else if (hour >= 17) greeting = "Good Evening";
+      document.getElementById("greetingLabel").innerText = greeting;
+    }
+
+    let currentMonth = new Date().getMonth();
+    let currentYear = new Date().getFullYear();
+    window.attendanceData = [];
+
+    async function fetchAttendanceStats() {
+      try {
+        const todayRes = await fetch('backend/api/attendance/index.php?action=today', { credentials: 'include' });
+        const todayData = await todayRes.json();
+        const statusEl = document.getElementById('todayStatus');
+
+        if (window.attendanceTimer) clearInterval(window.attendanceTimer);
+
+        if (todayData.success && todayData.attendance) {
+          const att = todayData.attendance;
+          if (att.check_in && !att.check_out) {
+            const updateTimer = () => {
+              const now = new Date();
+              const [h, m, s] = att.check_in.split(':');
+              const checkIn = new Date();
+              checkIn.setHours(h, m, s);
+              let diff = now - checkIn;
+              if (diff < 0) diff = 0;
+              const hh = Math.floor(diff / 3600000);
+              const mm = Math.floor((diff % 3600000) / 60000);
+              const ss = Math.floor((diff % 60000) / 1000);
+              statusEl.textContent = `${hh.toString().padStart(2, '0')}:${mm.toString().padStart(2, '0')}:${ss.toString().padStart(2, '0')}`;
+              statusEl.style.color = 'var(--brand)';
+            };
+            updateTimer();
+            window.attendanceTimer = setInterval(updateTimer, 1000);
+          } else if (att.check_out) {
+            statusEl.textContent = 'Checked Out';
+            statusEl.style.color = 'var(--muted)';
+          } else {
+            statusEl.textContent = att.status || 'Present';
+            statusEl.style.color = 'var(--green)';
+          }
+        } else {
+          statusEl.textContent = 'Not Marked';
+          statusEl.style.color = 'var(--red)';
+        }
+
+        const statsRes = await fetch('backend/api/attendance/index.php?action=stats', { credentials: 'include' });
+        const statsData = await statsRes.json();
+        if (statsData.success && statsData.stats) {
+          const s = statsData.stats;
+          if (s.present_days !== undefined) {
+            document.getElementById('statPresentDays').textContent = (s.present_days || 0) + ' Days';
+            document.getElementById('statAbsentDays').textContent = (s.absent_days || 0) + ' Days';
+            document.getElementById('statTotalHrs').textContent = (parseFloat(s.total_hours) || 0).toFixed(1) + ' hrs';
+          }
+        }
+      } catch (err) {
+        console.error('Error fetching stats:', err);
+      }
+    }
+
+    async function fetchAttendanceList() {
+      try {
+        const res = await fetch('backend/api/attendance/index.php?action=list&limit=100', { credentials: 'include' });
+        const data = await res.json();
+        if (data.success && data.records) {
+          window.attendanceData = data.records;
+          const tBody = document.getElementById('attendanceTableBody');
+          if (!tBody) return;
+          tBody.innerHTML = '';
+
+          let presentCnt = 0;
+          let absentCnt = 0;
+          let totalRecordsFiltered = 0;
+
+          data.records.forEach(rec => {
+            const tr = document.createElement('tr');
+            tr.setAttribute('data-date', rec.date);
+            const rawDate = new Date(rec.date);
+            const displayDate = rawDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            const displayDay = rawDate.toLocaleDateString('en-US', { weekday: 'long' });
+
+            totalRecordsFiltered++;
+            if (rec.status === 'Present') presentCnt++;
+            if (rec.status === 'Absent') absentCnt++;
+
+            const formatTime = (t) => {
+              if (!t || t === '00:00:00') return '---';
+              const parts = t.split(':');
+              const hr = parseInt(parts[0], 10);
+              const min = parts[1];
+              const ampm = hr >= 12 ? 'PM' : 'AM';
+              const hr12 = hr % 12 || 12;
+              return `${hr12}:${min} ${ampm}`;
+            };
+
+            const cIn = formatTime(rec.check_in);
+            const cOut = formatTime(rec.check_out);
+            const hrs = rec.work_hours > 0 ? parseFloat(rec.work_hours).toFixed(2) + ' Hrs' : '---';
+
+            let badgeClass = 'present';
+            let statusLabel = rec.status || 'Present';
+            const isWeekend = (rawDate.getDay() === 0 || rawDate.getDay() === 6);
+
+            if (rec.status === 'Absent') badgeClass = 'absent';
+            else if (rec.status === 'On Leave' || rec.status === 'Leave') badgeClass = 'leave';
+            else if (rec.status === 'Late') badgeClass = 'warning';
+
+            if (isWeekend && badgeClass !== 'leave') {
+              badgeClass = 'holiday';
+              statusLabel = 'Holiday';
+            }
+
+            tr.onclick = () => showAttendanceDetails(displayDate, displayDay, cIn, cOut, hrs, statusLabel);
+            const nameStr = rec.employee_name ? `<br><small style="color:var(--muted)">${rec.employee_name}</small>` : '';
+
+            tr.innerHTML = `
+              <td>${displayDate}${nameStr}</td>
+              <td>${displayDay}</td>
+              <td>${cIn}</td>
+              <td>${cOut}</td>
+              <td>${hrs}</td>
+              <td><span class="badge ${badgeClass}">${statusLabel}</span></td>
+            `;
+            tBody.appendChild(tr);
+          });
+
+          const qTotal = document.getElementById('quickTotalDays');
+          if (qTotal) qTotal.textContent = totalRecordsFiltered;
+          const qPresent = document.getElementById('quickPresent');
+          if (qPresent) qPresent.textContent = presentCnt;
+          const qAbsent = document.getElementById('quickAbsent');
+          if (qAbsent) qAbsent.textContent = absentCnt;
+
+          renderCalendar(currentMonth, currentYear);
+          updatePersonalStatsLocally();
+
+          if (data.records.length === 0) {
+            tBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">No records found.</td></tr>';
+          }
+        }
+      } catch (err) {
+        console.error('Error fetching list:', err);
+      }
+    }
+
+    function renderCalendar(month, year) {
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const calTitle = document.getElementById('calMonthYear');
+      if (calTitle) calTitle.textContent = `${monthNames[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const body = document.getElementById('calendarBody');
+      if (!body) return;
+      body.innerHTML = '';
+
+      const attMap = {};
+      (window.attendanceData || []).forEach(r => {
+        const d = new Date(r.date);
+        if (d.getMonth() === month && d.getFullYear() === year) {
+          attMap[d.getDate()] = r.status.toLowerCase();
+        }
+      });
+
+      let date = 1;
+      const today = new Date();
+      // YYYY-MM-DD string helper
+      const toYmd = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const todayStr = toYmd(today.getFullYear(), today.getMonth(), today.getDate());
+      const joinStr = window.fullUser && window.fullUser.join_date ? window.fullUser.join_date : null;
+
+      for (let i = 0; i < 6; i++) {
+        let row = document.createElement('tr');
+        let addedDate = false;
+        for (let j = 0; j < 7; j++) {
+          let cell = document.createElement('td');
+          if (i === 0 && j < firstDay) {
+            cell.classList.add('empty');
+            cell.textContent = '·';
+          } else if (date > daysInMonth) {
+            cell.classList.add('empty');
+            cell.textContent = '·';
+          } else {
+            cell.textContent = date;
+            const currentDay = date;
+            const m = month;
+            const y = year;
+            const curStr = toYmd(y, m, currentDay);
+
+            // Disable before Joining
+            if (joinStr && curStr < joinStr) {
+              cell.classList.add('disabled-date');
+            } else {
+              cell.onclick = () => filterTableByDate(currentDay, m, y);
+
+              const status = attMap[date];
+              const isWeekend = (j === 0 || j === 6); // 0=Sun, 6=Sat
+
+              if (isWeekend) {
+                cell.classList.add('c-holiday');
+              } else if (status) {
+                if (status === 'present' || status === 'late') cell.classList.add('c-present');
+                else if (status === 'absent') cell.classList.add('c-absent');
+                else if (status.includes('leave')) cell.classList.add('c-leave');
+              } else if (curStr < todayStr) {
+                // Auto-mark Absent for past days after joining with no record
+                cell.classList.add('c-absent');
+              }
+
+              if (curStr === todayStr) {
+                cell.classList.add('today');
+              }
+            }
+            date++;
+            addedDate = true;
+          }
+          row.appendChild(cell);
+        }
+        body.appendChild(row);
+        if (date > daysInMonth && !addedDate) break;
+      }
+    }
+
+    function updatePersonalStatsLocally() {
+      const records = window.attendanceData || [];
+      const now = new Date();
+      const currentM = now.getMonth();
+      const currentY = now.getFullYear();
+
+      const monthlyRecords = records.filter(r => {
+        const d = new Date(r.date);
+        return d.getMonth() === currentM && d.getFullYear() === currentY;
+      });
+
+      const present = monthlyRecords.filter(r => r.status === 'Present' || r.status === 'Late').length;
+      const absent = monthlyRecords.filter(r => r.status === 'Absent').length;
+      const hours = monthlyRecords.reduce((sum, r) => sum + (parseFloat(r.work_hours) || 0), 0);
+
+      const pDaysEl = document.getElementById('statPresentDays');
+      const aDaysEl = document.getElementById('statAbsentDays');
+      const tHrsEl = document.getElementById('statTotalHrs');
+
+      if (pDaysEl) pDaysEl.textContent = present + ' Days';
+      if (aDaysEl) aDaysEl.textContent = absent + ' Days';
+      if (tHrsEl) tHrsEl.textContent = hours.toFixed(1) + ' hrs';
+    }
+
+    function changeMonth(dir) {
+      currentMonth += dir;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      } else if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      renderCalendar(currentMonth, currentYear);
+    }
+
+    function resetAttendanceFilter() {
+      document.querySelectorAll('#attendanceTableBody tr').forEach(row => row.style.display = "");
+      document.querySelectorAll('.cal-table td').forEach(td => td.classList.remove('selected'));
+      const resetBtn = document.getElementById('resetFilterBtn');
+      if (resetBtn) resetBtn.style.display = "none";
+    }
+
+    function filterTableByDate(day, month, year) {
+      const selected = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      document.querySelectorAll('.cal-table td').forEach(td => td.classList.remove('selected'));
+      const cells = document.querySelectorAll('.cal-table td');
+      for (let cell of cells) {
+        if (cell.textContent == day && !cell.classList.contains('empty')) {
+          cell.classList.add('selected');
+          break;
+        }
+      }
+
+      const rows = document.querySelectorAll('#attendanceTableBody tr');
+      let found = false;
+      rows.forEach(row => {
+        if (row.getAttribute('data-date') === selected) {
+          row.style.display = "";
+          found = true;
+          row.style.background = "var(--brand-light)";
+          setTimeout(() => row.style.background = "", 2000);
+        } else {
+          row.style.display = "none";
+        }
+      });
+      const resetBtn = document.getElementById('resetFilterBtn');
+      if (resetBtn) resetBtn.style.display = "block";
+    }
+
+    function showStatDetails(statName) {
+      showToast('Stat Details', `Viewing ${statName} breakdown`, 'info');
+    }
+
+    function showAttendanceDetails(date, day, checkIn, checkOut, totalHours, status) {
+      const modalBody = document.getElementById('attendanceModalBody');
+      if (!modalBody) return;
+      modalBody.innerHTML = `
+        <h5 class="mb-3">${date}</h5>
+        <p><strong>Day:</strong> ${day}</p>
+        <p><strong>Check-In:</strong> ${checkIn}</p>
+        <p><strong>Check-Out:</strong> ${checkOut}</p>
+        <p><strong>Total Hours:</strong> ${totalHours}</p>
+        <p><strong>Status:</strong> <span class="badge ${status.toLowerCase()}">${status}</span></p>
+        <hr>
+        <p style="font-size: 12px; color: var(--muted);">Location: Office Building A</p>
+        <p style="font-size: 12px; color: var(--muted);">Department: Engineering</p>
+      `;
+      const modal = new bootstrap.Modal(document.getElementById('attendanceModal'));
+      modal.show();
+    }
+
+    function downloadReport() {
+      showToast('Download Report', 'Generating attendance report...', 'success');
+    }
+
+    function showToast(title, message, type = 'info') {
+      const toastContainer = document.getElementById('toastContainer');
+      if (!toastContainer) return;
+      const toastId = 'toast-' + Date.now();
+      const bgColor = type === 'success' ? 'bg-success' : type === 'warning' ? 'bg-warning' : 'bg-info';
+      const toastHTML = `
+        <div id="${toastId}" class="toast align-items-center text-white ${bgColor} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+          <div class="d-flex">
+            <div class="toast-body"><strong>${title}</strong><br>${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+        </div>
+      `;
+      toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+      const toastElement = document.getElementById(toastId);
+      const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+      toast.show();
+      toastElement.addEventListener('hidden.bs.toast', () => toastElement.remove());
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      updateGreeting();
+      setInterval(updateGreeting, 60000);
+
+      let user = {};
+      try {
+        const local = localStorage.getItem('user');
+        if (local) user = JSON.parse(local);
+      } catch (e) { }
+
+      try {
+        const sessRes = await fetch('backend/api/auth/session.php', { credentials: 'include' });
+        const sessData = await sessRes.json();
+        if (sessData.success && sessData.user) {
+          user = { ...user, ...sessData.user, ...(sessData.employee || {}) };
+          window.fullUser = user; // Store for join_date checks
+          try { localStorage.setItem('user', JSON.stringify(user)); } catch (e) { }
+        } else if (!user.id) {
+          window.location.href = 'login.html';
+          return;
+        }
+      } catch (err) {
+        console.error("Session fetch failed", err);
+      }
+
+      const userName = user.name || 'User';
+      const empId = user.user_id || user.id || '---';
+      const userNameEl = document.getElementById('userNameDisplay');
+      if (userNameEl) userNameEl.textContent = userName + ' 👋';
+      const topUidEl = document.getElementById('topUid');
+      if (topUidEl) topUidEl.textContent = 'ID: EMP-' + String(empId).padStart(3, '0');
+      const initials = userName.substring(0, 2).toUpperCase() || 'U';
+      const avatarEl = document.getElementById('topAvatar');
+      if (avatarEl) avatarEl.innerHTML = `<span style="font-weight: 800; font-size: 18px; color: var(--brand);">${initials}</span>`;
+
+      fetchAttendanceStats();
+      fetchAttendanceList();
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+          e.preventDefault();
+          const searchInput = document.getElementById('searchInput');
+          if (searchInput) searchInput.focus();
+        }
+        if (e.key === 'Escape') {
+          const searchInput = document.getElementById('searchInput');
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('keyup'));
+          }
+        }
+      });
+    });
+
+
+    /* ========================================
+    LOGOUT
+    ======================================== */
+    async function handleLogout() {
+      try {
+        const res = await fetch('backend/api/auth/logout.php', { method: 'POST', credentials: 'include' });
+        const data = await res.json();
+        if (data.success) {
+          localStorage.removeItem('user');
+          window.location.href = 'login.html';
+        }
+      } catch (err) {
+        localStorage.clear();
+        window.location.href = 'login.html';
+      }
+    }
+
+    console.log('=================================');
+    console.log('EmpTrack Attendance Page Loaded');
+    console.log('Date:', new Date().toLocaleString());
+    console.log('Bootstrap Version: 5.3.3');
+    console.log('=================================');
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks – Emp Track</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #4a55e0;
+      --brand-light: #eef0ff;
+      --bg: #f0f2f9;
+      --surface: #ffffff;
+      --border: #e4e7f0;
+      --text: #141928;
+      --muted: #7b82a0;
+      --green: #16a34a;
+      --green-bg: #d1fae5;
+      --orange: #d97706;
+      --orange-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --sw: 220px;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, .05), 0 2px 10px rgba(0, 0, 0, .04);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, .09);
+      --r: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    .header {
+      height: 68px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .h-logo {
+      width: var(--sw);
+      min-width: var(--sw);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 20px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .logo-ring {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-ring img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .logo-text .app-name {
+      font-size: .92rem;
+      font-weight: 800;
+      color: var(--brand);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .logo-text .app-tag {
+      font-size: .67rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      flex-shrink: 0;
+      padding-left: 16px;
+    }
+
+    .h-greeting .g-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting .g-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .h-search {
+      flex: 1;
+      max-width: 360px;
+      position: relative;
+      margin-left: auto;
+    }
+
+    .h-search i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .h-search input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .h-search input:focus {
+      background: #fff;
+      border-color: var(--brand);
+    }
+
+    .h-user {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .h-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .h-user .uid {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* LAYOUT */
+    .body-wrap {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: var(--sw);
+      min-width: var(--sw);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      gap: 2px;
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all .17s;
+      position: relative;
+      margin-bottom: 2px;
+    }
+
+    .nav-item i {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .nav-item.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--brand);
+    }
+
+    .content {
+      flex: 1;
+      padding: 22px 24px 40px;
+      overflow-y: auto;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* PAGE HEAD */
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      animation: fadeUp .3s ease both;
+    }
+
+    .page-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .page-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(74, 85, 224, .3);
+      transition: background .17s, transform .12s;
+    }
+
+    .btn-primary:hover {
+      background: #3540b8;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all .17s;
+    }
+
+    .btn-outline:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+      border-color: #c7cbff;
+    }
+
+    /* STAT CARDS */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 15px 17px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .18s, box-shadow .18s;
+      animation: fadeUp .35s ease both;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .s-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 4px;
+    }
+
+    .s-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* PANEL */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .panel-title i {
+      color: var(--brand);
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr {
+      background: #f8f9fd;
+      border-bottom: 2px solid var(--border);
+    }
+
+    th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #fafbff;
+    }
+
+    .empty-row td {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px;
+      font-size: 13px;
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .b-todo {
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    .b-todo::before {
+      background: var(--muted);
+    }
+
+    .b-progress,
+    .b-inprogress {
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    .b-progress::before,
+    .b-inprogress::before {
+      background: var(--blue);
+    }
+
+    .b-review {
+      background: var(--purple-bg);
+      color: var(--purple);
+    }
+
+    .b-review::before {
+      background: var(--purple);
+    }
+
+    .b-done,
+    .b-completed {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .b-done::before,
+    .b-completed::before {
+      background: var(--green);
+    }
+
+    .b-overdue {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .b-overdue::before {
+      background: var(--red);
+    }
+
+    .pr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pr-high {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .pr-medium {
+      background: var(--orange-bg);
+      color: var(--orange);
+    }
+
+    .pr-low {
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    /* ACTION BUTTONS */
+    .action-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .act-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      transition: all .15s;
+      flex-shrink: 0;
+    }
+
+    .act-btn:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+      border-color: #c7cbff;
+    }
+
+    .act-btn.del:hover {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: #fca5a5;
+    }
+
+    .btn-done-t {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1.5px solid #86efac;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .17s;
+      white-space: nowrap;
+    }
+
+    .btn-done-t:hover {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* EMP CELL */
+    .emp-cell {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .emp-av {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 1.5px solid #c7cbff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .emp-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .emp-dept {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* PROGRESS */
+    .prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prog-bg {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      min-width: 60px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 20px;
+      transition: width .3s;
+    }
+
+    .prog-pct {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* PILLS */
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 5px 13px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .pill:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+      border-color: #c7cbff;
+    }
+
+    .pill.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      border-color: var(--brand);
+    }
+
+    /* TASK TITLE */
+    .task-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .task-title.done-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* DUE DATE */
+    .due-date {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .due-date.overdue {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 25, 40, .35);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 26px 26px 20px;
+      width: 480px;
+      max-width: 95vw;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .15);
+      animation: fadeUp .25s ease both;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-title i {
+      color: var(--brand);
+    }
+
+    .m-form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .m-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .m-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .m-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    .m-input,
+    .m-select,
+    .m-textarea {
+      padding: 9px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+
+    .m-input:focus,
+    .m-select:focus,
+    .m-textarea:focus {
+      border-color: var(--brand);
+      background: #fff;
+    }
+
+    .m-textarea {
+      resize: none;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-cancel-m {
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .btn-cancel-m:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-submit-m {
+      padding: 9px 22px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(74, 85, 224, .25);
+    }
+
+    .btn-submit-m:hover {
+      background: #3540b8;
+    }
+
+    .btn-submit-m:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      padding: 13px 18px;
+      border-radius: 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .25s, transform .25s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.t-done {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1.5px solid #86efac;
+    }
+
+    .toast.t-assign {
+      background: var(--brand-light);
+      color: var(--brand);
+      border: 1.5px solid #c7cbff;
+    }
+
+    .toast.t-add {
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1.5px solid #c4b5fd;
+    }
+
+    .toast.t-err {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1.5px solid #fca5a5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="h-logo">
+      <div class="logo-ring">
+        <img src="public/logo.png" alt="EMP Logo" style="width:75px; margin-bottom:2px;">
+      </div>
+      <div class="logo-text">
+        <span class="app-name">EmpTrack</span>
+        <span class="app-tag">Team Manager</span>
+      </div>
+    </div>
+    <div class="h-greeting">
+      <span class="g-label" id="greetLabel">Good Morning</span>
+      <span class="g-name" id="greetName">User 👋</span>
+    </div>
+    <div class="h-search">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Search tasks…" id="searchInput" oninput="filterSearch()">
+    </div>
+    <div class="h-user">
+      <div class="h-avatar" id="topAvatar"><i class="bi bi-person-fill"></i></div>
+      <span class="uid" id="topUid">ID: ---</span>
+    </div>
+  </header>
+
+  <div class="body-wrap">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a class="nav-item" href="L_dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="nav-item" href="L_profile.html"><i class="bi bi-person"></i> Profile</a>
+      <a class="nav-item" href="L_Attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
+      <a class="nav-item active" href="L_tasks.html"><i class="bi bi-list-task"></i> Tasks</a>
+      <a class="nav-item" href="L_leave.html"><i class="bi bi-calendar-event"></i> Leave</a>
+      <a class="nav-item" href="L_payroll.html"><i class="bi bi-cash-stack"></i> Payroll</a>
+      <a class="nav-item" href="L_policy.html"><i class="bi bi-book"></i> Policy</a>
+      <a class="nav-item" href="L_Settings.html"><i class="bi bi-gear"></i> Settings</a>
+      <div style="flex:1"></div>
+      <a class="nav-item" href="login.html" style="margin-top:8px;background:var(--bg);border:1px solid var(--border);">
+        <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+        <span style="color:var(--red);font-weight:600;">Logout</span>
+      </a>
+    </aside>
+
+    <main class="content">
+      <!-- Page Head -->
+      <div class="page-head">
+        <div>
+          <div class="page-title">Task Management</div>
+          <div class="page-sub">Track your tasks and manage your team's workload</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-primary" onclick="openAddModal()"><i class="bi bi-plus-lg"></i> New Task</button>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--brand-light);color:var(--brand)"><i
+              class="bi bi-list-check"></i></div>
+          <div>
+            <div class="s-label">My Tasks</div>
+            <div class="s-val" id="statMyTotal">—</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--blue-bg);color:var(--blue)"><i class="bi bi-arrow-repeat"></i>
+          </div>
+          <div>
+            <div class="s-label">In Progress</div>
+            <div class="s-val" id="statInProgress">—</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--green-bg);color:var(--green)"><i
+              class="bi bi-check-circle"></i></div>
+          <div>
+            <div class="s-label">Completed</div>
+            <div class="s-val" id="statCompleted">—</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--orange-bg);color:var(--orange)"><i class="bi bi-people"></i>
+          </div>
+          <div>
+            <div class="s-label">Team Tasks</div>
+            <div class="s-val" id="statTeamTotal">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY TASKS -->
+      <div class="panel" style="animation:fadeUp .35s .08s ease both;">
+        <div class="panel-head">
+          <span class="panel-title"><i class="bi bi-person-check"></i> My Tasks</span>
+          <div class="pill-row">
+            <button class="pill active" onclick="filterMy(this,'all')">All</button>
+            <button class="pill" onclick="filterMy(this,'Pending')">To Do</button>
+            <button class="pill" onclick="filterMy(this,'In Progress')">In Progress</button>
+            <button class="pill" onclick="filterMy(this,'Completed')">Done</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Priority</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="myTaskBody">
+            <tr class="empty-row">
+              <td colspan="6">Loading tasks…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TEAM TASKS -->
+      <div class="panel" style="animation:fadeUp .35s .14s ease both;">
+        <div class="panel-head">
+          <span class="panel-title"><i class="bi bi-people"></i> Team Tasks</span>
+          <div class="pill-row">
+            <button class="pill active" onclick="filterTeam(this,'all')">All</button>
+            <button class="pill" onclick="filterTeam(this,'Pending')">To Do</button>
+            <button class="pill" onclick="filterTeam(this,'In Progress')">In Progress</button>
+            <button class="pill" onclick="filterTeam(this,'In Review')">In Review</button>
+            <button class="pill" onclick="filterTeam(this,'Completed')">Done</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Assigned To</th>
+              <th>Task</th>
+              <th>Priority</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th style="text-align:center">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="teamTaskBody">
+            <tr class="empty-row">
+              <td colspan="7">Loading team tasks…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- ADD TASK MODAL -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal-box">
+      <div class="modal-title"><i class="bi bi-plus-circle"></i> New Task (For Me)</div>
+      <div class="m-form">
+        <div class="m-group">
+          <label class="m-label">Task Title *</label>
+          <input class="m-input" type="text" id="addTitle" placeholder="Enter task name…">
+        </div>
+        <div class="m-group">
+          <label class="m-label">Description</label>
+          <textarea class="m-textarea" rows="2" id="addDesc" placeholder="Brief description…"></textarea>
+        </div>
+        <div class="m-row">
+          <div class="m-group">
+            <label class="m-label">Priority</label>
+            <select class="m-select" id="addPriority">
+              <option>High</option>
+              <option selected>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+          <div class="m-group">
+            <label class="m-label">Due Date</label>
+            <input class="m-input" type="date" id="addDue">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="openAssignModal()"><i class="bi bi-person-plus"></i> Assign Task</button>
+        <button class="btn-cancel-m" onclick="closeAddModal()">Cancel</button>
+        <button class="btn-submit-m" id="addSubmitBtn" onclick="submitAddTask()"><i class="bi bi-plus-lg"></i> Add
+          Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSIGN TASK MODAL -->
+  <div class="modal-overlay" id="assignModal">
+    <div class="modal-box">
+      <div class="modal-title"><i class="bi bi-person-plus"></i> Assign Task to Team Member</div>
+      <div class="m-form">
+        <div class="m-group">
+          <label class="m-label">Task Title *</label>
+          <input class="m-input" type="text" id="asTitle" placeholder="Enter task name…">
+        </div>
+        <div class="m-group">
+          <label class="m-label">Assign To *</label>
+          <select class="m-select" id="asAssignee">
+            <option value="">Loading employees…</option>
+          </select>
+        </div>
+        <div class="m-row">
+          <div class="m-group">
+            <label class="m-label">Priority</label>
+            <select class="m-select" id="asPriority">
+              <option>High</option>
+              <option selected>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+          <div class="m-group">
+            <label class="m-label">Due Date</label>
+            <input class="m-input" type="date" id="asDue">
+          </div>
+        </div>
+        <div class="m-group">
+          <label class="m-label">Description</label>
+          <textarea class="m-textarea" rows="2" id="asDesc" placeholder="Task details…"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel-m" onclick="closeAssignModal()">Cancel</button>
+        <button class="btn-submit-m" id="asSubmitBtn" onclick="submitAssignTask()"><i class="bi bi-send"></i> Assign
+          Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT TASK MODAL -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-box">
+      <div class="modal-title"><i class="bi bi-pencil-square"></i> Edit Task</div>
+      <div class="m-form">
+        <input type="hidden" id="editTaskId">
+        <div class="m-group">
+          <label class="m-label">Task Title *</label>
+          <input class="m-input" type="text" id="editTitle" placeholder="Task title…">
+        </div>
+        <div class="m-group">
+          <label class="m-label">Description</label>
+          <textarea class="m-textarea" rows="2" id="editDesc"></textarea>
+        </div>
+        <div class="m-row">
+          <div class="m-group">
+            <label class="m-label">Priority</label>
+            <select class="m-select" id="editPriority">
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+          <div class="m-group">
+            <label class="m-label">Due Date</label>
+            <input class="m-input" type="date" id="editDue">
+          </div>
+        </div>
+        <div class="m-group">
+          <label class="m-label">Status</label>
+          <select class="m-select" id="editStatus">
+            <option value="Pending">Pending (To Do)</option>
+            <option value="In Progress">In Progress</option>
+            <option value="In Review">In Review</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel-m" onclick="closeEditModal()">Cancel</button>
+        <button class="btn-submit-m" id="editSubmitBtn" onclick="submitEditTask()"><i class="bi bi-check-lg"></i> Save
+          Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"><i class="bi" id="toastIcon"></i><span id="toastMsg"></span></div>
+
+  <script>
+    // ── GLOBALS ──────────────────────────────────────────────────────
+    let allMyTasks = [];
+    let allTeamTasks = [];
+    let currentUser = {};
+
+    // ── INIT ──────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', async () => {
+      updateGreeting();
+      setInterval(updateGreeting, 60000);
+
+      // Load user from session
+      try {
+        let local = {};
+        try { local = JSON.parse(localStorage.getItem('user')) || {}; } catch (e) { }
+        const sess = await fetch('backend/api/auth/session.php', { credentials: 'include' });
+        const sd = await sess.json();
+        if (sd.success && sd.user) {
+          currentUser = { ...local, ...sd.user, ...(sd.employee || {}) };
+          try { localStorage.setItem('user', JSON.stringify(currentUser)); } catch (e) { }
+        } else if (!local.id) {
+          window.location.href = 'login.html'; return;
+        } else {
+          currentUser = local;
+        }
+      } catch (e) {
+        const local = JSON.parse(localStorage.getItem('user'));
+        if (!local) { window.location.href = 'login.html'; return; }
+        currentUser = local;
+      }
+
+      // Update header
+      const name = currentUser.name || 'User';
+      const empId = currentUser.id || '---';
+      document.getElementById('greetName').textContent = name + ' 👋';
+      document.getElementById('topUid').textContent = 'ID: EMP-' + String(empId).padStart(3, '0');
+      const initials = name.substring(0, 2).toUpperCase();
+      document.getElementById('topAvatar').innerHTML = `<span style="font-weight:800;font-size:16px;color:var(--brand)">${initials}</span>`;
+
+      // Fetch data
+      await fetchAllTasks();
+      await loadEmployeeList();
+    });
+
+    function updateGreeting() {
+      const h = new Date().getHours();
+      const g = h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening';
+      document.getElementById('greetLabel').textContent = g;
+    }
+
+    // ── FETCH TASKS ───────────────────────────────────────────────────
+    async function fetchAllTasks() {
+      try {
+        // My tasks: assigned to me
+        const myRes = await fetch('backend/api/tasks/index.php?action=my', { credentials: 'include' });
+        const myData = await myRes.json();
+        if (myData.success) allMyTasks = myData.tasks || [];
+
+        // Team tasks: all tasks (Task Manager sees all)
+        const teamRes = await fetch('backend/api/tasks/index.php?action=list', { credentials: 'include' });
+        const teamData = await teamRes.json();
+        if (teamData.success) {
+          // Team tasks = all tasks NOT assigned to me (or created by me for others)
+          allTeamTasks = (teamData.tasks || []).filter(t => t.assigned_to != currentUser.id);
+        }
+
+        renderMyTasks(allMyTasks, 'all');
+        renderTeamTasks(allTeamTasks, 'all');
+        updateStats();
+      } catch (e) {
+        console.error('Fetch tasks error:', e);
+      }
+    }
+
+    // ── STATS ─────────────────────────────────────────────────────────
+    function updateStats() {
+      const allTasks = [...allMyTasks, ...allTeamTasks];
+
+      const myTotal = allMyTasks.length;
+      const teamTotal = allTeamTasks.length;
+
+      // Count In Progress and Completed across ALL tasks (my + team)
+      const inProgress = allTasks.filter(t => t.status === 'In Progress').length;
+      const completed = allTasks.filter(t => t.status === 'Completed').length;
+
+      document.getElementById('statMyTotal').textContent = myTotal;
+      document.getElementById('statInProgress').textContent = inProgress;
+      document.getElementById('statCompleted').textContent = completed;
+      document.getElementById('statTeamTotal').textContent = teamTotal;
+    }
+
+    // ── RENDER MY TASKS ───────────────────────────────────────────────
+    function renderMyTasks(tasks, filter) {
+      const tbody = document.getElementById('myTaskBody');
+      const filtered = filter === 'all' ? tasks : tasks.filter(t => t.status === filter);
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="6">No tasks found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(t => {
+        const isDone = t.status === 'Completed';
+        const due = t.due_date ? formatDate(t.due_date) : '—';
+        const isOverdue = t.due_date && new Date(t.due_date) < new Date() && !isDone;
+        return `<tr data-id="${t.id}" data-status="${t.status}">
+        <td>
+          <div class="task-title ${isDone ? 'done-text' : ''}">${esc(t.title)}</div>
+          <div class="task-desc">${esc(t.description || '')}</div>
+        </td>
+        <td><span class="pr-chip pr-${(t.priority || 'medium').toLowerCase()}">${t.priority || 'Medium'}</span></td>
+        <td><span class="due-date ${isOverdue ? 'overdue' : ''}">${isOverdue ? '<i class="bi bi-exclamation-circle"></i> ' : ''}${due}</span></td>
+        <td>${statusBadge(t.status)}</td>
+        <td>
+          <div class="action-cell">
+            ${!isDone ? `<button class="btn-done-t" onclick="markTaskDone(${t.id}, 'my')"><i class="bi bi-check-lg"></i> Done</button>` : ''}
+            <button class="act-btn" onclick="openEditModal(${t.id})" title="Edit"><i class="bi bi-pencil"></i></button>
+            <button class="act-btn del" onclick="deleteTask(${t.id})" title="Delete"><i class="bi bi-trash"></i></button>
+          </div>
+        </td>
+      </tr>`;
+      }).join('');
+    }
+
+    // ── RENDER TEAM TASKS ─────────────────────────────────────────────
+    function renderTeamTasks(tasks, filter) {
+      const tbody = document.getElementById('teamTaskBody');
+      const filtered = filter === 'all' ? tasks : tasks.filter(t => t.status === filter);
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="7">No team tasks found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(t => {
+        const isDone = t.status === 'Completed';
+        const due = t.due_date ? formatDate(t.due_date) : '—';
+        const isOverdue = t.due_date && new Date(t.due_date) < new Date() && !isDone;
+        const assignedName = t.assigned_to_name || 'Unknown';
+        const initials = assignedName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+        return `<tr data-id="${t.id}" data-status="${t.status}">
+        <td>
+          <div class="emp-cell">
+            <div class="emp-av">${initials}</div>
+            <div>
+              <div class="emp-name">${esc(assignedName)}</div>
+              <div class="emp-dept">${esc(t.employee_code || t.created_by_name || '')}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="task-title ${isDone ? 'done-text' : ''}">${esc(t.title)}</div>
+          <div class="task-desc">${esc(t.description || '')}</div>
+        </td>
+        <td><span class="pr-chip pr-${(t.priority || 'medium').toLowerCase()}">${t.priority || 'Medium'}</span></td>
+        <td><span class="due-date ${isOverdue ? 'overdue' : ''}">${isOverdue ? '<i class="bi bi-exclamation-circle"></i> ' : ''}${due}</span></td>
+        <td>${statusBadge(t.status)}</td>
+        <td>
+          <div class="action-cell" style="justify-content:center">
+            ${!isDone ? `<button class="btn-done-t" onclick="markTaskDone(${t.id}, 'team')"><i class="bi bi-check-lg"></i> Complete</button>` : ''}
+            <button class="act-btn" onclick="openEditModal(${t.id})" title="Edit"><i class="bi bi-pencil"></i></button>
+            <button class="act-btn del" onclick="deleteTask(${t.id})" title="Delete"><i class="bi bi-trash"></i></button>
+          </div>
+        </td>
+      </tr>`;
+      }).join('');
+    }
+
+    // ── MARK DONE ─────────────────────────────────────────────────────
+    async function markTaskDone(id, type) {
+      try {
+        const res = await fetch('backend/api/tasks/index.php?action=update', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ id, status: 'Completed', progress: 100 })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('t-done', 'bi-check-circle-fill', 'Task marked as complete!');
+          await fetchAllTasks();
+        } else {
+          showToast('t-err', 'bi-x-circle', data.message || 'Update failed.');
+        }
+      } catch (e) { showToast('t-err', 'bi-x-circle', 'Network error.'); }
+    }
+
+    // ── DELETE TASK ───────────────────────────────────────────────────
+    async function deleteTask(id) {
+      if (!confirm('Delete this task? This cannot be undone.')) return;
+      try {
+        const res = await fetch('backend/api/tasks/index.php?action=delete', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ id })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('t-err', 'bi-trash', 'Task deleted.');
+          await fetchAllTasks();
+        } else {
+          showToast('t-err', 'bi-x-circle', data.message || 'Delete failed.');
+        }
+      } catch (e) { showToast('t-err', 'bi-x-circle', 'Network error.'); }
+    }
+
+    // ── FILTERS ───────────────────────────────────────────────────────
+    function filterMy(el, status) {
+      document.querySelectorAll('#myTaskBody').forEach(b => {
+        b.closest('.panel').querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      });
+      el.classList.add('active');
+      renderMyTasks(allMyTasks, status);
+    }
+
+    function filterTeam(el, status) {
+      document.querySelectorAll('#teamTaskBody').forEach(b => {
+        b.closest('.panel').querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      });
+      el.classList.add('active');
+      renderTeamTasks(allTeamTasks, status);
+    }
+
+    function filterSearch() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const myFiltered = allMyTasks.filter(t => t.title.toLowerCase().includes(q) || (t.description || '').toLowerCase().includes(q));
+      const teamFiltered = allTeamTasks.filter(t => t.title.toLowerCase().includes(q) || (t.assigned_to_name || '').toLowerCase().includes(q));
+      renderMyTasks(myFiltered, 'all');
+      renderTeamTasks(teamFiltered, 'all');
+    }
+
+    // ── ADD TASK MODAL ────────────────────────────────────────────────
+    function openAddModal() {
+      document.getElementById('addTitle').value = '';
+      document.getElementById('addDesc').value = '';
+      document.getElementById('addDue').value = '';
+      document.getElementById('addModal').classList.add('show');
+    }
+    function closeAddModal() { document.getElementById('addModal').classList.remove('show'); }
+
+    document.getElementById('addModal').addEventListener('click', e => { if (e.target === document.getElementById('addModal')) closeAddModal(); });
+
+    async function submitAddTask() {
+      const title = document.getElementById('addTitle').value.trim();
+      if (!title) { showToast('t-err', 'bi-exclamation-circle', 'Title is required!'); return; }
+      const btn = document.getElementById('addSubmitBtn');
+      btn.disabled = true; btn.textContent = 'Adding…';
+      try {
+        const res = await fetch('backend/api/tasks/index.php?action=create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            title,
+            description: document.getElementById('addDesc').value,
+            priority: document.getElementById('addPriority').value,
+            due_date: document.getElementById('addDue').value || null,
+            assigned_to: currentUser.id
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('t-add', 'bi-plus-circle-fill', 'Task added successfully!');
+          closeAddModal();
+          await fetchAllTasks();
+        } else {
+          showToast('t-err', 'bi-x-circle', data.message || 'Failed to add task.');
+        }
+      } catch (e) { showToast('t-err', 'bi-x-circle', 'Network error.'); }
+      btn.disabled = false; btn.innerHTML = '<i class="bi bi-plus-lg"></i> Add Task';
+    }
+
+    // ── ASSIGN TASK MODAL ─────────────────────────────────────────────
+    function openAssignModal() {
+      document.getElementById('asTitle').value = '';
+      document.getElementById('asDesc').value = '';
+      document.getElementById('asDue').value = '';
+      document.getElementById('assignModal').classList.add('show');
+    }
+    function closeAssignModal() { document.getElementById('assignModal').classList.remove('show'); }
+
+    document.getElementById('assignModal').addEventListener('click', e => { if (e.target === document.getElementById('assignModal')) closeAssignModal(); });
+
+    async function loadEmployeeList() {
+      try {
+        const res = await fetch('backend/api/employees/index.php?action=list', { credentials: 'include' });
+        const data = await res.json();
+        const sel = document.getElementById('asAssignee');
+        if (data.success && data.employees && data.employees.length) {
+          sel.innerHTML = data.employees.map(e => `<option value="${e.user_id || e.id}">${esc(e.name)} – ${esc(e.department || 'Employee')}</option>`).join('');
+        } else {
+          sel.innerHTML = '<option value="">No employees found</option>';
+        }
+      } catch (e) {
+        document.getElementById('asAssignee').innerHTML = '<option value="">Error loading employees</option>';
+      }
+    }
+
+    async function submitAssignTask() {
+      const title = document.getElementById('asTitle').value.trim();
+      const assignee = document.getElementById('asAssignee').value;
+      if (!title) { showToast('t-err', 'bi-exclamation-circle', 'Title is required!'); return; }
+      if (!assignee) { showToast('t-err', 'bi-exclamation-circle', 'Select an employee!'); return; }
+      const btn = document.getElementById('asSubmitBtn');
+      btn.disabled = true; btn.textContent = 'Assigning…';
+      try {
+        const res = await fetch('backend/api/tasks/index.php?action=create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            title,
+            description: document.getElementById('asDesc').value,
+            priority: document.getElementById('asPriority').value,
+            due_date: document.getElementById('asDue').value || null,
+            assigned_to: parseInt(assignee)
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('t-assign', 'bi-send-fill', 'Task assigned successfully!');
+          closeAssignModal();
+          await fetchAllTasks();
+        } else {
+          showToast('t-err', 'bi-x-circle', data.message || 'Failed to assign task.');
+        }
+      } catch (e) { showToast('t-err', 'bi-x-circle', 'Network error.'); }
+      btn.disabled = false; btn.innerHTML = '<i class="bi bi-send"></i> Assign Task';
+    }
+
+    // ── EDIT TASK MODAL ───────────────────────────────────────────────
+    function openEditModal(id) {
+      const task = [...allMyTasks, ...allTeamTasks].find(t => t.id == id);
+      if (!task) { showToast('t-err', 'bi-x-circle', 'Task not found.'); return; }
+      document.getElementById('editTaskId').value = task.id;
+      document.getElementById('editTitle').value = task.title;
+      document.getElementById('editDesc').value = task.description || '';
+      document.getElementById('editPriority').value = task.priority || 'Medium';
+      document.getElementById('editDue').value = task.due_date || '';
+      document.getElementById('editStatus').value = task.status || 'Pending';
+      document.getElementById('editModal').classList.add('show');
+    }
+    function closeEditModal() { document.getElementById('editModal').classList.remove('show'); }
+
+    document.getElementById('editModal').addEventListener('click', e => { if (e.target === document.getElementById('editModal')) closeEditModal(); });
+
+    async function submitEditTask() {
+      const id = document.getElementById('editTaskId').value;
+      const title = document.getElementById('editTitle').value.trim();
+      if (!title) { showToast('t-err', 'bi-exclamation-circle', 'Title is required!'); return; }
+      const btn = document.getElementById('editSubmitBtn');
+      btn.disabled = true; btn.textContent = 'Saving…';
+      try {
+        const res = await fetch('backend/api/tasks/index.php?action=update', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            id: parseInt(id),
+            title,
+            description: document.getElementById('editDesc').value,
+            priority: document.getElementById('editPriority').value,
+            due_date: document.getElementById('editDue').value || null,
+            status: document.getElementById('editStatus').value
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('t-add', 'bi-pencil-fill', 'Task updated successfully!');
+          closeEditModal();
+          await fetchAllTasks();
+        } else {
+          showToast('t-err', 'bi-x-circle', data.message || 'Update failed.');
+        }
+      } catch (e) { showToast('t-err', 'bi-x-circle', 'Network error.'); }
+      btn.disabled = false; btn.innerHTML = '<i class="bi bi-check-lg"></i> Save Changes';
+    }
+
+    // ── LOGOUT ───────────────────────────────────────────────────────
+    async function handleLogout() {
+      try {
+        const res = await fetch('backend/api/auth/logout.php', { method: 'POST', credentials: 'include' });
+        const data = await res.json();
+        localStorage.clear();
+        window.location.href = 'login.html';
+      } catch (e) { localStorage.clear(); window.location.href = 'login.html'; }
+    }
+
+    // ── HELPERS ───────────────────────────────────────────────────────
+    function esc(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'Pending': 'b-todo',
+        'In Progress': 'b-progress',
+        'In Review': 'b-review',
+        'Completed': 'b-done',
+        'Overdue': 'b-overdue'
+      };
+      const cls = map[status] || 'b-todo';
+      return `<span class="badge ${cls}">${status || 'Pending'}</span>`;
+    }
+
+    function showToast(type, icon, msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastIcon').className = `bi ${icon}`;
+      document.getElementById('toastMsg').textContent = msg;
+      t.className = `toast ${type} show`;
+      setTimeout(() => t.className = 'toast', 3000);
+    }
+  </script>
+</body>
+
+</html>

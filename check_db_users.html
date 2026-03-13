@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Users</title>
+</head>
+<body>
+    <h2>Checking Database Users...</h2>
+    <pre id="output">Loading...</pre>
+
+    <script>
+        fetch('backend/api/auth/session.php')
+            .then(r => r.json())
+            .then(d => {
+                document.getElementById('output').textContent = JSON.stringify(d, null, 2);
+            })
+            .catch(e => {
+                document.getElementById('output').textContent = 'Error: ' + e;
+            });
+    </script>
+</body>
+</html>
