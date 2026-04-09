@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        .header p {
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .filters input, .filters select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .filters button {
+            padding: 10px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .filters button:hover {
+            background: #764ba2;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover {
+            background: #f9f9f9;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .badge-admin {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        .badge-employee {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        .badge-hr {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+        .badge-tm {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        .badge-active {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+        .badge-inactive {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-edit {
+            background: #2196F3;
+            color: white;
+        }
+        .btn-edit:hover {
+            background: #1976d2;
+        }
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+        .btn-delete:hover {
+            background: #d32f2f;
+        }
+        .btn-toggle {
+            background: #4caf50;
+            color: white;
+        }
+        .btn-toggle:hover {
+            background: #388e3c;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        .stat-card p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .message.success {
+            background: #c8e6c9;
+            color: #2e7d32;
+            display: block;
+        }
+        .message.error {
+            background: #ffcdd2;
+            color: #c62828;
+            display: block;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        .modal-body input, .modal-body select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        .modal-footer button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-save {
+            background: #667eea;
+            color: white;
+        }
+        .btn-cancel {
+            background: #999;
+            color: white;
+        }
+        .close {
+            color: #999;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👥 User Management</h1>
+            <p>View and manage all registered users</p>
+        </div>
+
+        <div class="content">
+            <div id="message" class="message"></div>
+
+            <div class="stats" id="stats">
+                <div class="stat-card">
+                    <h3 id="totalUsers">-</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="activeUsers">-</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="employeeCount">-</h3>
+                    <p>Employees</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="adminCount">-</h3>
+                    <p>Admins</p>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="Search by email or name...">
+                <select id="roleFilter">
+                    <option value="">All Roles</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Employee">Employee</option>
+                    <option value="HR">HR / Manager</option>
+                    <option value="Task Manager">Task Manager</option>
+                </select>
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="1">Active</option>
+                    <option value="0">Inactive</option>
+                </select>
+                <button onclick="loadUsers()">🔄 Refresh</button>
+            </div>
+
+            <div id="tableContainer" class="loading">Loading users...</div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">Edit User</div>
+            <div class="modal-body">
+                <input type="hidden" id="editUserId">
+                <label>Name:</label>
+                <input type="text" id="editName" placeholder="Full Name">
+                <label>Email:</label>
+                <input type="email" id="editEmail" placeholder="Email">
+                <label>Role:</label>
+                <select id="editRole">
+                    <option value="Admin">Admin</option>
+                    <option value="Employee">Employee</option>
+                    <option value="HR">HR / Manager</option>
+                    <option value="Task Manager">Task Manager</option>
+                </select>
+                <label>Status:</label>
+                <select id="editStatus">
+                    <option value="1">Active</option>
+                    <option value="0">Inactive</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn-save" onclick="saveUser()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showMessage(msg, type) {
+            const msgEl = document.getElementById('message');
+            msgEl.textContent = msg;
+            msgEl.className = 'message ' + type;
+            setTimeout(() => msgEl.className = 'message', 3000);
+        }
+
+        function loadUsers() {
+            const search = document.getElementById('searchInput').value;
+            const role = document.getElementById('roleFilter').value;
+            const status = document.getElementById('statusFilter').value;
+
+            fetch(`backend/api/auth/get_users.php?search=${search}&role=${role}&status=${status}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        displayUsers(data.users);
+                        updateStats(data.users);
+                    } else {
+                        showMessage('Error: ' + data.message, 'error');
+                    }
+                })
+                .catch(e => showMessage('Error loading users: ' + e, 'error'));
+        }
+
+        function updateStats(users) {
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('activeUsers').textContent = users.filter(u => u.is_active).length;
+            document.getElementById('employeeCount').textContent = users.filter(u => u.role === 'Employee').length;
+            document.getElementById('adminCount').textContent = users.filter(u => u.role === 'Admin').length;
+        }
+
+        function displayUsers(users) {
+            if (users.length === 0) {
+                document.getElementById('tableContainer').innerHTML = '<p style="text-align:center;padding:20px;">No users found</p>';
+                return;
+            }
+
+            let html = '<table><thead><tr>' +
+                '<th>Email</th><th>Name</th><th>Role</th><th>Status</th><th>Created</th><th>Actions</th>' +
+                '</tr></thead><tbody>';
+
+            users.forEach(user => {
+                const roleClass = 'badge-' + user.role.toLowerCase();
+                const statusClass = user.is_active ? 'badge-active' : 'badge-inactive';
+                html += '<tr>' +
+                    '<td>' + user.email + '</td>' +
+                    '<td>' + user.name + '</td>' +
+                    '<td><span class="badge ' + roleClass + '">' + user.role + '</span></td>' +
+                    '<td><span class="badge ' + statusClass + '">' + (user.is_active ? 'Active' : 'Inactive') + '</span></td>' +
+                    '<td>' + new Date(user.created_at).toLocaleDateString() + '</td>' +
+                    '<td><div class="actions">' +
+                    '<button class="btn btn-edit" onclick="editUser(' + user.id + ')">Edit</button>' +
+                    '<button class="btn btn-toggle" onclick="toggleStatus(' + user.id + ')">' + (user.is_active ? 'Deactivate' : 'Activate') + '</button>' +
+                    '<button class="btn btn-delete" onclick="deleteUser(' + user.id + ')">Delete</button>' +
+                    '</div></td>' +
+                    '</tr>';
+            });
+
+            html += '</tbody></table>';
+            document.getElementById('tableContainer').innerHTML = html;
+        }
+
+        function editUser(id) {
+            fetch(`backend/api/auth/get_user.php?id=${id}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('editUserId').value = data.user.id;
+                        document.getElementById('editName').value = data.user.name;
+                        document.getElementById('editEmail').value = data.user.email;
+                        document.getElementById('editRole').value = data.user.role;
+                        document.getElementById('editStatus').value = data.user.is_active;
+                        document.getElementById('editModal').style.display = 'block';
+                    }
+                })
+                .catch(e => showMessage('Error loading user: ' + e, 'error'));
+        }
+
+        function saveUser() {
+            const id = document.getElementById('editUserId').value;
+            const name = document.getElementById('editName').value;
+            const email = document.getElementById('editEmail').value;
+            const role = document.getElementById('editRole').value;
+            const is_active = document.getElementById('editStatus').value;
+
+            fetch('backend/api/auth/update_user.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, name, email, role, is_active })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        showMessage('User updated successfully!', 'success');
+                        closeModal();
+                        loadUsers();
+                    } else {
+                        showMessage('Error: ' + data.message, 'error');
+                    }
+                })
+                .catch(e => showMessage('Error updating user: ' + e, 'error'));
+        }
+
+        function toggleStatus(id) {
+            if (confirm('Toggle user status?')) {
+                fetch('backend/api/auth/toggle_user.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
+                })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.success) {
+                            showMessage('User status updated!', 'success');
+                            loadUsers();
+                        } else {
+                            showMessage('Error: ' + data.message, 'error');
+                        }
+                    });
+            }
+        }
+
+        function deleteUser(id) {
+            if (confirm('Are you sure you want to delete this user? This cannot be undone!')) {
+                fetch('backend/api/auth/delete_user.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
+                })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.success) {
+                            showMessage('User deleted successfully!', 'success');
+                            loadUsers();
+                        } else {
+                            showMessage('Error: ' + data.message, 'error');
+                        }
+                    });
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        // Load users on page load
+        loadUsers();
+    </script>
+</body>
+</html>

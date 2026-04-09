@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emp Track â€“ HR Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="responsive_modern.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* â”€â”€ Tokens â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    :root {
+      --brand: #2563eb;
+      --brand-light: #e0e7ff;
+      --bg: #f0f2f9;
+      --surface: #ffffff;
+      --border: #e4e7f0;
+      --text: #141928;
+      --muted: #7b82a0;
+      --green: #16a34a;
+      --green-bg: #d1fae5;
+      --orange: #ea8c1a;
+      --orange-bg: #fef3c7;
+      --red: #e03535;
+      --red-bg: #fee2e2;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --sw: 230px;
+      --r: 13px;
+      --shadow: 0 1px 4px rgba(0, 0, 0, .06), 0 2px 12px rgba(0, 0, 0, .04);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   HEADER
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .header {
+      height: 68px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 200;
+    }
+
+    .h-logo {
+      width: var(--sw);
+      min-width: var(--sw);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 20px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .logo-ring {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-text .app-name {
+      font-size: .92rem;
+      font-weight: 800;
+      color: var(--brand);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .logo-text .app-tag {
+      font-size: .67rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      flex-shrink: 0;
+      padding-left: 16px;
+    }
+
+    .h-greeting .g-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting .g-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .h-search {
+      flex: 1;
+      max-width: 360px;
+      position: relative;
+      margin-left: auto;
+    }
+
+    .h-search i {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .h-search input {
+      width: 100%;
+      padding: 8px 12px 8px 32px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: .2s;
+    }
+
+    .h-search input:focus {
+      background: #fff;
+      border-color: var(--brand);
+    }
+
+    .h-search input::placeholder {
+      color: var(--muted);
+    }
+
+    .h-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .h-user {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-left: 16px;
+      margin-right: 14px;
+    }
+
+    .h-avatar-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .15s;
+    }
+
+    .h-avatar-box i {
+      font-size: 27px;
+      color: var(--brand);
+      margin-top: 6px;
+    }
+
+    .h-avatar-box:hover {
+      transform: scale(1.05);
+    }
+
+    .h-user .uid {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   BODY  =  sidebar + content
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .body-wrap {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* â”€â”€ Sidebar */
+    .sidebar {
+      width: var(--sw);
+      min-width: var(--sw);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      gap: 2px;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all .17s;
+      position: relative;
+      margin-bottom: 2px;
+    }
+
+    .nav-item i {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .nav-item.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--brand);
+    }
+
+    /* â”€â”€ Main */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 22px 32px;
+    }
+
+    /* â”€â”€ Stat Cards */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform .15s, box-shadow .15s;
+      animation: fadeUp .35s ease both;
+      cursor: pointer;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.blue {
+      background: #dbeafe;
+      color: var(--brand);
+    }
+
+    .stat-icon.green {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .stat-icon.orange {
+      background: var(--orange-bg);
+      color: var(--orange);
+    }
+
+    .stat-icon.purple {
+      background: var(--purple-bg);
+      color: var(--purple);
+    }
+
+    .stat-card:nth-child(1) {
+      animation-delay: .04s
+    }
+
+    .stat-card:nth-child(2) {
+      animation-delay: .09s
+    }
+
+    .stat-card:nth-child(3) {
+      animation-delay: .14s
+    }
+
+    .stat-card:nth-child(4) {
+      animation-delay: .19s
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+      border-color: var(--brand-light);
+    }
+
+    .stat-card:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .s-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .s-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    /* â”€â”€ Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+    }
+
+    /* â”€â”€ Panel/Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      animation: fadeUp .35s .22s ease both;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .panel:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .panel:active {
+      transform: translateY(0) scale(0.99);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-title {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .panel h4 {
+      margin-bottom: 10px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .panel small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* â”€â”€ Chart */
+    .chart {
+      height: 200px;
+      border-bottom: 1px solid var(--border);
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-line {
+      position: absolute;
+      height: 3px;
+      background: var(--brand);
+      bottom: 40%;
+      left: 0;
+      width: 0%;
+      transition: width 1.5s ease;
+    }
+
+    /* â”€â”€ Activities & Events */
+    .activity,
+    .event {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .activity:hover,
+    .event:hover {
+      background: var(--brand-light);
+    }
+
+    /* â”€â”€ Donut */
+    .donut {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: conic-gradient(var(--blue) 0% 35%,
+          var(--green) 35% 60%,
+          var(--orange) 60% 80%,
+          var(--purple) 80% 100%);
+      margin: auto;
+    }
+
+    .legend {
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .legend div {
+      margin: 4px 0;
+      padding: 6px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .legend div:hover {
+      background: var(--brand-light);
+    }
+
+    /* View All Link */
+    .view-all {
+      float: right;
+      color: var(--brand);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .view-all:hover {
+      opacity: 0.7;
+    }
+
+    /* Toast notification styling */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- â•â•â• HEADER â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <header class="header">
+    <div class="h-logo">
+      <div class="logo-ring">
+        <img src="public/logo.png" alt="Logo" style="width:75px; margin-bottom:2px;">
+      </div>
+      <div class="logo-text">
+        <b class="app-name">Emp Track</b>
+        <span class="app-tag">HR Dashboard</span>
+      </div>
+    </div>
+
+    <div class="h-greeting">
+      <span class="g-label" id="greetLabel">Good Morning</span>
+      <span class="g-name" id="userNameHeader">Admin 👋</span>
+    </div>
+
+    <div class="h-search">
+      <i class="bi bi-search"></i>
+      <input type="text" id="searchInput" placeholder="Search employees, reports...">
+    </div>
+
+    <div class="h-actions">
+      <div class="h-user">
+        <div class="dropdown">
+          <div class="h-avatar-box" style="cursor:pointer" data-bs-toggle="dropdown">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+            <li><a class="dropdown-item py-2 px-3 fw-600" href="HR_profile.html"><i class="bi bi-person me-2"></i>
+                Profile</a></li>
+            <li><a class="dropdown-item py-2 px-3 fw-600" href="HR_settings.html"><i class="bi bi-gear me-2"></i>
+                Settings</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item py-2 px-3 fw-600 text-danger" href="javascript:handleLogout()"><i
+                  class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+          </ul>
+        </div>
+        <span class="uid" id="userIdHeader">ID: HR-001</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- â•â•â• BODY â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <div class="body-wrap">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a class="nav-item active" href="HR_dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="nav-item" href="HR_profile.html"><i class="bi bi-person-circle"></i> Profile</a>
+      <a class="nav-item" href="HR_payroll.html"><i class="bi bi-cash-stack"></i> Payroll</a>
+      <a class="nav-item" href="HR_employee.html"><i class="bi bi-people"></i> Employees</a>
+      <a class="nav-item" href="HR_leave.html"><i class="bi bi-calendar-event"></i> Leave</a>
+      <a class="nav-item" href="HR_policy.html"><i class="bi bi-book"></i> Policy</a>
+      <a class="nav-item" href="HR_settings.html"><i class="bi bi-gear"></i> Settings</a>
+      <div style="flex:1"></div>
+      <a class="nav-item" href="login.html" style="margin-top:8px;background:var(--bg);border:1px solid var(--border);">
+        <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+        <span style="color:var(--red);font-weight:600;">Logout</span>
+      </a>
+    </aside>
+
+    <!-- Main -->
+    <main class="content">
+
+      <!-- Stat Cards -->
+      <div class="stat-row">
+
+        <div class="stat-card searchable" onclick="window.location.href='HR_employee.html'">
+          <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+          <div>
+            <span class="s-val">0</span>
+            <div class="s-label">Total Employee</div>
+          </div>
+        </div>
+
+        <div class="stat-card searchable" onclick="window.location.href='HR_payroll.html'">
+          <div class="stat-icon green"><i class="bi bi-cash-stack"></i></div>
+          <div>
+            <span class="s-val">₹ 0</span>
+            <div class="s-label">Net Pay</div>
+          </div>
+        </div>
+
+        <div class="stat-card searchable" onclick="window.location.href='HR_employee.html'">
+          <div class="stat-icon orange"><i class="bi bi-person-plus-fill"></i></div>
+          <div>
+            <span class="s-val">0</span>
+            <div class="s-label">New Employee</div>
+          </div>
+        </div>
+
+        <div class="stat-card searchable" onclick="window.location.href='HR_employee.html'">
+          <div class="stat-icon purple"><i class="bi bi-file-earmark-person"></i></div>
+          <div>
+            <span class="s-val">0</span>
+            <div class="s-label">Job Applied</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Grid -->
+      <div class="grid">
+
+        <!-- LEFT -->
+        <div>
+
+          <div class="panel searchable" onclick="window.location.href='HR_employee.html'">
+            <h4>Hiring Overview</h4>
+            <small>Last 6 Months</small>
+
+            <div class="chart">
+              <div class="chart-line" id="chartLine"></div>
+            </div>
+          </div>
+
+          <div class="panel searchable" onclick="window.location.href='HR_employee.html'">
+            <h4>Recent Activity <span class="view-all" onclick="event.stopPropagation(); showAllActivities()">View
+                All</span></h4>
+            <div id="hrActivityList">
+              <div class="activity searchable" style="color:var(--muted); justify-content:center;">Loading activities...
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div>
+
+          <div class="panel searchable" onclick="window.location.href='HR_employee.html'">
+            <h4>Upcoming Events</h4>
+
+            <div class="event searchable" onclick="event.stopPropagation(); showEventDetails('Frontend Dev Interview')"
+              style="display: flex; align-items: center; gap: 8px;">
+              <span>📘</span>
+              <div><strong>Interview</strong> – Frontend Dev</div>
+            </div>
+            <div class="event searchable" onclick="event.stopPropagation(); showEventDetails('Ram Trivedi Review')"
+              style="display: flex; align-items: center; gap: 8px;">
+              <span>📘</span>
+              <div><strong>Final Review</strong> – Ram Trivedi</div>
+            </div>
+            <div class="event searchable" onclick="event.stopPropagation(); showEventDetails('Dhruv Soni Birthday')"
+              style="display: flex; align-items: center; gap: 8px;">
+              <span>🎂</span>
+              <div><strong>Birthday</strong> – Dhruv Soni</div>
+            </div>
+          </div>
+
+          <div class="panel searchable" onclick="window.location.href='HR_leave.html'">
+            <h4>Department Attendance</h4>
+            <div class="donut"></div>
+
+            <div class="legend" style="margin-top: 15px;">
+              <div class="searchable" onclick="event.stopPropagation(); showDepartmentDetails('Engineering')"
+                style="padding: 4px 0;">🔵
+                Engineering</div>
+              <div class="searchable" onclick="event.stopPropagation(); showDepartmentDetails('Marketing')"
+                style="padding: 4px 0;">🟢 Marketing
+              </div>
+              <div class="searchable" onclick="event.stopPropagation(); showDepartmentDetails('Design')"
+                style="padding: 4px 0;">🟠 Design</div>
+              <div class="searchable" onclick="event.stopPropagation(); showDepartmentDetails('Operations')"
+                style="padding: 4px 0;">🟣
+                Operations</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Modal for Details -->
+  <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="detailsModalLabel">Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="detailsModalBody">
+          <!-- Content will be injected here -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ========================================
+       API CONFIG
+    ======================================== */
+    const API_BASE = 'backend/api';
+
+    /* ========================================
+       CHECK AUTH AND LOAD DATA
+    ======================================== */
+    async function checkAuthAndLoadData() {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.id) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Fetch real-time user data for header
+      try {
+        const res = await fetch(API_BASE + '/employees/index.php?action=get', { credentials: 'include' });
+        const result = await res.json();
+
+        let currentUser = user;
+        if (result.success && result.employee) {
+          currentUser = result.employee;
+          currentUser.id = currentUser.user_id || currentUser.id;
+        }
+
+        // Set user info in header
+        document.getElementById('userNameHeader').textContent = (currentUser.name || 'Admin') + ' 👋';
+        document.getElementById('userIdHeader').textContent = currentUser.id ? 'ID: EMP-' + String(currentUser.id).padStart(3, '0') : 'ID: ---';
+
+        const avatarBox = document.querySelector('.h-avatar-box');
+        if (avatarBox && currentUser.name) {
+          const initials = currentUser.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+          avatarBox.innerHTML = `<span style="font-weight:700; color:var(--brand); font-size: 18px;">${initials}</span>`;
+        }
+      } catch (err) {
+        console.error("Failed to fetch real-time profile:", err);
+
+        // Fallback to local storage
+        document.getElementById('userNameHeader').textContent = (user.name || 'Admin') + ' 👋';
+        document.getElementById('userIdHeader').textContent = user.id ? 'ID: EMP-' + String(user.id).padStart(3, '0') : 'ID: ---';
+
+        const avatarBox = document.querySelector('.h-avatar-box');
+        if (avatarBox && user.name) {
+          const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+          avatarBox.innerHTML = `<span style="font-weight:700; font-size:18px; color:var(--brand); margin-top:3px;">${initials}</span>`;
+        }
+      }
+
+      // Load dashboard data
+      await loadDashboardStats();
+      await loadActivities();
+    }
+
+    /* ========================================
+       LOAD DASHBOARD STATS
+    ======================================== */
+    async function loadDashboardStats() {
+      try {
+        const response = await fetch(API_BASE + '/dashboard/stats.php', {
+          credentials: 'include'
+        });
+        const result = await response.json();
+
+        if (result.success && result.stats) {
+          const stats = result.stats.dashboard || {};
+
+          // Update stat cards
+          document.querySelector('.stat-card:nth-child(1) .s-val').textContent = (stats.total_employees || 0).toLocaleString();
+
+          const netPay = stats.total_payroll || 0;
+          const formattedNetPay = netPay >= 10000000
+            ? '₹ ' + (netPay / 10000000).toFixed(1) + ' Cr'
+            : netPay >= 100000
+              ? '₹ ' + (netPay / 100000).toFixed(1) + ' L'
+              : '₹ ' + netPay.toLocaleString();
+          document.querySelector('.stat-card:nth-child(2) .s-val').textContent = formattedNetPay;
+
+          document.querySelector('.stat-card:nth-child(3) .s-val').textContent = stats.new_employees || 0;
+          document.querySelector('.stat-card:nth-child(4) .s-val').textContent = stats.job_applications || 0;
+        }
+      } catch (error) {
+        console.error('Error loading stats:', error);
+      }
+    }
+
+    /* ========================================
+       LOAD ACTIVITIES
+    ======================================== */
+    async function loadActivities() {
+      try {
+        const activityList = document.getElementById('hrActivityList');
+        const response = await fetch(API_BASE + '/dashboard/stats.php', {
+          credentials: 'include'
+        });
+        const result = await response.json();
+
+        if (result.success && result.stats && result.stats.announcements && result.stats.announcements.length > 0) {
+          const activities = result.stats.announcements.slice(0, 3);
+          const icons = ['👤', '✅', '📧', '📊', '🎯', '💼'];
+
+          activityList.innerHTML = activities.map((ann, index) => {
+            const icon = icons[index % icons.length];
+            return `<div class="activity searchable" onclick="event.stopPropagation(); showActivityDetails('${ann.title.replace(/'/g, "\\'")}', ${index})">${icon} ${ann.title}</div>`;
+          }).join('');
+        } else {
+          activityList.innerHTML = '<div class="activity searchable" style="color:var(--muted); justify-content:center;">No recent activities found</div>';
+        }
+      } catch (error) {
+        console.error('Error loading activities:', error);
+        document.getElementById('hrActivityList').innerHTML = '<div class="activity searchable" style="color:var(--muted); justify-content:center;">Error loading activities</div>';
+      }
+    }
+
+    /* ========================================
+       GREETING AUTO UPDATE
+    ======================================== */
+    function updateGreeting() {
+      let hour = new Date().getHours();
+      let greeting = "Good Morning";
+      if (hour >= 12 && hour < 17) greeting = "Good Afternoon";
+      else if (hour >= 17) greeting = "Good Evening";
+      document.getElementById("greetLabel").innerText = greeting;
+    }
+    updateGreeting();
+    setInterval(updateGreeting, 60000);
+
+    /* ========================================
+       CHART LINE ANIMATION
+    ======================================== */
+    window.onload = function () {
+      setTimeout(() => {
+        const chartLine = document.getElementById("chartLine");
+        if (chartLine) chartLine.style.width = "100%";
+      }, 300);
+    };
+
+    /* ========================================
+       SEARCH FILTER WITH DEBOUNCE
+    ======================================== */
+    let searchTimeout;
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        let searchValue = this.value.toLowerCase();
+        let items = document.querySelectorAll(".searchable");
+        items.forEach(item => {
+          let text = item.innerText.toLowerCase();
+          item.style.display = text.includes(searchValue) ? "" : "none";
+        });
+      }, 300);
+    });
+
+    /* ========================================
+       STAT CARDS CLICK HANDLER
+    ======================================== */
+    function showStatDetails(statName) {
+      showToast('Stat Details', `You clicked on: ${statName}`, 'info');
+    }
+
+    /* ========================================
+       ACTIVITY DETAILS MODAL
+    ======================================== */
+    function showActivityDetails(name, index) {
+      const modalBody = document.getElementById('detailsModalBody');
+      const icons = ['👤', '✅', '📧', '📊', '🎯', '💼'];
+      const icon = icons[index % icons.length];
+      modalBody.innerHTML = `
+        <p><strong>${icon} Activity:</strong> ${name}</p>
+        <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+        <p><strong>Category:</strong> HR Announcement</p>
+        <p><strong>Status:</strong> Active</p>
+      `;
+      const modal = new bootstrap.Modal(document.getElementById('detailsModal'));
+      modal.show();
+    }
+
+    /* ========================================
+       EVENT DETAILS HANDLER
+    ======================================== */
+    function showEventDetails(eventName) {
+      showToast('Event Details', `${eventName} - Click to schedule`, 'info');
+    }
+
+    /* ========================================
+       DEPARTMENT DETAILS HANDLER
+    ======================================== */
+    function showDepartmentDetails(dept) {
+      const attendance = {
+        'Engineering': '92%',
+        'Marketing': '95%',
+        'Design': '88%',
+        'Operations': '90%'
+      };
+      showToast('Department Info', `${dept} Attendance: ${attendance[dept]}`, 'success');
+    }
+
+    /* ========================================
+       SHOW ALL ACTIVITIES
+    ======================================== */
+    async function showAllActivities() {
+      const modalBody = document.getElementById('detailsModalBody');
+      try {
+        const response = await fetch(API_BASE + '/dashboard/stats.php', { credentials: 'include' });
+        const result = await response.json();
+        if (result.success && result.stats && result.stats.announcements) {
+          const announcements = result.stats.announcements;
+          const icons = ['👤', '✅', '📧', '📊', '🎯', '💼'];
+          if (announcements.length > 0) {
+            const listItems = announcements.map((ann, index) =>
+              `<li class="list-group-item">${icons[index % icons.length]} ${ann.title}</li>`
+            ).join('');
+            modalBody.innerHTML = `<h6>All Recent Activities</h6><ul class="list-group">${listItems}</ul>`;
+          } else {
+            modalBody.innerHTML = `<p>No recent activities</p>`;
+          }
+        }
+      } catch (error) {
+        modalBody.innerHTML = `<p>Error loading activities</p>`;
+      }
+      const modal = new bootstrap.Modal(document.getElementById('detailsModal'));
+      modal.show();
+    }
+
+    /* ========================================
+       LOGOUT FUNCTION
+    ======================================== */
+    async function handleLogout() {
+      if (confirm('Are you sure you want to logout?')) {
+        try {
+          await fetch(API_BASE + '/auth/logout.php', { method: 'POST', credentials: 'include' });
+        } catch (e) {
+          console.log('Logout API error');
+        }
+        localStorage.removeItem('user');
+        window.location.href = 'login.html';
+      }
+    }
+
+    /* ========================================
+       TOAST NOTIFICATION FUNCTION
+    ======================================== */
+    function showToast(title, message, type = 'info') {
+      const toastContainer = document.getElementById('toastContainer');
+      const toastId = 'toast-' + Date.now();
+      const bgColor = type === 'success' ? 'bg-success' : type === 'warning' ? 'bg-warning' : 'bg-info';
+      const toastHTML = `
+        <div id="${toastId}" class="toast align-items-center text-white ${bgColor} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+          <div class="d-flex">
+            <div class="toast-body"><strong>${title}</strong><br>${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+        </div>
+      `;
+      toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+      const toastElement = document.getElementById(toastId);
+      const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+      toast.show();
+      toastElement.addEventListener('hidden.bs.toast', () => toastElement.remove());
+    }
+
+    /* ========================================
+       KEYBOARD SHORTCUTS
+    ======================================== */
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+      if (e.key === 'Escape') {
+        const searchInput = document.getElementById('searchInput');
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('keyup'));
+      }
+    });
+
+    document.querySelector('.content').style.scrollBehavior = 'smooth';
+    document.addEventListener('DOMContentLoaded', checkAuthAndLoadData);
+
+    console.log('HR Dashboard Loaded');
+  </script>
+
+  <script src="responsive_helper.js"></script>
+</body>
+
+</html>

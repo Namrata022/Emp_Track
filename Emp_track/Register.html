@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Outfit", sans-serif;
+        }
+
+        body {
+            background: #cfd3dd;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* OUTER BIG CARD */
+        .main-container {
+            width: 1200px;
+            min-height: 750px;
+            background: #e7eaf3;
+            border-radius: 30px;
+            display: flex;
+            overflow: hidden;
+            margin: 20px;
+        }
+
+        /* LEFT SIDE */
+        .image-section {
+            flex: 1;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+        }
+
+        .image-box {
+            width: 100%;
+            height: 100%;
+            border-radius: 30px 0 0 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* RIGHT FORM PANEL */
+        .form-section {
+            width: 550px;
+            background: #ffffff;
+            border-radius: 0px 20px 20px 0px;
+            padding: 30px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 2px;
+        }
+
+        .logo img {
+            width: 90px;
+        }
+
+        .form-section h2 {
+            font-weight: 700;
+            color: #1e2246;
+            text-align: center;
+        }
+
+        .form-section p {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .form-section p a {
+            color: #5b6df8;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        label {
+            font-size: 14px;
+            margin-top: 8px;
+            color: #444;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 2px;
+            border-radius: 12px;
+            border: 1.5px solid #e0e4f5;
+            background: #f6f8ff;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #5b6df8;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(91, 109, 248, 0.15);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #5b6df8, #818cf8);
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 6px 18px rgba(91, 109, 248, 0.4);
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- LEFT SIDE -->
+        <div class="image-section">
+            <div class="image-box">
+                <!-- Put image inside project folder -->
+                <img src="public/login_register.jpg" alt="Profile">
+            </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="form-section">
+
+            <!-- <div class="logo">
+            <img src="../public/logo.png" alt="EMP Logo">
+        </div> -->
+
+            <h2>Create Account</h2>
+            <p>Already Registered? <a href="login.html">Login</a></p>
+
+            <form id="registerForm">
+
+                <label>Name</label>
+                <input type="text" id="name" placeholder="Enter name">
+
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter email">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="Enter password">
+                    </div>
+                    <div class="col-md-6">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter phone number">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>Date of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+                    <div class="col-md-6">
+                        <label>Gender</label>
+                        <select id="gender">
+                            <option value="">Select</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>Role</label>
+                        <select id="role">
+                            <option value="">Select Role</option>
+                            <option value="Employee">Employee</option>
+                            <option value="HR/Manager">HR/Manager</option>
+                            <option value="Task Manager">Task Manager</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label>Position</label>
+                        <input type="text" id="position" placeholder="Enter position">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>Employment Type</label>
+                        <select id="employment_type">
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Intern">Intern</option>
+                            <option value="Contract">Contract</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6" id="contract_duration_container" style="display: none;">
+                        <label>Contract Duration</label>
+                        <input type="text" id="contract_duration" placeholder="e.g. 6 Months">
+                    </div>
+                </div>
+
+                <button type="submit">Sign Up</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Dynamic visibility for Contract Duration
+        const empTypeSelect = document.getElementById('employment_type');
+        const contractDurationContainer = document.getElementById('contract_duration_container');
+
+        empTypeSelect.addEventListener('change', function () {
+            if (this.value === 'Contract') {
+                contractDurationContainer.style.display = 'block';
+            } else {
+                contractDurationContainer.style.display = 'none';
+                document.getElementById('contract_duration').value = '';
+            }
+        });
+
+        // Ensure default admin exists
+        if (!localStorage.getItem("admin")) {
+            localStorage.setItem("admin", JSON.stringify({
+                username: "admin",
+                password: "admin123"
+            }));
+        }
+
+        // API Base URL
+        const API_BASE = "backend/api";
+
+        const form = document.getElementById("registerForm");
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const dob = document.getElementById("dob").value;
+            const gender = document.getElementById("gender").value;
+            const role = document.getElementById("role").value;
+            const position = document.getElementById("position").value.trim();
+            const employment_type = document.getElementById("employment_type").value;
+            const contract_duration = document.getElementById("contract_duration").value.trim();
+
+            if (name === "" || email === "" || password === "" || phone === "" || dob === "" || gender === "" || role === "" || position === "") {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters!");
+                return;
+            }
+
+            // Try backend API first
+            try {
+                const response = await fetch(`${API_BASE}/auth/register.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password,
+                        phone: phone,
+                        dob: dob,
+                        gender: gender,
+                        role: role,
+                        position: position,
+                        employment_type: employment_type,
+                        contract_duration: contract_duration
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert(data.message);
+                    window.location.href = data.redirect || "login.html";
+                } else {
+                    alert(data.message || "Registration failed!");
+                }
+            } catch (error) {
+                // Fallback to local storage for demo
+                console.log("API not available, using local storage");
+
+                let users = JSON.parse(localStorage.getItem("users")) || [];
+
+                const emailExists = users.some(user => user.email === email);
+                if (emailExists) {
+                    alert("Email already registered!");
+                    return;
+                }
+
+                users.push({
+                    name: name,
+                    email: email,
+                    password: password,
+                    phone: phone,
+                    dob: dob,
+                    gender: gender,
+                    role: role,
+                    position: position,
+                    employment_type: employment_type,
+                    contract_duration: contract_duration
+                });
+
+                localStorage.setItem("users", JSON.stringify(users));
+
+                alert("Account created successfully!");
+                window.location.href = "login.html";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

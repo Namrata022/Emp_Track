@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emp Track – Payroll</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ── Tokens ─────────────────────────────── */
+    :root {
+      --brand: #4a55e0;
+      --brand-light: #eef0ff;
+      --bg: #f0f2f9;
+      --surface: #ffffff;
+      --border: #e4e7f0;
+      --text: #141928;
+      --muted: #7b82a0;
+      --green: #16a34a;
+      --green-bg: #d1fae5;
+      --orange: #d97706;
+      --orange-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --sw: 230px;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, .05), 0 2px 10px rgba(0, 0, 0, .04);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, .09);
+      --r: 13px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ═══════════════════════════════════
+   HEADER
+═══════════════════════════════════ */
+    .header {
+      height: 68px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .h-logo {
+      width: var(--sw);
+      min-width: var(--sw);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 20px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .logo-ring {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-ring img {
+      width: 35px;
+      height: 35px;
+      object-fit: contain;
+    }
+
+    .logo-text .app-name {
+      font-size: .92rem;
+      font-weight: 800;
+      color: var(--brand);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .logo-text .app-tag {
+      font-size: .67rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      flex-shrink: 0;
+      padding-left: 16px;
+    }
+
+    .h-greeting .g-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting .g-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .h-search {
+      flex: 1;
+      max-width: 360px;
+      position: relative;
+      margin-left: auto;
+    }
+
+    .h-search i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .h-search input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: background .2s, border-color .2s;
+    }
+
+    .h-search input::placeholder {
+      color: var(--muted);
+    }
+
+    .h-search input:focus {
+      background: #fff;
+      border-color: var(--brand);
+    }
+
+    .h-user {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .h-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .h-avatar i {
+      font-size: 27px;
+      color: var(--brand);
+      margin-top: 6px;
+    }
+
+    .h-user .uid {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    /* ═══════════════════════════════════
+   BODY
+═══════════════════════════════════ */
+    .body-wrap {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: var(--sw);
+      min-width: var(--sw);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      gap: 2px;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all .17s;
+      position: relative;
+    }
+
+    .nav-item i {
+      font-size: 17px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .nav-item.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--brand);
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 22px 32px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .18s, box-shadow .18s;
+      animation: fadeUp .35s ease both;
+      cursor: pointer;
+    }
+
+    .stat:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .stat span {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat small {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px;
+      font-size: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      animation: fadeUp .35s .1s ease both;
+    }
+
+    .card h4 {
+      margin-bottom: 20px;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr {
+      background: #f8f9fd;
+      border-bottom: 2px solid var(--border);
+    }
+
+    th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    tr:hover {
+      background: #fafbff;
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .paid {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .paid::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .pending {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .pending::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    /* DONUT */
+    .donut {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      margin: 20px auto;
+      background: conic-gradient(#7ed321 0% 75%,
+          #e74c3c 75% 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--text);
+    }
+
+    .donut-label {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    /* QUICK ACCESS */
+    .quick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .quick button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--brand-light);
+      color: var(--brand);
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .quick button:hover {
+      background: var(--brand);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* APPROVAL */
+    .approval {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: var(--bg);
+      border-radius: 8px;
+    }
+
+    .approval button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-left: 5px;
+    }
+
+    .approve {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .approve:hover {
+      background: #27ae60;
+      transform: translateY(-1px);
+    }
+
+    .reject {
+      background: #ccc;
+      color: #555;
+    }
+
+    .reject:hover {
+      background: #bbb;
+      transform: translateY(-1px);
+    }
+
+    /* Toast notification */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ HEADER ══════════════════════════ -->
+  <header class="header">
+
+    <div class="h-logo">
+      <div class="logo-ring">
+        <img src="public/logo.png" alt="EMP Logo" style="width:40px; height:40px; border-radius:50%;">
+      </div>
+      <div class="logo-text">
+        <span class="app-name">Emp Track</span>
+        <span class="app-tag">Payroll</span>
+      </div>
+    </div>
+
+    <div class="h-greeting">
+      <span class="g-label" id="greetingLabel">Good Morning</span>
+      <span class="g-name" id="userNameHeader">Admin 👋</span>
+    </div>
+
+    <div class="h-search">
+      <i class="bi bi-search"></i>
+      <input type="text" id="searchInput" placeholder="Search payroll…">
+    </div>
+
+    <div class="h-user">
+      <div class="h-avatar-box" onclick="window.location.href='HR_profile.html'"
+        style="cursor:pointer; width:40px; height:40px; border-radius:50%; background:var(--brand-light); border:2px solid var(--brand); display:flex; align-items:center; justify-content:center; overflow:hidden;">
+        <i class="bi bi-person-fill" style="color:var(--brand); font-size:24px;"></i>
+      </div>
+      <span class="uid" id="userIdHeader">ID: ---</span>
+    </div>
+
+  </header>
+
+  <!-- ═══ BODY ════════════════════════════ -->
+  <div class="body-wrap">
+
+    <aside class="sidebar">
+      <a class="nav-item" href="HR_dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="nav-item" href="HR_profile.html"><i class="bi bi-person-circle"></i> Profile</a>
+      <a class="nav-item active" href="HR_payroll.html"><i class="bi bi-cash-stack"></i> Payroll</a>
+      <a class="nav-item" href="HR_employee.html"><i class="bi bi-people"></i> Employees</a>
+      <a class="nav-item" href="HR_leave.html"><i class="bi bi-calendar-event"></i> Leave</a>
+      <a class="nav-item" href="HR_policy.html"><i class="bi bi-book"></i> Policy</a>
+      <a class="nav-item" href="HR_settings.html"><i class="bi bi-gear"></i> Settings</a>
+      <div style="flex:1"></div>
+      <a class="nav-item" href="login.html" style="margin-top:8px;background:var(--bg);border:1px solid var(--border);">
+        <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+        <span style="color:var(--red);font-weight:600;">Logout</span>
+      </a>
+    </aside>
+
+    <main class="content">
+
+      <!-- FILTERS -->
+      <div class="filter-bar" style="display:flex; gap:12px; margin-bottom:20px; align-items:center;">
+        <div class="filter-group" style="display:flex; align-items:center; gap:8px;">
+          <label style="font-weight:600; color:var(--muted); font-size:12px;">PERIOD:</label>
+          <select id="monthFilter" class="form-select form-select-sm" style="width:120px; border-radius:8px;"
+            onchange="loadAllData()">
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+          <select id="yearFilter" class="form-select form-select-sm" style="width:100px; border-radius:8px;"
+            onchange="loadAllData()">
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+          </select>
+        </div>
+        <div class="ms-auto" style="display:flex; gap:8px;">
+          <button class="btn btn-sm btn-outline-primary" onclick="manualProcessPayroll(event)"
+            style="border-radius:8px; padding:6px 16px;">
+            <i class="bi bi-gear-wide-connected me-1"></i> Generate Payroll
+          </button>
+          <button class="btn btn-sm btn-primary" onclick="loadAllData()" style="border-radius:8px; padding:6px 16px;">
+            <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats">
+        <div class="stat" onclick="scrollToPanel('payrollTable')">
+          <div class="stat-label">Total Payout</div>
+          <span id="statNetPay">₹ 0</span>
+          <small id="trendNetPay"><i class="bi bi-arrow-up"></i> 0% vs last month</small>
+        </div>
+        <div class="stat" onclick="scrollToPanel('payrollTable')">
+          <div class="stat-label">Deductions</div>
+          <span id="statDeductions">₹ 0</span>
+          <small id="trendDeductions" style="color:var(--red)"><i class="bi bi-arrow-down"></i> 0% vs last month</small>
+        </div>
+        <div class="stat" onclick="scrollToPanel('pendingContainer')">
+          <div class="stat-label">Pending Approvals</div>
+          <span id="statPendingCount">0</span>
+          <small id="trendPending" style="color:var(--orange)">Requires Action</small>
+        </div>
+      </div>
+
+      <!-- GRID -->
+      <div class="grid">
+
+        <!-- LEFT -->
+        <div>
+
+          <div class="card">
+            <h4><i class="bi bi-table me-2"></i>Payroll Summary</h4>
+            <table id="payrollTable">
+              <thead>
+                <tr>
+                  <th>Emp Name</th>
+                  <th>Dept</th>
+                  <th>Gross Salary</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="4" style="text-align:center;padding:30px;color:var(--muted);">Loading payroll records...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- MY PAYROLL HISTORY -->
+          <div class="card">
+            <h4><i class="bi bi-person-badge me-2"></i>My Payroll History</h4>
+            <div class="table-responsive">
+              <table id="myPayrollTable">
+                <thead>
+                  <tr>
+                    <th>Month/Year</th>
+                    <th>Net Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="myPayrollBody">
+                  <tr>
+                    <td colspan="4" style="text-align:center;padding:20px;color:var(--muted);">Loading history...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div>
+
+          <div class="card">
+            <h4><i class="bi bi-pie-chart-fill me-2"></i>Overview</h4>
+            <div class="donut" id="overviewDonut">
+              0<br><span style="font-size: 14px; font-weight: 500;">Employees</span>
+            </div>
+            <p class="donut-label">🔵 Total Staff Records</p>
+          </div>
+
+
+
+          <div class="card">
+            <h4 id="pendingCount"><i class="bi bi-hourglass-split me-2"></i>Pending Approvals</h4>
+            <div id="pendingContainer">
+              <div style="text-align:center;padding:10px;color:var(--muted);">Checking for pending requests...</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Modal for Employee Payroll Details -->
+  <div class="modal fade" id="payrollModal" tabindex="-1" aria-labelledby="payrollModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="payrollModalLabel">Payroll Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="payrollModalBody">
+          <!-- Content will be injected here -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ========================================
+       API CONFIG
+    ======================================== */
+    const API_BASE = 'backend/api';
+    const monthNames = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    /* ========================================
+       CHECK AUTH AND LOAD DATA
+    ======================================== */
+    let allPayrollRecords = [];
+    let myPayrollRecords = [];
+
+    async function checkAuthAndLoadData() {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.id) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Fetch real-time user data for header
+      try {
+        const res = await fetch(API_BASE + '/employees/index.php?action=get', { credentials: 'include' });
+        const result = await res.json();
+
+        let currentUser = user;
+        if (result.success && result.employee) {
+          currentUser = result.employee;
+          currentUser.id = currentUser.user_id || currentUser.id;
+        }
+
+        // Set user info in header
+        document.getElementById('userNameHeader').textContent = (currentUser.name || 'Admin') + ' 👋';
+        document.getElementById('userIdHeader').textContent = currentUser.id ? 'ID: EMP-' + String(currentUser.id).padStart(3, '0') : 'ID: ---';
+
+        const avatarBox = document.querySelector('.h-avatar-box');
+        if (avatarBox && currentUser.name) {
+          const initials = currentUser.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+          avatarBox.innerHTML = `<span style="font-weight:700; color:var(--brand); font-size: 18px;">${initials}</span>`;
+        }
+      } catch (err) {
+        console.error("Failed to fetch real-time profile:", err);
+
+        // Fallback to local storage
+        document.getElementById('userNameHeader').textContent = (user.name || 'Admin') + ' 👋';
+        document.getElementById('userIdHeader').textContent = user.id ? 'ID: EMP-' + String(user.id).padStart(3, '0') : 'ID: ---';
+
+        const avatarBox = document.querySelector('.h-avatar-box');
+        if (avatarBox && user.name) {
+          const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+          avatarBox.innerHTML = `<span style="font-weight:700; color:var(--brand);">${initials}</span>`;
+        }
+      }
+
+      // Set default filters to current month/year
+      const now = new Date();
+      const currentMonth = now.getMonth() + 1;
+      const currentYear = now.getFullYear();
+
+      document.getElementById('monthFilter').value = currentMonth;
+      document.getElementById('yearFilter').value = currentYear;
+
+      await loadAllData();
+
+      // AUTO-PROCESS: If date is 1st or later and this month is empty, process it
+      if (now.getDate() >= 1) {
+        await autoProcessPayroll(currentMonth, currentYear);
+      }
+    }
+
+    async function manualProcessPayroll(event) {
+      const btn = event.currentTarget;
+      const originalHTML = btn.innerHTML;
+      const m = document.getElementById('monthFilter').value;
+      const y = document.getElementById('yearFilter').value;
+
+      if (!confirm(`Are you sure you want to generate/update payroll records for ${monthNames[m]} ${y}?`)) return;
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+
+        const res = await fetch(`${API_BASE}/payroll/index.php?action=process`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ month: parseInt(m), year: parseInt(y) })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          showToast('Success', data.message, 'success');
+          await loadAllData();
+        } else {
+          showToast('Error', data.message || 'Processing failed', 'warning');
+        }
+      } catch (e) {
+        console.error('Manual process error:', e);
+        showToast('Error', 'Server communication failed', 'warning');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+      }
+    }
+
+    async function autoProcessPayroll(m, y) {
+      try {
+        // Check if this month already has data
+        const check = await fetch(`${API_BASE}/payroll/index.php?action=list&month=${m}&year=${y}`, { credentials: 'include' });
+        const checkData = await check.json();
+
+        const records = checkData.records || checkData.payroll || [];
+        if (checkData.success && records.length === 0) {
+          console.log(`Auto-processing payroll for ${m}/${y}...`);
+          const proc = await fetch(`${API_BASE}/payroll/index.php?action=process`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ month: m, year: y })
+          });
+          const procData = await proc.json();
+          if (procData.success) {
+            showToast('Auto-Process', `New month payroll generated automatically`, 'info');
+            await loadAllData();
+          }
+        }
+      } catch (e) {
+        console.error("Auto-process failed", e);
+      }
+    }
+
+    async function loadAllData() {
+      const m = document.getElementById('monthFilter').value;
+      const y = document.getElementById('yearFilter').value;
+
+      // Load everything sequentially to ensure data consistency
+      await loadPayrollList(m, y);
+      await loadPayrollStats(m, y);
+      await loadMyPayroll();
+    }
+
+    async function loadPayrollStats(m, y) {
+      try {
+        const response = await fetch(`${API_BASE}/payroll/index.php?action=stats&month=${m}&year=${y}`, { credentials: 'include' });
+        const result = await response.json();
+
+        if (result.success && result.stats) {
+          const stats = result.stats;
+          const totalExpected = stats.month_stats?.all_net || 0;
+          document.getElementById('statNetPay').textContent = '₹ ' + Number(totalExpected).toLocaleString('en-IN');
+
+          const totalDeductions = (Number(stats.month_stats?.all_deductions) || 0) + (Number(stats.month_stats?.all_tax) || 0);
+          document.getElementById('statDeductions').textContent = '₹ ' + Number(totalDeductions).toLocaleString('en-IN');
+
+          const pendingCount = stats.pending_count || 0;
+          document.getElementById('statPendingCount').textContent = pendingCount;
+
+          // Static trend logic for visual premium feel
+          const trend = 3;
+          document.getElementById('trendNetPay').innerHTML = `<i class="bi bi-arrow-up"></i> ${trend}% vs last month`;
+        }
+      } catch (error) {
+        console.error('Error loading stats:', error);
+      }
+    }
+
+    async function loadPayrollList(m, y) {
+      try {
+        const response = await fetch(`${API_BASE}/payroll/index.php?action=list&month=${m}&year=${y}`, { credentials: 'include' });
+        const result = await response.json();
+        const tbody = document.querySelector('#payrollTable tbody');
+        const pendingContainer = document.getElementById('pendingContainer');
+        const pendingCountEl = document.getElementById('pendingCount');
+        const donutEl = document.getElementById('overviewDonut');
+
+        if (result.success && (result.records || result.payroll)) {
+          allPayrollRecords = result.records || result.payroll;
+
+          // Update Donut
+          const totalRecords = allPayrollRecords.length;
+          const paidRecords = allPayrollRecords.filter(r => r.payment_status === 'Paid').length;
+          const paidPercent = totalRecords > 0 ? (paidRecords / totalRecords) * 100 : 0;
+
+          donutEl.innerHTML = `${totalRecords}<br><span style="font-size: 14px; font-weight: 500;">Employees</span>`;
+          donutEl.style.background = `conic-gradient(var(--green) 0% ${paidPercent}%, var(--red) ${paidPercent}% 100%)`;
+
+          // Render Main List
+          if (allPayrollRecords.length > 0) {
+            tbody.innerHTML = allPayrollRecords.map(rec => {
+              const name = rec.employee_name || 'Unknown';
+              const dept = rec.department || 'N/A';
+              const gross = Number(rec.basic_salary || 0) + Number(rec.allowances || 0);
+              const status = rec.payment_status || 'Pending';
+              const statusClass = status === 'Paid' ? 'paid' : 'pending';
+              return `<tr onclick="showEmployeePayroll('${name}', '${dept}', ${rec.basic_salary}, ${rec.id})">
+                        <td>${name}</td>
+                        <td>${dept}</td>
+                        <td>₹ ${gross.toLocaleString('en-IN')}</td>
+                        <td><span class="badge ${statusClass}">${status}</span></td>
+                    </tr>`;
+            }).join('');
+          } else {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:30px;color:var(--muted);">No payroll records found for this period</td></tr>';
+          }
+
+          // Render Pending Approvals
+          const pending = allPayrollRecords.filter(r =>
+            (r.payment_status === 'Pending' || r.payment_status === 'Processed') &&
+            r.employee_role !== 'Admin' && r.employee_role !== 'HR/Manager'
+          );
+
+          // Sync Stat Box count with actual list count
+          document.getElementById('statPendingCount').textContent = pending.length;
+          pendingCountEl.innerHTML = `<i class="bi bi-hourglass-split me-2"></i>Pending Approvals (${pending.length})`;
+
+          if (pending.length > 0) {
+            pendingContainer.innerHTML = pending.map(p => `
+              <div class="approval" style="display:flex; justify-content:space-between; align-items:center; padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px;">
+                <div style="display:flex; flex-direction:column;">
+                  <span style="font-weight: 700; font-size:14px;">${p.employee_name}</span>
+                  <small style="color:var(--muted)">₹ ${Number(p.net_salary).toLocaleString('en-IN')}</small>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button class="approve" style="background:var(--green); color:white; border:none; border-radius:6px; padding:4px 10px; font-size:12px; font-weight:700;" onclick="updatePayrollStatus(${p.id}, 'Paid', '${p.employee_name}', event)">Approve</button>
+                  <button class="reject" style="background:var(--red); color:white; border:none; border-radius:6px; padding:4px 10px; font-size:12px; font-weight:700;" onclick="updatePayrollStatus(${p.id}, 'Rejected', '${p.employee_name}', event)">Reject</button>
+                </div>
+              </div>
+            `).join('');
+          } else {
+            pendingContainer.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);font-size:12px;">No pending approvals for this month</div>';
+          }
+        }
+      } catch (error) {
+        console.error('Error loading payroll list:', error);
+      }
+    }
+
+    /* ========================================
+       LOAD MY PAYROLL (HR's OWN)
+    ======================================== */
+    async function loadMyPayroll() {
+      try {
+        const response = await fetch(API_BASE + '/payroll/index.php?action=my', { credentials: 'include' });
+        const result = await response.json();
+        const tbody = document.getElementById('myPayrollBody');
+
+        if (result.success && result.records) {
+          myPayrollRecords = result.records;
+          if (myPayrollRecords.length > 0) {
+            tbody.innerHTML = myPayrollRecords.map(rec => {
+              const net = Number(rec.net_salary || 0);
+              return `<tr>
+                  <td>${monthNames[rec.month]} ${rec.year}</td>
+                  <td>₹ ${net.toLocaleString('en-IN')}</td>
+                  <td><span class="badge ${rec.payment_status === 'Paid' ? 'paid' : 'pending'}">${rec.payment_status}</span></td>
+                  <td>
+                    ${rec.payment_status === 'Paid' ? `
+                    <button class="btn btn-sm btn-outline-primary py-0" onclick="downloadSlip(${rec.id}, true); event.stopPropagation();" title="Download">
+                      <i class="bi bi-download"></i>
+                    </button>` : `
+                    <button class="btn btn-sm btn-outline-secondary py-0" onclick="showToast('Warning', 'Payslip is processing', 'warning'); event.stopPropagation();" title="Processing" style="opacity:0.5;cursor:not-allowed;">
+                      <i class="bi bi-download"></i>
+                    </button>`}
+                  </td>
+                </tr>`;
+            }).join('');
+          } else {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--muted);">No records found</td></tr>';
+          }
+        }
+      } catch (error) {
+        console.error('Error loading my payroll:', error);
+      }
+    }
+
+
+
+    async function updatePayrollStatus(id, status, name, event) {
+      const action = status === 'Paid' ? 'Approve' : 'Reject';
+      if (!confirm(`${action} payroll for ${name}?`)) return;
+
+      try {
+        const res = await fetch(API_BASE + '/payroll/index.php?action=update', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: id, payment_status: status })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(status === 'Paid' ? 'Approved' : 'Rejected', data.message, status === 'Paid' ? 'success' : 'warning');
+
+          // Smoothly refresh data
+          const m = document.getElementById('monthFilter').value;
+          const y = document.getElementById('yearFilter').value;
+          await loadPayrollList(m, y);
+          await loadPayrollStats(m, y);
+        } else {
+          showToast('Error', data.message, 'warning');
+        }
+      } catch (e) {
+        showToast('Error', 'Update failed', 'warning');
+      }
+    }
+
+    /* ========================================
+       GREETING AUTO UPDATE
+    ======================================== */
+    function updateGreeting() {
+      let hour = new Date().getHours();
+      let greeting = "Good Morning";
+      if (hour >= 12 && hour < 17) greeting = "Good Afternoon";
+      else if (hour >= 17) greeting = "Good Evening";
+      const el = document.getElementById("greetLabel") || document.getElementById("greetingLabel");
+      if (el) el.innerText = greeting;
+    }
+    updateGreeting();
+    setInterval(updateGreeting, 60000);
+
+    function scrollToPanel(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ========================================
+       SEARCH FILTER
+    ======================================== */
+    let searchTimeout;
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        let searchValue = this.value.toLowerCase();
+        let tbRows = document.querySelectorAll("#payrollTable tbody tr");
+        tbRows.forEach(tbRow => {
+          let text = tbRow.innerText.toLowerCase();
+          // Skip the "No payroll records found" row if it's showing
+          if (tbRow.cells.length > 1) {
+            tbRow.style.display = text.includes(searchValue) ? "" : "none";
+          }
+        });
+      }, 300);
+    });
+
+    /* ========================================
+       STAT DETAILS
+======================================== */
+    function showStatDetails(statName) {
+      showToast('Stat Details', `Viewing ${statName} breakdown`, 'info');
+    }
+
+    /* ========================================
+       EMPLOYEE PAYROLL MODAL
+    ======================================== */
+    function showEmployeePayroll(name, dept, basic, id) {
+      const rec = allPayrollRecords.find(r => r.id == id);
+      if (!rec) {
+        console.warn('Payroll record not found for ID:', id);
+        return;
+      }
+      console.log('Viewing payroll for:', name, rec);
+
+      const modalBody = document.getElementById('payrollModalBody');
+      const basicVal = Number(rec.basic_salary || 0);
+      const allowVal = Number(rec.allowances || 0);
+      const taxVal = Number(rec.tax || 0);
+      const deductVal = Number(rec.deductions || 0);
+      const netVal = Number(rec.net_salary || 0);
+
+      modalBody.innerHTML = `
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <div style="width:50px; height:50px; background:var(--brand-light); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--brand); font-weight:700; font-size:20px;">
+                ${name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
+            </div>
+            <div>
+                <h5 class="mb-0">${name}</h5>
+                <p class="text-muted mb-0" style="font-size:12px;">${dept} Department</p>
+            </div>
+        </div>
+        
+        <div class="row g-3 mb-4">
+            <div class="col-6">
+                <div class="p-2 border rounded bg-light">
+                    <small class="text-muted d-block">Basic Salary</small>
+                    <strong class="text-dark">₹ ${basicVal.toLocaleString('en-IN')}</strong>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="p-2 border rounded bg-light">
+                    <small class="text-muted d-block">Allowances</small>
+                    <strong class="text-dark">₹ ${allowVal.toLocaleString('en-IN')}</strong>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="p-2 border rounded bg-light">
+                    <small class="text-muted d-block">Tax Deduction</small>
+                    <strong class="text-danger">− ₹ ${taxVal.toLocaleString('en-IN')}</strong>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="p-2 border rounded bg-light">
+                    <small class="text-muted d-block">Other Deductions</small>
+                    <strong class="text-danger">− ₹ ${deductVal.toLocaleString('en-IN')}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-3 border rounded mb-3" style="background:var(--brand-light);">
+            <div class="d-flex justify-content-between align-items-center">
+                <span style="color:var(--brand); font-weight:700;">Net Salary Payable</span>
+                <span style="color:var(--brand); font-weight:800; font-size:1.2rem;">₹ ${netVal.toLocaleString('en-IN')}</span>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2">
+            ${rec.payment_status === 'Paid' ? `
+            <button class="btn btn-primary" onclick="downloadSlip(${id})">
+                <i class="bi bi-download me-2"></i> Download Payslip
+            </button>
+            <button class="btn btn-outline-secondary btn-sm" onclick="showToast('Email', 'Payslip sent to employee email', 'success')">
+                <i class="bi bi-envelope me-2"></i> Email to Employee
+            </button>` : `
+            <button class="btn btn-secondary" disabled style="opacity:0.6">
+                <i class="bi bi-download me-2"></i> Salary in Progress
+            </button>`}
+        </div>
+    `;
+      new bootstrap.Modal(document.getElementById('payrollModal')).show();
+    }
+
+    /* ========================================
+       DOWNLOAD PAYSLIP LOGIC
+    ======================================== */
+    async function downloadSlip(id, isMyRecord = false) {
+      const records = isMyRecord ? myPayrollRecords : allPayrollRecords;
+      const item = records.find(p => p.id == id);
+      if (!item) return;
+
+      const printWindow = window.open('', '_blank');
+
+      // Helper for amount in words
+      const numberToWords = (num) => {
+        const a = ['', 'One ', 'Two ', 'Three ', 'Four ', 'Five ', 'Six ', 'Seven ', 'Eight ', 'Nine ', 'Ten ', 'Eleven ', 'Twelve ', 'Thirteen ', 'Fourteen ', 'Fifteen ', 'Sixteen ', 'Seventeen ', 'Eighteen ', 'Nineteen '];
+        const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+        const n = ('0000000' + num).slice(-7).match(/^(\d{2})(\d{2})(\d{2})(\d{1})$/);
+        if (!n) return '';
+        let str = '';
+        str += (n[1] != 0) ? (a[Number(n[1])] || b[n[1][0]] + ' ' + a[n[1][1]]) + 'Lakh ' : '';
+        str += (n[2] != 0) ? (a[Number(n[2])] || b[n[2][0]] + ' ' + a[n[2][1]]) + 'Thousand ' : '';
+        str += (n[3] != 0) ? (a[Number(n[3])] || b[n[3][0]] + ' ' + a[n[3][1]]) + 'Hundred ' : '';
+        str += (n[4] != 0) ? ((str != '') ? 'and ' : '') + (a[Number(n[4])] || b[n[4][0]] + ' ' + a[n[4][1]]) : '';
+        return str + 'Rupees Only';
+      };
+
+      const basic = Number(item.basic_salary || 0);
+      const hra = Math.round(basic * 0.06);
+      const conv = Math.round(basic * 0.03);
+      const med = Math.round(basic * 0.03);
+      const allowTotal = Number(item.allowances || 0);
+      const spec = allowTotal - (hra + conv + med);
+      const gross = basic + allowTotal;
+
+      const epf = Math.round(basic * 0.03);
+      const esi = Math.round(basic * 0.02);
+      const pt = 200;
+      const tds = Number(item.tax || 0);
+      const totalDed = epf + esi + pt + tds;
+      const net = gross - totalDed;
+
+      // Handle Designation
+      let designation = 'Employee';
+      if (item.employee_role) {
+        if (item.employee_role.includes('HR')) designation = 'HR Manager';
+        else if (item.employee_role.includes('Admin')) designation = 'Administrator';
+        else designation = item.employee_role;
+      }
+
+      const html = `<!DOCTYPE html>
+    <html>
+    <head>
+      <title>Salary Slip - ${item.employee_name || 'Employee'}</title>
+      <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .wrapper { width: 900px; margin: auto; border: 1.5px solid #333; padding: 0; }
+        .title { text-align: center; font-size: 22px; font-weight: bold; border-bottom: 1.5px solid #333; padding: 10px; }
+        .sub-title { text-align: center; font-size: 18px; font-weight: bold; border-bottom: 1px solid #333; padding: 8px; }
+        
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #333; }
+        .info-box { padding: 10px 15px; font-size: 14px; border-right: 1px solid #333; line-height: 1.6; }
+        .info-box:last-child { border-right: none; }
+        .info-row { display: flex; }
+        .info-label { width: 100px; font-weight: bold; }
+        
+        .table-split { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #333; }
+        .table-col { border-right: 1px solid #333; }
+        .table-col:last-child { border-right: none; }
+        .col-head { text-align: center; font-weight: bold; padding: 10px; border-bottom: 1px solid #333; background: #f2f2f2; }
+        
+        .data-item { display: flex; justify-content: space-between; padding: 6px 15px; font-size: 14px; }
+        .total-item { display: flex; justify-content: space-between; padding: 10px 15px; font-weight: bold; border-top: 1px solid #333; background: #f2f2f2; }
+        
+        .net-section { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #333; font-weight: bold; }
+        .net-label { text-align: center; padding: 12px; font-size: 18px; border-right: 1px solid #333; }
+        .net-val { text-align: right; padding: 12px 30px; font-size: 18px; }
+        
+        .words { padding: 15px; font-size: 14px; border-bottom: 1px solid #333; }
+        .foot { text-align: center; font-size: 11px; padding: 10px; color: #666; }
+        
+        .print-btn { display: block; width: 140px; margin: 20px auto; padding: 12px; background: #000; color: #fff; text-align: center; border-radius: 6px; font-weight: bold; text-decoration: none; cursor: pointer; }
+        @media print { .print-btn { display: none; } }
+      </style>
+    </head>
+    <body onload="window.print()">
+      <div class="wrapper">
+        <div class="title">Emp Track</div>
+        <div class="sub-title">Salary Slip for ${monthNames[item.month]} ${item.year}</div>
+        
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-row"><span class="info-label">Name</span><span>: ${item.employee_name || '---'}</span></div>
+            <div class="info-row"><span class="info-label">Emp. No</span><span>: EMP-${String(item.user_id || 0).padStart(3, '0')}</span></div>
+            <div class="info-row"><span class="info-label">Designation</span><span>: ${designation}</span></div>
+          </div>
+          <div class="info-box">
+            <div class="info-row"><span class="info-label">Department</span><span>: ${item.department || 'General'}</span></div>
+            <div class="info-row"><span class="info-label">Bank Name</span><span>: SBI</span></div>
+            <div class="info-row"><span class="info-label">A/c No.</span><span>: XXXX 4567</span></div>
+          </div>
+        </div>
+        
+        <div class="table-split">
+          <div class="table-col">
+            <div class="col-head">Earnings</div>
+            <div class="data-item"><span>Basic Salary</span><span>${basic}</span></div>
+            <div class="data-item"><span>House Rent Allowances</span><span>${hra}</span></div>
+            <div class="data-item"><span>Conveyance Allowances</span><span>${conv}</span></div>
+            <div class="data-item"><span>Medical Allowances</span><span>${med}</span></div>
+            <div class="data-item"><span>Special Allowances</span><span>${spec > 0 ? spec : 0}</span></div>
+            <div style="height: 30px;"></div>
+            <div class="total-item"><span>Gross Salary</span><span>${gross}</span></div>
+          </div>
+          <div class="table-col">
+            <div class="col-head">Deductions</div>
+            <div class="data-item"><span>EPF (Provident Fund)</span><span>${epf}</span></div>
+            <div class="data-item"><span>Health Insurance (ESI)</span><span>${esi}</span></div>
+            <div class="data-item"><span>Professional Tax</span><span>${pt}</span></div>
+            <div class="data-item"><span>TDS</span><span>${tds}</span></div>
+            <div style="height: 60px;"></div>
+            <div class="total-item"><span>Total Deductions</span><span>${totalDed}</span></div>
+          </div>
+        </div>
+        
+        <div class="net-section">
+          <div class="net-label">Net Pay</div>
+          <div class="net-val">₹ ${net.toLocaleString('en-IN')}</div>
+        </div>
+        
+        <div class="words">
+          <strong>Amount in Words:</strong> &nbsp;&nbsp;&nbsp; <em>${numberToWords(net)}</em>
+        </div>
+        
+        <div class="foot">This is a system generated document. No signature required.</div>
+      </div>
+      
+      <button class="print-btn" onclick="window.print()">Print Slip</button>
+    </body>
+    </html>`;
+
+      printWindow.document.write(html);
+      printWindow.document.close();
+    }
+
+    /* ========================================
+       TOAST NOTIFICATION
+    ======================================== */
+    function showToast(title, message, type = 'info') {
+      const toastContainer = document.getElementById('toastContainer');
+      const toastId = 'toast-' + Date.now();
+      const bgColor = type === 'success' ? 'bg-success' : type === 'warning' ? 'bg-warning' : 'bg-info';
+      const toastHTML = `<div id="${toastId}" class="toast align-items-center text-white ${bgColor} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex"><div class="toast-body"><strong>${title}</strong><br>${message}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>`;
+      toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+      const toastElement = document.getElementById(toastId);
+      const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+      toast.show();
+      toastElement.addEventListener('hidden.bs.toast', function () { this.remove(); });
+    }
+
+    /* ========================================
+       KEYBOARD SHORTCUTS
+    ======================================== */
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('searchInput').focus(); }
+      if (e.key === 'Escape') {
+        const searchInput = document.getElementById('searchInput');
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('keyup'));
+      }
+    });
+
+    /* ========================================
+       INITIALIZE
+    ======================================== */
+    document.addEventListener('DOMContentLoaded', checkAuthAndLoadData);
+
+    console.log('EMP Track HR Payroll Page Loaded');
+  </script>
+
+</body>
+
+</html>

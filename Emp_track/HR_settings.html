@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emp Track – Settings</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --brand: #5b6df8;
+      --brand2: #4a5ce6;
+      --brand-light: #e4e8ff;
+      --bg: #eef1f7;
+      --surface: #ffffff;
+      --border: #ddd;
+      --text: #555;
+      --muted: #888;
+      --red: #e11d48;
+      --red-bg: #fff1f2;
+      --r: 10px;
+      --sw: 230px;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, .06), 0 2px 12px rgba(0, 0, 0, .04);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, .09);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      height: 70px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .07);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    .h-logo {
+      width: var(--sw);
+      min-width: var(--sw);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 16px;
+      border-right: 1px solid var(--border);
+    }
+
+    .logo-ring {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-ring i {
+      font-size: 24px;
+      color: var(--brand);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .logo-text .app-name {
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: -.2px;
+    }
+
+    .logo-text .app-tag {
+      font-size: .7rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      flex-shrink: 0;
+      padding-left: 16px;
+    }
+
+    .h-greeting .g-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: .2px;
+    }
+
+    .h-greeting .g-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .h-search {
+      flex: 1;
+      max-width: 360px;
+      position: relative;
+      margin-left: auto;
+    }
+
+    .h-search i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .h-search input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: background .2s, border-color .2s;
+    }
+
+    .h-search input::placeholder {
+      color: var(--muted);
+    }
+
+    .h-search input:focus {
+      background: #fff;
+      border-color: var(--brand);
+    }
+
+    .h-user {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .h-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .h-avatar i {
+      font-size: 27px;
+      color: var(--brand);
+      margin-top: 6px;
+    }
+
+    .h-user .uid {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    .body-wrap {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: var(--sw);
+      min-width: var(--sw);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      gap: 2px;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all .17s;
+      position: relative;
+    }
+
+    .nav-item i {
+      font-size: 17px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .nav-item.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--brand);
+    }
+
+    .sidebar-footer {
+      padding: 12px 0;
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .logout-btn {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--red-bg);
+      color: var(--red);
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+    }
+
+    .logout-btn:hover {
+      background: #ffe4e6;
+      transform: translateY(-1px);
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 22px 32px;
+    }
+
+    .page-header {
+      margin-bottom: 25px;
+      animation: fadeUp .35s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-header h2 {
+      color: #333;
+      font-weight: 700;
+      margin-bottom: 5px;
+      font-size: 24px;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .setting-card {
+      background: var(--surface);
+      padding: 30px;
+      border-radius: var(--r);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+      cursor: pointer;
+      border: 1px solid transparent;
+      animation: fadeUp .35s ease both;
+    }
+
+    .setting-card:nth-child(1) {
+      animation-delay: .05s
+    }
+
+    .setting-card:nth-child(2) {
+      animation-delay: .1s
+    }
+
+    .setting-card:nth-child(3) {
+      animation-delay: .15s
+    }
+
+    .setting-card:nth-child(4) {
+      animation-delay: .2s
+    }
+
+    .setting-card:nth-child(5) {
+      animation-delay: .25s
+    }
+
+    .setting-card:nth-child(6) {
+      animation-delay: .3s
+    }
+
+    .setting-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-light);
+    }
+
+    .setting-card i {
+      font-size: 32px;
+      color: var(--brand);
+      margin-bottom: 15px;
+      background: var(--brand-light);
+      padding: 15px;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .setting-card:hover i {
+      background: var(--brand);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .setting-card h3 {
+      font-size: 16px;
+      color: #333;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .setting-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+
+    <div class="h-logo">
+      <div class="logo-ring">
+        <img src="public/logo.png" alt="EMP Logo" style="width:40px; height:40px; border-radius:50%;">
+      </div>
+      <div class="logo-text">
+        <span class="app-name">Emp Track</span>
+        <span class="app-tag">Settings</span>
+      </div>
+    </div>
+
+    <div class="h-greeting">
+      <span class="g-label" id="greetingLabel">Good Morning</span>
+      <span class="g-name" id="userName">Admin 👋</span>
+    </div>
+
+    <div class="h-search">
+      <i class="bi bi-search"></i>
+      <input type="text" id="searchInput" placeholder="Search settings…">
+    </div>
+
+    <div class="h-user" onclick="window.location.href='HR_profile.html'" style="cursor:pointer">
+      <div class="h-avatar" id="headerAvatar">
+        <i class="bi bi-person-fill"></i>
+      </div>
+      <span class="uid" id="userId">ID: 123</span>
+    </div>
+
+  </header>
+
+  <div class="body-wrap">
+
+    <aside class="sidebar">
+      <a class="nav-item" href="HR_dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="nav-item" href="HR_profile.html"><i class="bi bi-person-circle"></i> Profile</a>
+      <a class="nav-item" href="HR_payroll.html"><i class="bi bi-cash-stack"></i> Payroll</a>
+      <a class="nav-item" href="HR_employee.html"><i class="bi bi-people"></i> Employees</a>
+      <a class="nav-item" href="HR_leave.html"><i class="bi bi-calendar-event"></i> Leave</a>
+      <a class="nav-item" href="HR_policy.html"><i class="bi bi-book"></i> Policy</a>
+      <a class="nav-item active" href="HR_settings.html"><i class="bi bi-gear"></i> Settings</a>
+      <div style="flex:1"></div>
+      <a class="nav-item" href="login.html" style="margin-top:8px;background:var(--bg);border:1px solid var(--border);">
+        <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+        <span style="color:var(--red);font-weight:600;">Logout</span>
+      </a>
+    </aside>
+
+    <main class="content">
+
+      <div class="page-header">
+        <h2>System Settings</h2>
+        <p>Manage your dashboard preferences and system configurations.</p>
+      </div>
+
+      <div class="settings-grid">
+
+        <div class="setting-card" onclick="openSetting('Profile Settings')">
+          <i class="bi bi-person-gear"></i>
+          <h3>Profile Settings</h3>
+          <p>Update your personal information and password.</p>
+        </div>
+
+        <div class="setting-card" onclick="openSetting('Security')">
+          <i class="bi bi-shield-check"></i>
+          <h3>Security</h3>
+          <p>Manage 2FA, login history, and connected devices.</p>
+        </div>
+
+        <div class="setting-card" onclick="openSetting('Notifications')">
+          <i class="bi bi-bell-fill"></i>
+          <h3>Notifications</h3>
+          <p>Configure email and push notification preferences.</p>
+        </div>
+
+        <div class="setting-card" onclick="openSetting('Appearance')">
+          <i class="bi bi-palette-fill"></i>
+          <h3>Appearance</h3>
+          <p>Customize dashboard theme and layout options.</p>
+        </div>
+
+        <div class="setting-card" onclick="openSetting('Categories')">
+          <i class="bi bi-diagram-3-fill"></i>
+          <h3>Categories</h3>
+          <p>Manage employee roles, departments, and designations.</p>
+        </div>
+
+        <div class="setting-card" onclick="openSetting('Backups')">
+          <i class="bi bi-database-fill"></i>
+          <h3>Backups</h3>
+          <p>Schedule system backups and data export.</p>
+        </div>
+
+        <div class="setting-card" onclick="openSetting('Integrations')">
+          <i class="bi bi-plug-fill"></i>
+          <h3>Integrations</h3>
+          <p>Connect third-party apps and services.</p>
+        </div>
+
+        <div class="setting-card" onclick="openSetting('API Access')">
+          <i class="bi bi-code-square"></i>
+          <h3>API Access</h3>
+          <p>Manage API keys and developer settings.</p>
+        </div>
+
+        <div class="setting-card" onclick="openSetting('Reports')">
+          <i class="bi bi-file-earmark-bar-graph"></i>
+          <h3>Reports</h3>
+          <p>Configure automated report generation.</p>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="settingsModalLabel">Settings</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="settingsModalBody">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" style="background: var(--brand); border: none;"
+            onclick="saveSetting()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const API_BASE = 'backend/api';
+
+    async function checkAuthAndLoadData() {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.id) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Fetch real-time user data for header
+      try {
+        const res = await fetch(API_BASE + '/employees/index.php?action=get', { credentials: 'include' });
+        const result = await res.json();
+
+        let currentUser = user;
+        if (result.success && result.employee) {
+          currentUser = result.employee;
+          currentUser.id = currentUser.user_id || currentUser.id;
+        }
+
+        // Set user info in header
+        document.getElementById('userName').textContent = (currentUser.name || 'Admin') + ' 👋';
+        document.getElementById('userId').textContent = currentUser.id ? 'ID: EMP-' + String(currentUser.id).padStart(3, '0') : 'ID: ---';
+
+        const avatarBox = document.getElementById('headerAvatar');
+        if (avatarBox && currentUser.name) {
+          const initials = currentUser.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+          avatarBox.innerHTML = `<span style="font-weight:700; color:var(--brand);">${initials}</span>`;
+        }
+      } catch (err) {
+        console.error("Failed to fetch real-time profile:", err);
+
+        // Fallback to local storage
+        document.getElementById('userName').textContent = (user.name || 'User') + ' 👋';
+        document.getElementById('userId').textContent = 'ID: ' + user.id;
+
+        const avatarBox = document.getElementById('headerAvatar');
+        if (avatarBox && user.name) {
+          const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+          avatarBox.innerHTML = `<span style="font-weight:700; color:var(--brand);">${initials}</span>`;
+        }
+      }
+    }
+
+    function updateGreeting() {
+      let hour = new Date().getHours();
+      let greeting = "Good Morning";
+      if (hour >= 12 && hour < 17) greeting = "Good Afternoon";
+      else if (hour >= 17) greeting = "Good Evening";
+      document.getElementById("greetingLabel").innerText = greeting;
+    }
+    updateGreeting();
+    setInterval(updateGreeting, 60000);
+
+    let searchTimeout;
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        let searchValue = this.value.toLowerCase();
+        let cards = document.querySelectorAll(".setting-card");
+        cards.forEach(card => {
+          let text = card.innerText.toLowerCase();
+          card.style.display = text.includes(searchValue) ? "" : "none";
+        });
+      }, 300);
+    });
+
+    function openSetting(settingName) {
+      const modalBody = document.getElementById('settingsModalBody');
+      document.getElementById('settingsModalLabel').textContent = settingName;
+
+      let content = '';
+      switch (settingName) {
+        case 'Profile Settings':
+          content = `<form>
+                <div class="mb-3"><label class="form-label">Full Name</label><input type="text" class="form-control" value="Admin User"></div>
+                <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" value="admin@emptrack.com"></div>
+                <div class="mb-3"><label class="form-label">Phone</label><input type="tel" class="form-control" value="+91 98765 43210"></div>
+                <div class="mb-3"><label class="form-label">New Password</label><input type="password" class="form-control" placeholder="Leave blank to keep current"></div>
+            </form>`;
+          break;
+        case 'Security':
+          content = `<div class="mb-3"><h6>Two-Factor Authentication</h6><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="2fa"><label class="form-check-label" for="2fa">Enable 2FA</label></div></div>`;
+          break;
+        case 'Notifications':
+          content = `<div class="mb-3"><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="emailNotif" checked><label class="form-check-label" for="emailNotif">Email Notifications</label></div><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="pushNotif" checked><label class="form-check-label" for="pushNotif">Push Notifications</label></div></div>`;
+          break;
+        case 'Categories':
+          content = `<div class="mb-3"><h6>Departments</h6><div class="d-flex gap-2 flex-wrap mb-3"><span class="badge bg-primary">Engineering</span><span class="badge bg-success">Marketing</span></div></div>`;
+          break;
+        default:
+          content = `<p>Configuration options for <strong>${settingName}</strong> will appear here.</p><p class="text-muted">This feature is currently under development.</p>`;
+      }
+      modalBody.innerHTML = content;
+      new bootstrap.Modal(document.getElementById('settingsModal')).show();
+    }
+
+    function saveSetting() {
+      const settingName = document.getElementById('settingsModalLabel').textContent;
+      showToast('Settings Saved', settingName + ' updated successfully', 'success');
+      bootstrap.Modal.getInstance(document.getElementById('settingsModal')).hide();
+    }
+
+    async function handleLogout() {
+      if (confirm('Are you sure you want to logout?')) {
+        try {
+          await fetch(API_BASE + '/auth/logout.php', { method: 'POST', credentials: 'include' });
+        } catch (e) { }
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        showToast('Logging Out', 'Redirecting to login page...', 'info');
+        setTimeout(() => { window.location.href = 'login.html'; }, 1000);
+      }
+    }
+
+    function showToast(title, message, type = 'info') {
+      const toastContainer = document.getElementById('toastContainer');
+      const toastId = 'toast-' + Date.now();
+      const bgColor = type === 'success' ? 'bg-success' : type === 'warning' ? 'bg-warning' : 'bg-info';
+      const toastHTML = '<div id="' + toastId + '" class="toast align-items-center text-white ' + bgColor + ' border-0" role="alert" aria-live="assertive" aria-atomic="true"><div class="d-flex"><div class="toast-body"><strong>' + title + '</strong><br>' + message + '</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>';
+      toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+      const toast = new bootstrap.Toast(document.getElementById(toastId), { delay: 3000 });
+      toast.show();
+      document.getElementById(toastId).addEventListener('hidden.bs.toast', function () { this.remove(); });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('searchInput').focus(); }
+      if (e.key === 'Escape') { document.getElementById('searchInput').value = ''; document.getElementById('searchInput').dispatchEvent(new Event('keyup')); }
+    });
+
+    document.addEventListener('DOMContentLoaded', checkAuthAndLoadData);
+
+    console.log('=================================');
+    console.log('EMP Track Settings Page Loaded');
+    console.log('Date:', new Date().toLocaleString());
+    console.log('=================================');
+  </script>
+
+</body>
+
+</html>

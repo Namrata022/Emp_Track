@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Emp Track</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="responsive_modern.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --brand: #2563eb;
+            --brand-light: #e0e7ff;
+            --bg: #f0f2f9;
+            --surface: #ffffff;
+            --border: #e4e7f0;
+            --text: #141928;
+            --muted: #7b82a0;
+            --green: #16a34a;
+            --green-bg: #d1fae5;
+            --orange: #ea8c1a;
+            --orange-bg: #fef3c7;
+            --red: #e03535;
+            --red-bg: #fee2e2;
+            --purple: #7c3aed;
+            --purple-bg: #ede9fe;
+            --sw: 230px;
+            --r: 13px;
+            --shadow: 0 1px 4px rgba(0, 0, 0, .06), 0 2px 12px rgba(0, 0, 0, .04);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 13.5px;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Header ─────────────────────────────── */
+        .header {
+            height: 68px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+
+        .h-logo {
+            width: var(--sw);
+            min-width: var(--sw);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-right: 20px;
+            border-right: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .logo-ring {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--brand-light);
+            border: 2px solid var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-text .app-name {
+            font-size: .92rem;
+            font-weight: 800;
+            color: var(--brand);
+            display: block;
+            line-height: 1.2;
+        }
+
+        .logo-text .app-tag {
+            font-size: .67rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .h-greeting {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+            flex-shrink: 0;
+            padding-left: 16px;
+        }
+
+        .h-greeting .g-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .h-greeting .g-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--brand);
+        }
+
+        /* Search */
+        .h-search {
+            flex: 1;
+            max-width: 360px;
+            position: relative;
+            margin-left: auto;
+        }
+
+        .h-search i {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .h-search input {
+            width: 100%;
+            padding: 8px 12px 8px 32px;
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+            transition: .2s;
+        }
+
+        .h-search input:focus {
+            background: #fff;
+            border-color: var(--brand);
+        }
+
+        .h-search input::placeholder {
+            color: var(--muted);
+        }
+
+        .h-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: auto;
+        }
+
+        .h-bell {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: .15s;
+        }
+
+        .h-bell:hover {
+            background: var(--brand-light);
+            border-color: var(--brand);
+        }
+
+        .h-bell i {
+            font-size: 16px;
+            color: var(--muted);
+        }
+
+        .h-bell:hover i {
+            color: var(--brand);
+        }
+
+        .h-bell .dot {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 14px;
+            height: 14px;
+            background: var(--red);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 9px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+        }
+
+        .h-user {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+            margin-left: 16px;
+            margin-right: 14px;
+        }
+
+        .h-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--brand-light);
+            border: 2px solid var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform .15s;
+        }
+
+        .h-avatar i {
+            font-size: 27px;
+            color: var(--brand);
+            margin-top: 6px;
+        }
+
+        .h-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .h-user .uid {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+
+        /* BODY */
+        .body-wrap {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* ── Sidebar ───────────────────────────────── */
+        .sidebar {
+            width: var(--sw);
+            min-width: var(--sw);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 18px 12px;
+            gap: 2px;
+            position: sticky;
+            top: 0;
+            height: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            color: var(--muted);
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .12s, color .12s;
+            font-size: 13.5px;
+            position: relative;
+            margin-bottom: 2px;
+        }
+
+        .nav-item i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .nav-item:hover {
+            background: var(--brand-light);
+            color: var(--brand);
+        }
+
+        .nav-item.active {
+            background: var(--brand-light);
+            color: var(--brand);
+            font-weight: 700;
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 18%;
+            bottom: 18%;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: var(--brand);
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            color: #fff;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+        }
+
+        .nav-badge.red {
+            background: var(--red);
+        }
+
+        .nav-badge.orange {
+            background: var(--orange);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .admin-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 12px;
+            border-radius: 8px;
+        }
+
+        .admin-av {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--brand);
+            color: #fff;
+            font-weight: 800;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .admin-name {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .admin-role {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        /* CONTENT */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        /* PAGE TOP */
+        .page-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-top h2 {
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .page-top p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .btn-add {
+            padding: 8px 16px;
+            background: var(--brand);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: .15s;
+        }
+
+        .btn-add:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, .25);
+        }
+
+        /* KPI */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .kpi {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: transform .15s, box-shadow .15s;
+            cursor: pointer;
+        }
+
+        .kpi:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+        }
+
+        .kpi:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: var(--shadow);
+        }
+
+        .kpi-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .kpi-icon.blue {
+            background: #dbeafe;
+            color: var(--brand);
+        }
+
+        .kpi-icon.green {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .kpi-icon.orange {
+            background: var(--orange-bg);
+            color: var(--orange);
+        }
+
+        .kpi-icon.purple {
+            background: var(--purple-bg);
+            color: var(--purple);
+        }
+
+        .kpi-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .kpi-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .kpi-sub {
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .kpi-sub.up {
+            color: var(--green);
+        }
+
+        .kpi-sub.down {
+            color: var(--red);
+        }
+
+        .kpi-sub.neu {
+            color: var(--muted);
+        }
+
+        /* GRIDS */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 14px;
+        }
+
+        .two-equal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        /* PANEL */
+        .panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .ph {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .ph h3 {
+            font-size: .88rem;
+            font-weight: 700;
+        }
+
+        .ph a {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--brand);
+            text-decoration: none;
+        }
+
+        .ph-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .chart-wrap {
+            height: 170px;
+            position: relative;
+        }
+
+        /* TABLE */
+        .emp-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .emp-table th {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .emp-table td {
+            padding: 11px 10px;
+            font-size: 12.5px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+            transition: background .15s;
+        }
+
+        .emp-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .emp-table tr.emp-row:hover td {
+            background: #f8fafc;
+        }
+
+        .emp-table tr.hidden {
+            display: none;
+        }
+
+        .emp-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .av {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10.5px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .av.a {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .av.b {
+            background: var(--purple-bg);
+            color: var(--purple);
+        }
+
+        .av.c {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .av.d {
+            background: var(--orange-bg);
+            color: #b45309;
+        }
+
+        .av.e {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        .emp-n {
+            font-weight: 600;
+            font-size: 12.5px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .pill {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        .pill.active {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .pill.leave {
+            background: var(--orange-bg);
+            color: var(--orange);
+        }
+
+        .pill.remote {
+            background: #dbeafe;
+            color: var(--brand);
+        }
+
+        .pill.new {
+            background: var(--purple-bg);
+            color: var(--purple);
+        }
+
+        /* ALERTS */
+        .alert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .alert-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: border-color .15s;
+            cursor: pointer;
+        }
+
+        .alert-item:hover {
+            border-color: var(--brand);
+            background: var(--brand-light);
+        }
+
+        .al-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .al-dot.red {
+            background: var(--red);
+        }
+
+        .al-dot.orange {
+            background: var(--orange);
+        }
+
+        .al-dot.green {
+            background: var(--green);
+        }
+
+        .al-dot.blue {
+            background: var(--brand);
+        }
+
+        .al-text {
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .al-text strong {
+            font-weight: 700;
+        }
+
+        .al-time {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* DEPT BARS */
+        .dept-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .dept-r {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .dept-top {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .dept-nm {
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .dept-ct {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .bar-track {
+            height: 6px;
+            background: var(--bg);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width .7s cubic-bezier(.4, 0, .2, 1);
+            width: 0;
+        }
+
+        /* QUICK ACTIONS */
+        .qa-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .qa {
+            padding: 11px 14px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text);
+            transition: .15s;
+        }
+
+        .qa:hover {
+            background: var(--brand-light);
+            border-color: var(--brand);
+            color: var(--brand);
+            transform: translateY(-1px);
+        }
+
+        .qa:active {
+            transform: scale(.97);
+        }
+
+        .qa i {
+            font-size: 15px;
+        }
+
+        /* TOAST */
+        .toast-wrap {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .toast {
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+            border: 1px solid;
+            min-width: 200px;
+            animation: toastIn .3s cubic-bezier(.34, 1.3, .7, 1) both;
+        }
+
+        .toast.success {
+            background: var(--green-bg);
+            color: var(--green);
+            border-color: #86efac;
+        }
+
+        .toast.info {
+            background: #dbeafe;
+            color: var(--brand);
+            border-color: #93c5fd;
+        }
+
+        .toast.warn {
+            background: var(--orange-bg);
+            color: var(--orange);
+            border-color: #fcd34d;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content>* {
+            animation: fadeUp .3s ease both;
+        }
+
+        .content>*:nth-child(1) {
+            animation-delay: .04s
+        }
+
+        .content>*:nth-child(2) {
+            animation-delay: .09s
+        }
+
+        .content>*:nth-child(3) {
+            animation-delay: .14s
+        }
+
+        .content>*:nth-child(4) {
+            animation-delay: .19s
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(2px);
+        }
+
+        .modal-card {
+            background: #fff;
+            width: 500px;
+            max-width: 95%;
+            border-radius: var(--r);
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: modalIn .3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-h {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-h h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .modal-close {
+            cursor: pointer;
+            color: var(--muted);
+            font-size: 20px;
+        }
+
+        .form-g {
+            margin-bottom: 15px;
+        }
+
+        .form-g label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        .form-g input,
+        .form-g select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13.5px;
+            outline: none;
+        }
+
+        .form-g input:focus,
+        .form-g select:focus {
+            border-color: var(--brand);
+        }
+
+        .modal-f {
+            display: flex;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .btn-m {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-m.sec {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .btn-m.pri {
+            background: var(--brand);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="h-logo">
+            <div class="logo-ring">
+                <img src="public/logo.png" alt="EMP Logo" style="width:75px; margin-bottom:2px;">
+            </div>
+            <div class="logo-text">
+                <span class="app-name">Emp Track</span>
+                <span class="app-tag">Admin Panel</span>
+            </div>
+        </div>
+
+        <div class="h-greeting">
+            <span class="g-label" id="greetLabel">Good Morning</span>
+            <span class="g-name" id="userNameHeader">Admin 👋</span>
+            <span id="liveClock"
+                style="font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px;">00:00:00 AM</span>
+        </div>
+
+        <div class="h-search">
+            <i class="bi bi-search"></i>
+            <input type="text" id="empSearch" placeholder="Search data…">
+        </div>
+
+        <div class="h-actions">
+            <div class="h-bell">
+                <i class="bi bi-bell"></i>
+                <span class="dot">2</span>
+            </div>
+            <div class="h-user" onclick="location.href='A_settings.html'" style="cursor:pointer">
+                <div class="h-avatar"><i class="bi bi-person-fill"></i></div>
+                <span class="uid" id="userIdHeader">ID: ADM-001</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="body-wrap">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <a class="nav-item active" href="A_dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a class="nav-item" href="A_Employee.html"><i class="bi bi-people"></i> Employees </a>
+            <a class="nav-item" href="A_leave.html"><i class="bi bi-calendar-event"></i> Leave </a>
+            <a class="nav-item" href="A_payroll.html"><i class="bi bi-cash-stack"></i> Payroll</a>
+            <a class="nav-item" href="A_reports.html"><i class="bi bi-bar-chart-line"></i> Reports</a>
+            <a class="nav-item" href="A_policy.html"><i class="bi bi-book"></i> Policy</a>
+            <a class="nav-item" href="A_settings.html"><i class="bi bi-gear"></i> Settings</a>
+            <div style="flex:1"></div>
+            <a class="nav-item" href="javascript:void(0)" onclick="handleLogout()"
+                style="margin-top:8px; background:var(--bg); border:1px solid var(--border);">
+                <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+                <span style="color:var(--red); font-weight:600;">Logout</span>
+            </a>
+        </aside>
+
+        <!-- CONTENT -->
+        <main class="content">
+
+            <!-- Page Top -->
+            <div class="page-top">
+                <div>
+                    <h2 id="greeting">Good Morning 👋</h2>
+                    <p>Here's what's happening today, <span id="todayDate"></span></p>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-row">
+                <div class="kpi" onclick="window.location.href='A_Employee.html'">
+                    <div class="kpi-icon blue"><i class="bi bi-people-fill"></i></div>
+                    <div>
+                        <div class="kpi-val" id="totalEmployees" data-count="0">0</div>
+                        <div class="kpi-lbl">Total Employees</div>
+                        <div class="kpi-sub up" id="newEmployeesSub"><i class="bi bi-arrow-up-short"></i> Loading...
+                        </div>
+                    </div>
+                </div>
+                <div class="kpi" onclick="window.location.href='A_Employee.html'">
+                    <div class="kpi-icon green"><i class="bi bi-patch-check-fill"></i></div>
+                    <div>
+                        <div class="kpi-val" id="presentToday" data-count="0">0</div>
+                        <div class="kpi-lbl">Present Today</div>
+                        <div class="kpi-sub up" id="attendanceRate">Loading...</div>
+                    </div>
+                </div>
+                <div class="kpi" onclick="window.location.href='A_leave.html'">
+                    <div class="kpi-icon orange"><i class="bi bi-calendar-x"></i></div>
+                    <div>
+                        <div class="kpi-val" id="onLeave" data-count="0">0</div>
+                        <div class="kpi-lbl">On Leave</div>
+                        <div class="kpi-sub neu" id="pendingApprovals">Loading...</div>
+                    </div>
+                </div>
+                <div class="kpi" onclick="window.location.href='A_payroll.html'">
+                    <div class="kpi-icon purple"><i class="bi bi-currency-rupee"></i></div>
+                    <div>
+                        <div class="kpi-val" id="payrollKpi">₹0</div>
+                        <div class="kpi-lbl">Monthly Payroll</div>
+                        <div class="kpi-sub down" id="payrollPending">Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="two-col">
+                <div class="panel">
+                    <div class="ph">
+                        <h3>Payroll Trend (6 Months)</h3><span class="ph-tag">₹ INR</span>
+                    </div>
+                    <div class="chart-wrap"><canvas id="payrollChart"></canvas></div>
+                </div>
+                <div class="panel">
+                    <div class="ph">
+                        <h3>This Week's Attendance</h3><span class="ph-tag">Mon – Fri</span>
+                    </div>
+                    <div class="chart-wrap"><canvas id="attendChart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Employees + Alerts -->
+            <div class="two-col">
+                <div class="panel">
+                    <div class="ph">
+                        <h3>Recent Employees</h3><a href="#">View All →</a>
+                    </div>
+                    <table class="emp-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="empTableBody">
+                            <tr>
+                                <td colspan="4" style="text-align:center; padding:30px; color:var(--muted);">Loading
+                                    employees...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="panel">
+                    <div class="ph">
+                        <h3>Alerts</h3>
+                        <span id="alertsCount"
+                            style="background:var(--red-bg);color:var(--red);font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;display:none;">0
+                            New</span>
+                    </div>
+                    <div class="alert-list" id="alertsList">
+                        <div class="alert-item"
+                            onclick="showToast('warn','<i class=\'bi bi-cash-stack\'></i> Redirecting to Payroll...');setTimeout(()=>location.href='A_payroll.html',1200)">
+                            <div class="al-dot red"></div>
+                            <div>
+                                <div class="al-text"><strong>Payroll:</strong> 12 payments need approval</div>
+                                <div class="al-time">2 min ago</div>
+                            </div>
+                        </div>
+                        <div class="alert-item"
+                            onclick="showToast('info','<i class=\'bi bi-calendar-check\'></i> Opening Leave management...')">
+                            <div class="al-dot orange"></div>
+                            <div>
+                                <div class="al-text"><strong>Leave Request:</strong> Sujal Darji — 3 days</div>
+                                <div class="al-time">1 hour ago</div>
+                            </div>
+                        </div>
+                        <div class="alert-item"
+                            onclick="showToast('success','<i class=\'bi bi-person-check-fill\'></i> Riya Shah profile ready to view')">
+                            <div class="al-dot green"></div>
+                            <div>
+                                <div class="al-text"><strong>New Hire:</strong> Riya Shah joined Engineering</div>
+                                <div class="al-time">3 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="alert-item"
+                            onclick="showToast('warn','<i class=\'bi bi-exclamation-triangle-fill\'></i> Marketing budget at 91%')">
+                            <div class="al-dot orange"></div>
+                            <div>
+                                <div class="al-text"><strong>Budget:</strong> Marketing dept at 91%</div>
+                                <div class="al-time">Yesterday</div>
+                            </div>
+                        </div>
+                        <div class="alert-item"
+                            onclick="showToast('info','<i class=\'bi bi-file-earmark-bar-graph\'></i> Generating September report...')">
+                            <div class="al-dot blue"></div>
+                            <div>
+                                <div class="al-text"><strong>Report:</strong> September analytics ready</div>
+                                <div class="al-time">Yesterday</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dept + Quick Actions -->
+            <div class="two-equal">
+                <div class="panel">
+                    <div class="ph">
+                        <h3>By Department</h3><span class="ph-tag" id="deptTotalTag">0 total</span>
+                    </div>
+                    <div class="dept-rows">
+                        <div class="dept-r">
+                            <div class="dept-top"><span class="dept-nm">Engineering</span><span class="dept-ct">48
+                                    people</span></div>
+                            <div class="bar-track">
+                                <div class="bar-fill" data-w="68%" style="background:#2563eb;"></div>
+                            </div>
+                        </div>
+                        <div class="dept-r">
+                            <div class="dept-top"><span class="dept-nm">Sales</span><span class="dept-ct">32
+                                    people</span></div>
+                            <div class="bar-track">
+                                <div class="bar-fill" data-w="45%" style="background:#16a34a;"></div>
+                            </div>
+                        </div>
+                        <div class="dept-r">
+                            <div class="dept-top"><span class="dept-nm">Marketing</span><span class="dept-ct">24
+                                    people</span></div>
+                            <div class="bar-track">
+                                <div class="bar-fill" data-w="34%" style="background:#ea8c1a;"></div>
+                            </div>
+                        </div>
+                        <div class="dept-r">
+                            <div class="dept-top"><span class="dept-nm">Operations</span><span class="dept-ct">22
+                                    people</span></div>
+                            <div class="bar-track">
+                                <div class="bar-fill" data-w="31%" style="background:#7c3aed;"></div>
+                            </div>
+                        </div>
+                        <div class="dept-r">
+                            <div class="dept-top"><span class="dept-nm">Design</span><span class="dept-ct">16
+                                    people</span></div>
+                            <div class="bar-track">
+                                <div class="bar-fill" data-w="22%" style="background:#0d9488;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="ph">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="qa-grid">
+
+                        <button class="qa" onclick="location.href='A_payroll.html'"><i class="bi bi-play-circle"
+                                style="color:var(--green)"></i> Run Payroll</button>
+                        <button class="qa"
+                            onclick="showToast('info','<i class=\'bi bi-calendar-check\'></i> Opening Leave module...')"><i
+                                class="bi bi-calendar-check" style="color:var(--orange)"></i> Review Leave</button>
+                        <button class="qa"
+                            onclick="showToast('success','<i class=\'bi bi-file-earmark-arrow-down\'></i> Report generating...')"><i
+                                class="bi bi-file-earmark-arrow-down" style="color:var(--purple)"></i> Export
+                            Report</button>
+                        <button class="qa"
+                            onclick="showToast('success','<i class=\'bi bi-envelope-check\'></i> Payslips sent to all employees!')"><i
+                                class="bi bi-envelope" style="color:var(--brand)"></i> Send Payslips</button>
+                        <button class="qa"
+                            onclick="showToast('info','<i class=\'bi bi-gear\'></i> Opening Settings...')"><i
+                                class="bi bi-gear" style="color:var(--muted)"></i> Settings</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <!-- ADD EMPLOYEE MODAL -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal-card">
+            <div class="modal-h">
+                <h3><i class="bi bi-person-plus-fill me-2" style="color:var(--brand)"></i>Add New Employee</h3>
+                <i class="bi bi-x-lg modal-close" onclick="closeAddModal()"></i>
+            </div>
+            <form id="addEmpForm" onsubmit="handleAddEmployee(event)">
+                <div class="form-g">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Enter employee name" required>
+                </div>
+                <div class="form-g">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="email@company.com" required>
+                </div>
+                <div class="form-g">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Set temporary password" required>
+                </div>
+                <div class="two-equal" style="gap:10px;">
+                    <div class="form-g">
+                        <label>Department</label>
+                        <select name="department" required>
+                            <option value="">Select Dept</option>
+                            <option>Engineering</option>
+                            <option>Design</option>
+                            <option>Marketing</option>
+                            <option>Sales</option>
+                            <option>Operations</option>
+                        </select>
+                    </div>
+                    <div class="form-g">
+                        <label>Position</label>
+                        <input type="text" name="position" placeholder="Job Title" required>
+                    </div>
+                </div>
+                <div class="modal-f">
+                    <button type="button" class="btn-m sec" onclick="closeAddModal()">Cancel</button>
+                    <button type="submit" class="btn-m pri" id="addSubmitBtn">Create Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ── 1. LIVE CLOCK ────────────────────────────────────────
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('liveClock').textContent =
+                now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // ── 2. GREETING + DATE ──────────────────────────────────
+        (function () {
+            const h = new Date().getHours();
+            const greet = h < 12 ? 'Good Morning 🌅' : h < 17 ? 'Good Afternoon ☀️' : 'Good Evening 🌙';
+            document.getElementById('greeting').textContent = greet;
+
+            const d = new Date();
+            document.getElementById('todayDate').textContent = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+        })();
+
+        // ── 3. COUNT-UP ANIMATION ───────────────────────────────
+        function countUp(el, target, prefix = '', suffix = '') {
+            if (!el) return;
+            let cur = 0;
+            const steps = 40;
+            const inc = target / steps;
+            const timer = setInterval(() => {
+                cur = Math.min(cur + inc, target);
+                el.textContent = prefix + Math.floor(cur).toLocaleString('en-IN') + suffix;
+                if (cur >= target) clearInterval(timer);
+            }, 25);
+        }
+
+        // ── 4. API & AUTH ───────────────────────────────────────
+        const API_BASE = 'backend/api';
+
+        async function checkAuthAndLoadData() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (!user.id || user.role !== 'Admin') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // GREETING & HEADER INFO
+            const hrs = new Date().getHours();
+            let greet = "Good Morning";
+            if (hrs >= 12 && hrs < 17) greet = "Good Afternoon";
+            if (hrs >= 17) greet = "Good Evening";
+
+            document.getElementById('greetLabel').textContent = greet;
+            document.getElementById('userNameHeader').textContent = (user.name || 'Admin') + ' 👋';
+            document.getElementById('userIdHeader').textContent = 'ID: ADM-' + String(user.id).padStart(3, '0');
+
+            await loadDashboardStats();
+            await loadEmployees();
+        }
+
+        // ── 5. DASHBOARD STATS & TRENDS ─────────────────────────
+        let payrollChart, attendChart;
+
+        async function loadDashboardStats() {
+            try {
+                const response = await fetch(API_BASE + '/dashboard/stats.php', { credentials: 'include' });
+                const result = await response.json();
+                if (result.success && result.stats) {
+                    const stats = result.stats.dashboard || {};
+
+                    // KPI Cards
+                    const totalEmp = stats.total_employees || 0;
+                    countUp(document.getElementById('totalEmployees'), totalEmp);
+                    document.getElementById('newEmployeesSub').innerHTML = `<i class="bi bi-arrow-up-short"></i> ${stats.new_employees || 0} new this month`;
+
+                    const onLeave = stats.on_leave_today || 0;
+                    const present = totalEmp - onLeave;
+                    countUp(document.getElementById('presentToday'), present);
+                    const rate = totalEmp > 0 ? Math.round((present / totalEmp) * 100) : 0;
+                    document.getElementById('attendanceRate').textContent = rate + '% attendance rate';
+
+                    countUp(document.getElementById('onLeave'), onLeave);
+                    document.getElementById('pendingApprovals').textContent = (stats.pending_leave || 0) + ' pending requests';
+
+                    const payroll = parseFloat(stats.total_payroll) || 0;
+                    const payEl = document.getElementById('payrollKpi');
+                    if (payroll === 0) {
+                        payEl.textContent = '₹0';
+                    } else {
+                        let c = 0;
+                        const t = setInterval(() => {
+                            c = Math.min(c + Math.ceil(payroll / 40), payroll);
+                            payEl.textContent = '₹' + c.toLocaleString('en-IN');
+                            if (c >= payroll) clearInterval(t);
+                        }, 18);
+                    }
+
+                    // Dept Breakdown
+                    if (stats.department_breakdown) {
+                        const container = document.querySelector('.dept-rows');
+                        const colors = ['#2563eb', '#16a34a', '#ea8c1a', '#7c3aed', '#0d9488'];
+                        container.innerHTML = stats.department_breakdown.map((d, i) => {
+                            const perc = totalEmp > 0 ? Math.round((d.count / totalEmp) * 100) : 0;
+                            return `<div class="dept-r">
+                                <div class="dept-top"><span class="dept-nm">${d.department}</span><span class="dept-ct">${d.count} people</span></div>
+                                <div class="bar-track"><div class="bar-fill" style="width: ${perc}%; background: ${colors[i % colors.length]};"></div></div>
+                            </div>`;
+                        }).join('');
+                    }
+
+                    // Charts
+                    if (payrollChart) payrollChart.destroy();
+                    if (attendChart) attendChart.destroy();
+                    initCharts(stats.payroll_trend, stats.attendance_trend);
+
+                    // Dynamic Badges & Totals
+                    document.getElementById('sidebarEmpBadge').textContent = totalEmp;
+                    document.getElementById('deptTotalTag').textContent = totalEmp + ' total';
+
+                    const pendingL = stats.pending_leave || 0;
+                    const leafBadge = document.getElementById('sidebarLeaveBadge');
+                    if (pendingL > 0) {
+                        leafBadge.textContent = pendingL;
+                        leafBadge.style.display = 'inline-block';
+                    }
+
+                    // Populate Alerts List
+                    const alertsList = document.getElementById('alertsList');
+                    let activeAlerts = [];
+
+                    if (pendingL > 0) {
+                        activeAlerts.push({
+                            type: 'red',
+                            title: 'Leave Requests',
+                            msg: `${pendingL} requests need attention`,
+                            time: 'Needs approval',
+                            link: 'A_leave.html'
+                        });
+                    }
+
+                    if (stats.new_employees > 0) {
+                        activeAlerts.push({
+                            type: 'green',
+                            title: 'New Hires',
+                            msg: `${stats.new_employees} new employees joined this month`,
+                            time: 'Active cycle',
+                            link: 'A_Employee.html'
+                        });
+                    }
+
+                    if (stats.pending_tasks > 0) {
+                        activeAlerts.push({
+                            type: 'blue',
+                            title: 'Pending Tasks',
+                            msg: `${stats.pending_tasks} open tasks across departments`,
+                            time: 'In progress',
+                            link: '#'
+                        });
+                    }
+
+                    if (activeAlerts.length > 0) {
+                        document.getElementById('alertsCount').style.display = 'inline-block';
+                        document.getElementById('alertsCount').textContent = activeAlerts.length + ' New';
+                        alertsList.innerHTML = activeAlerts.map(al => `
+                            <div class="alert-item" onclick="location.href='${al.link}'">
+                                <div class="al-dot ${al.type}"></div>
+                                <div>
+                                    <div class="al-text"><strong>${al.title}:</strong> ${al.msg}</div>
+                                    <div class="al-time">${al.time}</div>
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        alertsList.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);font-size:12px;">No active alerts today</div>';
+                        document.getElementById('alertsCount').style.display = 'none';
+                    }
+                }
+            } catch (error) { console.error('Error loading stats:', error); }
+        }
+
+        function initCharts(payrollData = [], attendData = []) {
+            const payrollCtx = document.getElementById('payrollChart').getContext('2d');
+            payrollChart = new Chart(payrollCtx, {
+                type: 'line',
+                data: {
+                    labels: payrollData.length ? payrollData.map(d => d.month) : ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+                    datasets: [{
+                        label: 'Payroll',
+                        data: payrollData.length ? payrollData.map(d => d.total) : [780000, 810000, 840000, 870000, 898000, 935975],
+                        borderColor: '#2563eb', tension: 0.4, fill: true, backgroundColor: 'rgba(37,99,235,0.05)', borderWidth: 2
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            const attendCtx = document.getElementById('attendChart').getContext('2d');
+            attendChart = new Chart(attendCtx, {
+                type: 'bar',
+                data: {
+                    labels: attendData.length ? attendData.map(d => d.day) : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+                    datasets: [
+                        { label: 'Present', data: attendData.length ? attendData.map(d => d.present) : [120, 115, 125, 110, 118], backgroundColor: '#2563eb', borderRadius: 4 },
+                        { label: 'Absent', data: attendData.length ? attendData.map(d => d.absent) : [10, 15, 5, 20, 12], backgroundColor: '#fee2e2', borderRadius: 4 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        // ── 6. RECENT EMPLOYEES ─────────────────────────────────
+        async function loadEmployees() {
+            try {
+                const response = await fetch(API_BASE + '/employees/index.php?action=list', { credentials: 'include' });
+                const result = await response.json();
+                const tbody = document.getElementById('empTableBody');
+                if (result.success && result.employees) {
+                    const emps = result.employees.slice(0, 5);
+                    tbody.innerHTML = emps.map((emp, i) => `
+                        <tr class="emp-row" data-name="${emp.name.toLowerCase()}">
+                            <td><div class="emp-cell"><div class="av ${['a', 'b', 'c', 'd', 'e'][i % 5]}">${emp.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}</div><span class="emp-n">${emp.name}</span></div></td>
+                            <td style="color:var(--muted);font-size:12px;">${emp.department || 'N/A'}</td>
+                            <td><span class="pill ${emp.is_active ? 'active' : 'inactive'}">${emp.is_active ? 'Active' : 'Inactive'}</span></td>
+                            <td style="color:var(--muted);font-size:12px;">${emp.join_date ? new Date(emp.join_date).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : 'N/A'}</td>
+                        </tr>`).join('');
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        // ── 7. MODAL ACTIONS ──────────────────────────────────
+        function openAddModal() { document.getElementById('addModal').style.display = 'flex'; }
+        function closeAddModal() { document.getElementById('addModal').style.display = 'none'; }
+
+        async function handleAddEmployee(e) {
+            e.preventDefault();
+            const btn = document.getElementById('addSubmitBtn');
+            btn.disabled = true; btn.textContent = 'Processing...';
+            const data = Object.fromEntries(new FormData(e.target).entries());
+            try {
+                const res = await fetch(API_BASE + '/employees/index.php?action=create', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include', body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    showToast('success', 'Employee created successfully!');
+                    closeAddModal(); e.target.reset();
+                    loadDashboardStats(); loadEmployees();
+                } else { showToast('warn', result.message || 'Error occurred'); }
+            } catch (err) { showToast('warn', 'Server connection failed'); }
+            finally { btn.disabled = false; btn.textContent = 'Create Employee'; }
+        }
+
+        // ── 8. TOAST & LOGOUT ──────────────────────────────────
+        function showToast(type, msg) {
+            const wrap = document.getElementById('toastWrap');
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            el.innerHTML = `<span>${msg}</span>`;
+            wrap.appendChild(el);
+            setTimeout(() => {
+                el.style.animation = 'toastOut .3s ease forwards';
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+
+        async function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                await fetch(API_BASE + '/auth/logout.php', { method: 'POST', credentials: 'include' });
+                localStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+
+        document.getElementById('empSearch').addEventListener('input', function () {
+            const q = this.value.toLowerCase().trim();
+            document.querySelectorAll('.emp-row').forEach(row => {
+                const name = row.dataset.name || '';
+                row.style.display = name.includes(q) ? '' : 'none';
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', checkAuthAndLoadData);
+    </script>
+  <script src="responsive_helper.js"></script>
+</body>
+
+</html>

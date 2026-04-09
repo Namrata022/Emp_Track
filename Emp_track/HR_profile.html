@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Profile – Emp Track</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand: #5b6df8;
+            --brand2: #4a5ce6;
+            --brand-light: #e4e8ff;
+            --bg: #eef1f7;
+            --surface: #ffffff;
+            --border: #ddd;
+            --text: #555;
+            --muted: #888;
+            --green: #2ecc71;
+            --green-bg: #d1fae5;
+            --orange: #ff9f43;
+            --orange-bg: #fef3c7;
+            --red: #e74c3c;
+            --red-bg: #fee2e2;
+            --blue: #4f8cff;
+            --blue-bg: #dbeafe;
+            --sw: 230px;
+            --shadow-sm: 0 1px 4px rgba(0, 0, 0, .06), 0 2px 12px rgba(0, 0, 0, .04);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, .09);
+            --r: 13px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        .header {
+            height: 70px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .07);
+            border-bottom: 1px solid var(--border);
+            z-index: 20;
+        }
+
+        .h-logo {
+            width: var(--sw);
+            min-width: var(--sw);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-right: 16px;
+            border-right: 1px solid var(--border);
+        }
+
+        .logo-ring {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--brand-light);
+            border: 2px solid var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-text .app-name {
+            font-size: .95rem;
+            font-weight: 800;
+            color: var(--brand);
+            letter-spacing: -.2px;
+        }
+
+        .logo-text .app-tag {
+            font-size: .7rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .h-spacer {
+            flex: 1;
+        }
+
+        .h-search {
+            max-width: 360px;
+            width: 100%;
+            position: relative;
+        }
+
+        .h-search i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .h-search input {
+            width: 100%;
+            padding: 9px 14px 9px 36px;
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+            transition: background .2s, border-color .2s;
+        }
+
+        .h-search input:focus {
+            background: #fff;
+            border-color: var(--brand);
+        }
+
+        .h-user {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+        .h-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--brand-light);
+            border: 2px solid var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .h-avatar i {
+            font-size: 27px;
+            color: var(--brand);
+            margin-top: 6px;
+        }
+
+        .h-user .uid {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+
+        /* BODYWRAP */
+        .body-wrap {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sw);
+            min-width: var(--sw);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 18px 12px;
+            gap: 2px;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            color: var(--muted);
+            font-weight: 500;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all .17s;
+            position: relative;
+        }
+
+        .nav-item i {
+            font-size: 17px;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .nav-item:hover {
+            background: var(--brand-light);
+            color: var(--brand);
+        }
+
+        .nav-item.active {
+            background: var(--brand-light);
+            color: var(--brand);
+            font-weight: 700;
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 18%;
+            bottom: 18%;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: var(--brand);
+        }
+
+        /* CONTENT */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 22px 22px 32px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* PROFILE HERO */
+        .profile-hero {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+            animation: fadeUp .3s ease both;
+        }
+
+        .profile-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .profile-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--brand-light);
+            border: 3px solid var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--brand);
+        }
+
+        .profile-name {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #333;
+        }
+
+        .profile-eid {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 500;
+            margin: 2px 0 8px;
+        }
+
+        .profile-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .role-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: var(--brand-light);
+            color: var(--brand);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .active-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: var(--green-bg);
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .active-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-outline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            transition: all .17s;
+        }
+
+        .btn-outline:hover {
+            background: var(--brand-light);
+            color: var(--brand);
+            border-color: var(--brand);
+        }
+
+        /* PANEL */
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+            animation: fadeUp .3s .1s ease both;
+        }
+
+        .panel-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title i {
+            color: var(--brand);
+            font-size: 18px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 30px;
+        }
+
+        .detail-field .d-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 5px;
+        }
+
+        .detail-field .d-val {
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+        }
+
+        .modal-box {
+            background: var(--surface);
+            width: 450px;
+            max-width: 95%;
+            border-radius: var(--r);
+            padding: 28px;
+            box-shadow: var(--shadow-md);
+            animation: fadeUp .3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #333;
+        }
+
+        .modal-close {
+            cursor: pointer;
+            font-size: 22px;
+            color: var(--muted);
+            transition: color .2s;
+        }
+
+        .modal-close:hover {
+            color: var(--red);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 15px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 4px var(--brand-light);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn-modal {
+            flex: 1;
+            padding: 11px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all .2s;
+        }
+
+        .btn-save {
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .btn-save:hover {
+            background: var(--brand2);
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel {
+            background: #f8f9fa;
+            border-color: var(--border);
+            color: #666;
+        }
+
+        .btn-cancel:hover {
+            background: #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="h-logo">
+            <div class="logo-ring">
+                <img src="public/logo.png" alt="EMP Logo" style="width:40px; height:40px; border-radius:50%;"
+                    onerror="this.src='https://ui-avatars.com/api/?name=HR&background=5b6df8&color=fff'">
+            </div>
+            <div class="logo-text">
+                <span class="app-name">Emp Track</span>
+                <span class="app-tag">HR Management</span>
+            </div>
+        </div>
+        <div class="h-spacer"></div>
+        <div class="h-search">
+            <i class="bi bi-search"></i>
+            <input type="text" placeholder="Search…">
+        </div>
+        <div class="h-user">
+            <div class="h-avatar" id="headerAvatar"><i class="bi bi-person-fill"></i></div>
+            <span class="uid" id="headerUid">ID: EMP-000</span>
+        </div>
+    </header>
+
+    <!-- BODY -->
+    <div class="body-wrap">
+
+        <aside class="sidebar">
+            <a class="nav-item" href="HR_dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a class="nav-item active" href="HR_profile.html"><i class="bi bi-person-circle"></i> Profile</a>
+            <a class="nav-item" href="HR_payroll.html"><i class="bi bi-cash-stack"></i> Payroll</a>
+            <a class="nav-item" href="HR_employee.html"><i class="bi bi-people"></i> Employees</a>
+            <a class="nav-item" href="HR_leave.html"><i class="bi bi-calendar-event"></i> Leave</a>
+            <a class="nav-item" href="HR_policy.html"><i class="bi bi-book"></i> Policy</a>
+            <a class="nav-item" href="HR_settings.html"><i class="bi bi-gear"></i> Settings</a>
+            <div style="flex:1"></div>
+            <a class="nav-item" href="login.html"
+                style="margin-top:8px;background:var(--bg);border:1px solid var(--border);">
+                <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+                <span style="color:var(--red);font-weight:600;">Logout</span>
+            </a>
+        </aside>
+
+        <main class="content">
+
+            <!-- Profile Hero -->
+            <div class="profile-hero">
+                <div class="profile-left">
+                    <div class="profile-avatar" id="heroAvatar">HR</div>
+                    <div>
+                        <div class="profile-name" id="heroName">Loading...</div>
+                        <div class="profile-eid" id="heroEid">Employee ID: ---</div>
+                        <div class="profile-badges">
+                            <span class="role-badge" id="heroRole">HR Manager</span>
+                            <span class="active-badge">Active</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn-outline" onclick="openEditModal()"><i class="bi bi-pencil-square"></i> Edit
+                        Profile</button>
+                </div>
+            </div>
+
+            <!-- Personal Info -->
+            <div class="panel">
+                <div class="panel-title"><i class="bi bi-person-badge"></i> Personal Information</div>
+                <div class="detail-grid">
+                    <div class="detail-field">
+                        <div class="d-label">Full Name</div>
+                        <div class="d-val" id="dispName">Loading...</div>
+                    </div>
+                    <div class="detail-field">
+                        <div class="d-label">Email Address</div>
+                        <div class="d-val" id="dispEmail">Loading...</div>
+                    </div>
+                    <div class="detail-field">
+                        <div class="d-label">Phone Number</div>
+                        <div class="d-val" id="dispPhone">Loading...</div>
+                    </div>
+                    <div class="detail-field">
+                        <div class="d-label">Date of Birth</div>
+                        <div class="d-val" id="dispDob">Loading...</div>
+                    </div>
+                    <div class="detail-field" style="grid-column: span 2;">
+                        <div class="d-label">Residential Address</div>
+                        <div class="d-val" id="dispAddress">Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Info -->
+            <div class="panel">
+                <div class="panel-title"><i class="bi bi-briefcase"></i> Professional Details</div>
+                <div class="detail-grid">
+                    <div class="detail-field">
+                        <div class="d-label">Department</div>
+                        <div class="d-val" id="dispDept">Human Resources</div>
+                    </div>
+                    <div class="detail-field">
+                        <div class="d-label">Designation</div>
+                        <div class="d-val" id="dispPos">HR Manager</div>
+                    </div>
+                    <div class="detail-field">
+                        <div class="d-label">Joined Date</div>
+                        <div class="d-val" id="dispJoin">Loading...</div>
+                    </div>
+                    <div class="detail-field">
+                        <div class="d-label">Employment Type</div>
+                        <div class="d-val" id="dispType">Full-time</div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title"><i class="bi bi-pencil-square me-2" style="color:var(--brand)"></i> Edit
+                    Profile</div>
+                <i class="bi bi-x-lg modal-close" onclick="closeEditModal()"></i>
+            </div>
+            <form id="editForm" onsubmit="handleSaveProfile(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="editPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="editDob" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Residential Address</label>
+                    <textarea id="editAddress" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-modal btn-cancel" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="btn-modal btn-save" id="saveBtn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'backend/api';
+        let currentData = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadProfileData();
+        });
+
+        function checkAuth() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (!user.id) {
+                window.location.href = 'login.html';
+                return;
+            }
+            updateGreeting();
+            setInterval(updateGreeting, 60000);
+        }
+
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greeting = 'Good Morning';
+            if (hour >= 12 && hour < 18) greeting = 'Good Afternoon';
+            else if (hour >= 18) greeting = 'Good Evening';
+            const gl = document.getElementById('greetLabel');
+            if (gl) gl.textContent = greeting;
+        }
+
+        async function loadProfileData() {
+            try {
+                const res = await fetch(API_BASE + '/employees/index.php?action=get', { credentials: 'include' });
+                const result = await res.json();
+
+                if (result.success && result.employee) {
+                    currentData = result.employee;
+                    updateUI(currentData);
+                }
+            } catch (err) {
+                console.error("Fetch error:", err);
+            }
+        }
+
+        function updateUI(data) {
+            const uId = data.user_id || data.id;
+            const formattedId = 'EMP-' + String(uId).padStart(3, '0');
+
+            // Header
+            const uidElem = document.getElementById('headerUid') || document.getElementById('userIdHeader');
+            if (uidElem) uidElem.textContent = 'ID: ' + formattedId;
+
+            const nameElem = document.getElementById('userNameHeader');
+            if (nameElem) nameElem.textContent = data.name + ' 👋';
+
+            const initials = data.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+            const hb = document.getElementById('headerAvatarBox') || document.getElementById('headerAvatar');
+            if (hb) hb.innerHTML = `<span style="font-weight:700; color:var(--brand);">${initials}</span>`;
+
+            // Hero
+            document.getElementById('heroName').textContent = data.name;
+            document.getElementById('heroEid').textContent = 'Employee ID: ' + formattedId;
+            document.getElementById('heroAvatar').textContent = initials;
+            document.getElementById('heroRole').textContent = data.position || 'HR Manager';
+
+            // Details
+            document.getElementById('dispName').textContent = data.name;
+            document.getElementById('dispEmail').textContent = data.email;
+            document.getElementById('dispPhone').textContent = data.phone || 'Not Set';
+            document.getElementById('dispDob').textContent = data.dob || 'Not Set';
+            document.getElementById('dispAddress').textContent = data.address || 'Not Set';
+            document.getElementById('dispDept').textContent = data.department || 'Human Resources';
+            document.getElementById('dispPos').textContent = data.position || 'HR Manager';
+            document.getElementById('dispJoin').textContent = data.join_date || 'N/A';
+            document.getElementById('dispType').textContent = data.employment_type || 'Full-time';
+        }
+
+        function openEditModal() {
+            if (!currentData) return;
+            document.getElementById('editName').value = currentData.name;
+            document.getElementById('editPhone').value = currentData.phone || '';
+            document.getElementById('editDob').value = currentData.dob || '';
+            document.getElementById('editAddress').value = currentData.address || '';
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        async function handleSaveProfile(e) {
+            e.preventDefault();
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+
+            const payload = {
+                name: document.getElementById('editName').value,
+                phone: document.getElementById('editPhone').value,
+                dob: document.getElementById('editDob').value,
+                address: document.getElementById('editAddress').value
+            };
+
+            try {
+                const res = await fetch(API_BASE + '/employees/index.php?action=update', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await res.json();
+                if (result.success) {
+                    alert('Profile updated successfully!');
+                    closeEditModal();
+                    loadProfileData();
+                } else {
+                    alert(result.message || 'Update failed');
+                }
+            } catch (err) {
+                alert('Connection error');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save Changes';
+            }
+        }
+
+        async function handleLogout() {
+            try {
+                await fetch(API_BASE + '/auth/logout.php', { method: 'POST', credentials: 'include' });
+            } catch (e) { }
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+
+        // Modal click outside
+        window.onclick = function (event) {
+            const modal = document.getElementById('editModal');
+            if (event.target == modal) closeEditModal();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payroll – Emp Track</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="responsive_modern.css">
+
+  <style>
+    /* ── Tokens ─────────────────────────────── */
+    :root {
+      --brand: #4a55e0;
+      --brand-light: #eef0ff;
+      --bg: #f0f2f9;
+      --surface: #ffffff;
+      --border: #e4e7f0;
+      --text: #141928;
+      --muted: #7b82a0;
+      --green: #16a34a;
+      --green-bg: #d1fae5;
+      --orange: #d97706;
+      --orange-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --sw: 230px;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, .05), 0 2px 10px rgba(0, 0, 0, .04);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, .09);
+      --r: 13px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ═══════════════════════════════════
+   HEADER
+═══════════════════════════════════ */
+    .header {
+      height: 68px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .h-logo {
+      width: var(--sw);
+      min-width: var(--sw);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 20px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .logo-ring {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-ring svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: var(--brand);
+      stroke-width: 2;
+    }
+
+    .logo-text .app-name {
+      font-size: .92rem;
+      font-weight: 800;
+      color: var(--brand);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .logo-text .app-tag {
+      font-size: .67rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      flex-shrink: 0;
+      padding-left: 16px;
+    }
+
+    .h-greeting .g-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting .g-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .h-search {
+      flex: 1;
+      max-width: 360px;
+      position: relative;
+      margin-left: auto;
+    }
+
+    .h-search i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .h-search input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, background .2s;
+    }
+
+    .h-search input::placeholder {
+      color: var(--muted);
+    }
+
+    .h-search input:focus {
+      background: #fff;
+      border-color: var(--brand);
+    }
+
+    .h-user {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-left: 16px;
+      margin-right: 14px;
+    }
+
+    .h-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .h-avatar i {
+      font-size: 27px;
+      color: var(--brand);
+      margin-top: 6px;
+    }
+
+    .h-user .uid {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    .td-status {
+      width: 100px;
+    }
+
+    .td-action {
+      width: 60px;
+      text-align: center;
+    }
+
+    /* ── Toast ──────────────────────────────── */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: #333;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+      animation: toastIn .3s ease forwards;
+    }
+
+    .toast-success {
+      background: var(--green);
+    }
+
+    .toast-error {
+      background: var(--red);
+    }
+
+    @keyframes toastIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+
+    /* ═══════════════════════════════════
+   BODY
+═══════════════════════════════════ */
+    .body-wrap {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ─────────────────────────────── */
+    .sidebar {
+      width: var(--sw);
+      min-width: var(--sw);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      gap: 2px;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all .17s;
+      position: relative;
+      margin-bottom: 2px;
+    }
+
+    .nav-item i {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .nav-item.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--brand);
+    }
+
+    /* ── Content ─────────────────────────────── */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 24px 32px;
+    }
+
+    /* ── Stat Cards ──────────────────────────── */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .18s, box-shadow .18s;
+      animation: fadeUp .35s ease both;
+    }
+
+    .stat-card:nth-child(1) {
+      animation-delay: .04s
+    }
+
+    .stat-card:nth-child(2) {
+      animation-delay: .09s
+    }
+
+    .stat-card:nth-child(3) {
+      animation-delay: .14s
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .s-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 5px;
+    }
+
+    .s-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .s-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    /* ── Main Grid ───────────────────────────── */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 16px;
+      animation: fadeUp .35s .18s ease both;
+    }
+
+    /* ── Panel ───────────────────────────────── */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .panel-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brand);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: opacity .14s;
+    }
+
+    .panel-link:hover {
+      opacity: .7;
+    }
+
+    /* ── Payslip Table ───────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr {
+      background: #f8f9fd;
+      border-bottom: 2px solid var(--border);
+    }
+
+    th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr {
+      transition: background .14s;
+    }
+
+    tbody tr:hover {
+      background: #fafbff;
+    }
+
+    .td-month {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .td-amt {
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-paid {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .badge-paid::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .dl-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--brand);
+      transition: all .15s;
+    }
+
+    .dl-btn:hover {
+      background: var(--brand-light);
+      border-color: #c7cbff;
+    }
+
+    .load-more {
+      text-align: center;
+      padding: 12px 0 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brand);
+      cursor: pointer;
+      transition: opacity .14s;
+    }
+
+    .load-more:hover {
+      opacity: .7;
+    }
+
+    /* ── Payroll Summary ─────────────────────── */
+    .summary-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sum-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      margin: 14px 0 8px;
+    }
+
+    .sum-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 13px;
+    }
+
+    .sum-row .sum-label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .sum-row .sum-val {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sum-row .sum-neg {
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .sum-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 12px 0;
+    }
+
+    .sum-net {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--brand-light);
+      margin-top: 4px;
+    }
+
+    .sum-net .net-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .sum-net .net-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ HEADER ══════════════════════════ -->
+  <header class="header">
+    <div class="h-logo">
+      <div class="logo-ring">
+        <img src="public/logo.png" alt="EMP Logo" style="width:75px; margin-bottom:2px;">
+      </div>
+      <div class="logo-text">
+        <span class="app-name">Emp Track</span>
+        <span class="app-tag" id="userRoleHeader">Employee</span>
+      </div>
+    </div>
+
+    <div class="h-greeting">
+      <span class="g-label" id="greetLabel">Good Morning</span>
+      <span class="g-name" id="userNameHeader">User 👋</span>
+    </div>
+
+    <div class="h-search">
+      <i class="bi bi-search"></i>
+      <input type="text" id="searchInput" placeholder="Search payslips…">
+    </div>
+
+    <div class="h-user">
+      <div class="h-avatar"><i class="bi bi-person-fill"></i></div>
+      <span class="uid" id="userIdHeader">ID: ---</span>
+    </div>
+  </header>
+
+  <!-- ═══ BODY ════════════════════════════ -->
+  <div class="body-wrap">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a class="nav-item" href="E_dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="nav-item" href="E_profile.html"><i class="bi bi-person"></i> Profile</a>
+      <a class="nav-item" href="E_Attendance.html"><i class="bi bi-calendar-check"></i> Attendance</a>
+      <a class="nav-item" href="E_Tasks.html"><i class="bi bi-list-task"></i> Tasks</a>
+      <a class="nav-item" href="E_Leave.html"><i class="bi bi-calendar-event"></i> Leave</a>
+      <a class="nav-item active" href="E_Payroll.html"><i class="bi bi-cash-stack"></i> Payroll</a>
+      <a class="nav-item" href="E_policy.html"><i class="bi bi-book"></i> Policy</a>
+      <a class="nav-item" href="E_Settings.html"><i class="bi bi-gear"></i> Settings</a>
+
+      <div style="flex:1"></div>
+
+      <a class="nav-item" href="login.html"
+        style="margin-top:8px; background:var(--bg); border:1px solid var(--border);">
+        <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+        <span style="color:var(--red); font-weight:600;">Logout</span>
+      </a>
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+
+      <!-- Stat Cards -->
+      <div class="stat-row">
+
+        <div class="stat-card">
+          <div style="flex:1">
+            <div class="s-label">Yearly Gross (2026)</div>
+            <div class="s-val" id="statGross">₹ 0</div>
+            <div class="s-sub" id="statGrossTrend">Calculating trend...</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div style="flex:1">
+            <div class="s-label">Yearly Deductions</div>
+            <div class="s-val" id="statDeductions" style="color:var(--red)">₹ 0</div>
+            <div class="s-sub" id="statDeductTrend">Tax + PF + Insurance</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div style="flex:1">
+            <div class="s-label">Yearly Net Pay</div>
+            <div class="s-val" id="statNet" style="color:var(--green)">₹ 0</div>
+            <div class="s-sub" id="statNetTrend">Total after deductions</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Main Grid -->
+      <div class="main-grid">
+
+        <!-- Payslip Table -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Monthly Payslips</span>
+            <div style="display: flex; gap: 8px;">
+              <button class="dl-btn" style="width: auto; padding: 0 12px; font-size: 12px; gap: 6px;"
+                onclick="showPolicy()">
+                <i class="bi bi-file-earmark-text"></i> Payroll Policy
+              </button>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Month / Year</th>
+                <th>Gross Pay</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="payrollTableBody">
+              <tr>
+                <td colspan="4" style="text-align:center; padding:30px; color:var(--muted)">Loading payroll data...</td>
+              </tr>
+            </tbody>
+          </table>
+
+
+        </div>
+
+        <!-- Payroll Summary -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Payroll Summary</span>
+          </div>
+
+          <div class="summary-meta" id="summaryPeriod">
+            <i class="bi bi-calendar3" style="color:var(--brand)"></i>
+            &nbsp; (Select a payslip)
+          </div>
+
+          <div class="sum-section-title">Earnings</div>
+          <div class="sum-row">
+            <span class="sum-label">Basic Salary</span>
+            <span class="sum-val" id="sumBasic">₹ 0</span>
+          </div>
+          <div class="sum-row">
+            <span class="sum-label">Allowances</span>
+            <span class="sum-val" id="sumAllowances">₹ 0</span>
+          </div>
+
+          <hr class="sum-divider">
+
+          <div class="sum-section-title">Deductions</div>
+          <div class="sum-row">
+            <span class="sum-label">Tax</span>
+            <span class="sum-neg" id="sumTax"> ₹ 0</span>
+          </div>
+          <div class="sum-row">
+            <span class="sum-label" title="Deductions + Prof. Tax">Deduct + PT</span>
+            <span class="sum-neg" id="sumDeductions">₹ 0</span>
+          </div>
+
+          <hr class="sum-divider">
+
+          <div class="sum-net">
+            <span class="net-label">Net Salary</span>
+            <span class="net-val" id="sumNet">₹ 0</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ── Payroll Policy Modal ── -->
+  <div class="modal-bg" id="policyModal">
+    <div class="modal-box" style="width: 550px; max-height: 85vh; overflow-y: auto;">
+      <div class="modal-title">Company Payroll Policy</div>
+        <div class="policy-content" style="font-size: 13.5px; line-height: 1.6; color: #333;">
+          <p><strong>1. Purpose:</strong> The purpose of this policy is to provide employees with a transparent and structured salary system.</p>
+
+          <p style="margin-top:10px"><strong>2. Salary Structure:</strong> The salary will consist of the following components:</p>
+          <ul style="margin-left:20px; margin-bottom:10px">
+            <li><strong>2.1 Fixed Components:</strong> Basic Salary (40%–50% of CTC), HRA, Special Allowance, Conveyance Allowance.</li>
+            <li><strong>2.2 Variable Components:</strong> Performance Incentive, Overtime Payment, Annual Bonus.</li>
+          </ul>
+
+          <p><strong>3. Salary Payment Process:</strong> Salary will be paid on a monthly basis. Payment date: 7th of every month (if it falls on a holiday, then the next working day). Payment mode: Bank Transfer only.</p>
+
+          <p style="margin-top:10px"><strong>4. Attendance & Leave Impact:</strong> Salary will be based on the attendance register. Leave Without Pay (LWP) will be deducted from the salary. Half-day = 0.5 day deduction. Three late entries will be considered as one half-day.</p>
+
+          <p style="margin-top:10px"><strong>5. Statutory Deductions:</strong> The company will deduct PF, ESIC, and Professional Tax as per applicable laws.</p>
+
+          <p style="margin-top:10px"><strong>6. Bonus & Increment Policy:</strong> Annual increments will be given after the performance review.</p>
+
+          <p style="margin-top:10px"><strong>7. Final Settlement:</strong> It will be cleared within 30 days.</p>
+
+          <p style="margin-top:10px"><strong>8. Confidentiality:</strong> Employee salary details will remain confidential.</p>
+        </div>
+      <div class="modal-actions">
+        <button class="btn-save" onclick="closePolicy()">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST SYSTEM (Simplified for scripts) -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <style>
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 30, .45);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, .18);
+      padding: 28px 30px;
+      animation: popIn .22s ease;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .btn-save {
+      padding: 8px 22px;
+      border-radius: 9px;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(.92)
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1)
+      }
+    }
+  </style>
+
+  <script>
+    let allPayrolls = [];
+    const monthNames = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    document.addEventListener('DOMContentLoaded', async function () {
+      const userStr = localStorage.getItem('user');
+      if (!userStr) {
+        window.location.href = 'login.html';
+        return;
+      }
+      const user = JSON.parse(userStr);
+
+      // Header setup
+      document.getElementById('userNameHeader').textContent = user.name + ' 👋';
+      document.getElementById('userIdHeader').textContent = 'ID: EMP-' + String(user.id).padStart(3, '0');
+      document.getElementById('userRoleHeader').textContent = user.role || 'Employee';
+
+      // Greet logic
+      const hour = new Date().getHours();
+      let greet = "Good Evening";
+      if (hour < 12) greet = "Good Morning";
+      else if (hour < 17) greet = "Good Afternoon";
+      document.getElementById('greetLabel').textContent = greet;
+
+      // Nav active
+      const page = window.location.pathname.split('/').pop() || 'E_Payroll.html';
+      document.querySelectorAll('.nav-item').forEach(link => {
+        link.classList.remove('active');
+        if (link.href.includes(page)) link.classList.add('active');
+      });
+
+      await loadProfile();
+      await loadPayroll();
+    });
+
+    let fullEmployeeProfile = null;
+    async function loadProfile() {
+      try {
+        const res = await fetch('backend/api/employees/index.php?action=get');
+        const d = await res.json();
+        if (d.success) {
+          fullEmployeeProfile = d.employee;
+          // Re-trigger stats/summary if payroll already loaded
+          if (allPayrolls.length > 0) {
+            renderTable(allPayrolls);
+            updateStats(allPayrolls[0]);
+            showSummary(allPayrolls[0]);
+          }
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    async function loadPayroll() {
+      try {
+        const res = await fetch('backend/api/payroll/index.php?action=my');
+        const data = await res.json();
+        if (data.success) {
+          allPayrolls = data.records || [];
+          renderTable(allPayrolls);
+          if (allPayrolls.length > 0) {
+            showSummary(allPayrolls[0]);
+            updateStats(allPayrolls[0]);
+          } else {
+            showEmptyState();
+            updateStats(null);
+          }
+        } else {
+          showToast('error', 'Failed to load payroll data');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('error', 'Network error while loading payroll');
+      }
+    }
+
+    function renderTable(list) {
+      const tbody = document.getElementById('payrollTableBody');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:30px; color:var(--muted)">No payroll records found.</td></tr>';
+        return;
+      }
+
+      const isRestricted = fullEmployeeProfile && (fullEmployeeProfile.employment_type === 'Intern' || fullEmployeeProfile.employment_type === 'Contract');
+
+      tbody.innerHTML = list.map(item => {
+        const basic = Number(item.basic_salary || 0);
+        const allow = isRestricted ? 0 : Number(item.allowances || 0);
+        const gross = basic + allow;
+        return `
+          <tr onclick="showSummaryById(${item.id})" style="cursor:pointer">
+            <td class="td-month">${monthNames[item.month]} ${item.year}</td>
+            <td class="td-amt">₹ ${gross.toLocaleString('en-IN')}</td>
+            <td class="td-status">
+              <span class="badge-paid" style="${item.payment_status !== 'Paid' ? 'background:var(--orange-bg);color:var(--orange);border-left:none' : ''}">
+                ${item.payment_status}
+              </span>
+            </td>
+            <td class="td-action">
+              ${item.payment_status === 'Paid' ? `
+              <button class="dl-btn" title="Download" onclick="event.stopPropagation(); downloadSlip(${item.id})">
+                <i class="bi bi-download"></i>
+              </button>` : `
+              <button class="dl-btn" title="Processing" style="opacity:0.4;cursor:not-allowed;" onclick="event.stopPropagation(); showToast('warning', 'Payslip is processing')">
+                <i class="bi bi-download"></i>
+              </button>`}
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function showSummaryById(id) {
+      const item = allPayrolls.find(p => p.id == id);
+      if (item) showSummary(item);
+    }
+
+    function showSummary(item) {
+      const isRestricted = fullEmployeeProfile && (fullEmployeeProfile.employment_type === 'Intern' || fullEmployeeProfile.employment_type === 'Contract');
+
+      const basic = Number(item.basic_salary || 0);
+      const allow = isRestricted ? 0 : Number(item.allowances || 0);
+      const tax = Number(item.tax || 0);
+      const profTax = 200; // Fixed as per policy
+      const otherDeduct = Number(item.deductions || 0);
+
+      const net = basic + allow - tax - otherDeduct - profTax;
+
+      document.getElementById('summaryPeriod').innerHTML = `<i class="bi bi-calendar3" style="color:var(--brand)"></i> &nbsp; ${monthNames[item.month]} 1, ${item.year} – ${monthNames[item.month]} ${new Date(item.year, item.month, 0).getDate()}, ${item.year}`;
+      document.getElementById('sumBasic').textContent = '₹ ' + basic.toLocaleString('en-IN');
+      document.getElementById('sumAllowances').textContent = '₹ ' + allow.toLocaleString('en-IN');
+      document.getElementById('sumTax').textContent = '₹ ' + tax.toLocaleString('en-IN');
+      document.getElementById('sumDeductions').textContent = '₹ ' + (otherDeduct + profTax).toLocaleString('en-IN');
+      document.getElementById('sumNet').textContent = '₹ ' + (net > 0 ? net : 0).toLocaleString('en-IN');
+    }
+
+    function updateStats(latest) {
+      const isRestricted = fullEmployeeProfile && (fullEmployeeProfile.employment_type === 'Intern' || fullEmployeeProfile.employment_type === 'Contract');
+
+      if (!allPayrolls.length) {
+        if (fullEmployeeProfile && fullEmployeeProfile.salary) {
+          const basic = Number(fullEmployeeProfile.salary);
+          const allow = isRestricted ? 0 : basic * 0.15;
+          const gross = basic + allow;
+          const deduct = (basic * 0.1) + (basic * 0.05) + 200; // tax + dedu + pt
+          const net = gross - deduct;
+
+          document.getElementById('statGross').textContent = '₹ ' + (gross * 12).toLocaleString('en-IN');
+          document.getElementById('statDeductions').textContent = '₹ ' + (deduct * 12).toLocaleString('en-IN');
+          document.getElementById('statNet').textContent = '₹ ' + (net * 12).toLocaleString('en-IN');
+          document.getElementById('statGrossTrend').textContent = 'Projected Yearly (Unprocessed)';
+        }
+        return;
+      }
+
+      let yearlyGross = 0, yearlyDeduct = 0, yearlyNet = 0;
+
+      allPayrolls.forEach(it => {
+        const b = Number(it.basic_salary || 0);
+        const a = isRestricted ? 0 : Number(it.allowances || 0);
+        const g = b + a;
+        const d = Number(it.tax || 0) + Number(it.deductions || 0) + 200;
+        const n = g - d;
+        yearlyGross += g;
+        yearlyDeduct += d;
+        yearlyNet += n;
+      });
+
+      document.getElementById('statGross').textContent = '₹ ' + yearlyGross.toLocaleString('en-IN');
+      document.getElementById('statDeductions').textContent = '₹ ' + yearlyDeduct.toLocaleString('en-IN');
+      document.getElementById('statNet').textContent = '₹ ' + yearlyNet.toLocaleString('en-IN');
+
+      // Trend / Increment Check (Comparing latest with previous record)
+      if (allPayrolls.length > 1) {
+        const curr = allPayrolls[0];
+        const prev = allPayrolls[1];
+        const currNet = Number(curr.net_salary || 0);
+        const prevNet = Number(prev.net_salary || 0);
+        const diff = currNet - prevNet;
+
+        const trendEl = document.getElementById('statGrossTrend');
+        if (diff > 0) {
+          trendEl.innerHTML = `<span style="color:var(--green)"><i class="bi bi-caret-up-fill"></i> ₹${diff.toLocaleString('en-IN')} Increase</span> vs last month`;
+        } else if (diff < 0) {
+          trendEl.innerHTML = `<span style="color:var(--red)"><i class="bi bi-caret-down-fill"></i> ₹${Math.abs(diff).toLocaleString('en-IN')} Decrease</span> vs last month`;
+        } else {
+          trendEl.innerHTML = `<span style="color:var(--muted)">No change</span> vs last month`;
+        }
+      } else {
+        document.getElementById('statGrossTrend').textContent = 'First month of payroll';
+      }
+    }
+
+    function showEmptyState() {
+      document.getElementById('payrollTableBody').innerHTML = '<tr><td colspan="4" style="text-align:center; padding:30px; color:var(--muted)">No payroll history available.</td></tr>';
+
+      if (fullEmployeeProfile && fullEmployeeProfile.salary && fullEmployeeProfile.salary > 0) {
+        const basic = Number(fullEmployeeProfile.salary);
+        const isRestricted = fullEmployeeProfile.employment_type === 'Intern' || fullEmployeeProfile.employment_type === 'Contract';
+        const allow = isRestricted ? 0 : basic * 0.15;
+        const gross = basic + allow;
+        const tax = basic * 0.10;
+        const deduct = basic * 0.05;
+        const pt = 200;
+        const net = gross - tax - deduct - pt;
+
+        document.getElementById('summaryPeriod').innerHTML = `<i class="bi bi-calendar3" style="color:var(--brand)"></i> &nbsp; Projected Salary Structure`;
+        document.getElementById('sumBasic').textContent = '₹ ' + basic.toLocaleString('en-IN');
+        document.getElementById('sumAllowances').textContent = '₹ ' + allow.toLocaleString('en-IN');
+        document.getElementById('sumTax').textContent = '₹ ' + tax.toLocaleString('en-IN');
+        document.getElementById('sumDeductions').textContent = '₹ ' + (deduct + pt).toLocaleString('en-IN');
+        document.getElementById('sumNet').textContent = '₹ ' + net.toLocaleString('en-IN');
+      } else {
+        document.getElementById('summaryPeriod').textContent = 'No data available (Salary not set)';
+      }
+    }
+
+    function numberToWords(num) {
+      const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+      const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+      if ((num = num.toString()).length > 9) return 'overflow';
+      let n = ('000000000' + num).substr(-9).match(/^(\d{2})(\d{2})(\d{2})(\d{1})(\d{2})$/);
+      if (!n) return '';
+      let str = '';
+      str += (n[1] != 0) ? (a[Number(n[1])] || b[n[1][0]] + ' ' + a[n[1][1]]) + ' Crore ' : '';
+      str += (n[2] != 0) ? (a[Number(n[2])] || b[n[2][0]] + ' ' + a[n[2][1]]) + ' Lakh ' : '';
+      str += (n[3] != 0) ? (a[Number(n[3])] || b[n[3][0]] + ' ' + a[n[3][1]]) + ' Thousand ' : '';
+      str += (n[4] != 0) ? (a[Number(n[4])] || b[n[4][0]] + ' ' + a[n[4][1]]) + ' Hundred ' : '';
+      str += (n[5] != 0) ? ((str != '') ? 'and ' : '') + (a[Number(n[5])] || b[n[5][0]] + ' ' + a[n[5][1]]) : '';
+      return str.trim() + ' Rupees Only';
+    }
+
+    async function downloadSlip(id) {
+      const item = allPayrolls.find(p => p.id == id);
+      if (!item) return;
+
+      const user = JSON.parse(localStorage.getItem('user'));
+
+      const empType = fullEmployeeProfile ? fullEmployeeProfile.employment_type : 'Full-time';
+      const isRestricted = empType === 'Intern' || empType === 'Contract';
+
+      let empDetails = {
+        dept: fullEmployeeProfile ? fullEmployeeProfile.department : '--',
+        designation: fullEmployeeProfile ? fullEmployeeProfile.designation : '--',
+        bank: 'SBI', acc: 'XXXX 4567'
+      };
+
+      const basic = Number(item.basic_salary);
+      const allow = isRestricted ? 0 : Number(item.allowances);
+      const gross = basic + allow;
+
+      const tax = Number(item.tax);
+      const profTax = 200;
+      const otherDeducts = Number(item.deductions);
+      const totalDeductions = tax + otherDeducts + profTax;
+
+      const net = gross - totalDeductions;
+
+      const printWindow = window.open('', '_blank');
+      const html = `<!DOCTYPE html>
+      <html>
+      <head>
+        <title>Salary Slip - ${monthNames[item.month]} ${item.year}</title>
+        <style>
+          @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+          body { font-family: 'Roboto', sans-serif; padding: 20px; font-size: 13px; }
+          .payslip-wrap { width: 700px; margin: 0 auto; border: 1px solid #000; padding: 1px; }
+          .table-main { width: 100%; border-collapse: collapse; }
+          .table-main th, .table-main td { border: 1px solid #000; padding: 6px 10px; }
+          
+          .comp-name { text-align: center; font-size: 18px; font-weight: 700; background: #fff; }
+          .slip-title { text-align: center; font-size: 16px; font-weight: 700; background: #fff; }
+          
+          .info-table { width: 100%; border-collapse: collapse; border: none !important; }
+          .info-table td { border: none !important; padding: 4px 0; vertical-align: top; width: 50%; }
+          .label { font-weight: 500; font-size: 12px; display: inline-block; width: 100px; color: #444; }
+          .val { font-weight: 400; color: #000; }
+
+          .section-title { font-weight: 700; font-size: 14px; text-align: center; background: #f9f9f9; }
+          .row-bold { font-weight: 700; }
+          .amt-col { text-align: right; width: 30%; }
+
+          .net-pay-row { font-size: 15px; font-weight: 700; }
+          .amount-words { font-style: italic; font-size: 12px; }
+
+          @media print { .no-print { display: none; } }
+        </style>
+      </head>
+      <body>
+        <div class="payslip-wrap">
+          <table class="table-main">
+            <tr><td colspan="2" class="comp-name">Emp Track</td></tr>
+            <tr><td colspan="2" class="slip-title">Salary Slip for ${monthNames[item.month]} ${item.year}</td></tr>
+            
+            <tr>
+              <td style="padding: 10px 15px;">
+                <div class="info-row"><span class="label">Name</span> <span class="val">: ${user.name}</span></div>
+                <div class="info-row"><span class="label">Emp. No</span> <span class="val">: EMP-${String(user.id).padStart(3, '0')}</span></div>
+                <div class="info-row"><span class="label">Designation</span> <span class="val">: ${empDetails.designation}</span></div>
+              </td>
+              <td style="padding: 10px 15px;">
+                <div class="info-row"><span class="label">Department</span> <span class="val">: ${empDetails.dept}</span></div>
+                <div class="info-row"><span class="label">Bank Name</span> <span class="val">: ${empDetails.bank}</span></div>
+                <div class="info-row"><span class="label">A/c No.</span> <span class="val">: ${empDetails.acc}</span></div>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="section-title">Earnings</td>
+              <td class="section-title">Deductions</td>
+            </tr>
+
+            <tr>
+              <td style="padding:0; vertical-align:top">
+                <table style="width:100%; border-collapse:collapse;" cellspacing="0" cellpadding="0">
+                  <tr><td style="border:none">Basic Salary</td><td style="border:none; text-align:right">${basic}</td></tr>
+                  <tr><td style="border:none">House Rent Allowances</td><td style="border:none; text-align:right">${Math.round(allow * 0.4)}</td></tr>
+                  <tr><td style="border:none">Conveyance Allowances</td><td style="border:none; text-align:right">${Math.round(allow * 0.2)}</td></tr>
+                  <tr><td style="border:none">Medical Allowances</td><td style="border:none; text-align:right">${Math.round(allow * 0.2)}</td></tr>
+                  <tr><td style="border:none">Special Allowances</td><td style="border:none; text-align:right">${Math.round(allow * 0.2)}</td></tr>
+                  <tr class="row-bold"><td style="border:none; border-top:1px solid #000">Gross Salary</td><td style="border:none; border-top:1px solid #000; text-align:right">${gross}</td></tr>
+                </table>
+              </td>
+              <td style="padding:0; vertical-align:top">
+                <table style="width:100%; border-collapse:collapse;">
+                  <tr><td style="border:none">EPF (Provident Fund)</td><td style="border:none; text-align:right">${Math.round(otherDeducts * 0.6)}</td></tr>
+                  <tr><td style="border:none">Health Insurance (ESI)</td><td style="border:none; text-align:right">${Math.round(otherDeducts * 0.4)}</td></tr>
+                  <tr><td style="border:none">Professional Tax</td><td style="border:none; text-align:right">200</td></tr>
+                  <tr><td style="border:none">TDS</td><td style="border:none; text-align:right">${tax}</td></tr>
+                  <tr style="height: 18px;"><td style="border:none"></td><td style="border:none"></td></tr>
+                  <tr class="row-bold"><td style="border:none; border-top:1px solid #000">Total Deductions</td><td style="border:none; border-top:1px solid #000; text-align:right">${totalDeductions}</td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr class="net-pay-row">
+              <td style="text-align: center">Net Pay</td>
+              <td style="text-align: right; background: #f0f2f9;">₹ ${net.toLocaleString('en-IN')}</td>
+            </tr>
+
+            <tr>
+              <td colspan="2" style="padding: 10px">
+                <span class="label" style="width:130px">Amount in Words:</span>
+                <span class="amount-words">${numberToWords(net)}</span>
+              </td>
+            </tr>
+          </table>
+          <p style="text-align:center; margin-top:15px; font-size:10px; color:#555">This is a system generated document. No signature required.</p>
+        </div>
+        <div class="no-print" style="text-align:center; margin-top:20px">
+          <button onclick="window.print()" style="padding:8px 25px; background:#000; color:#fff; border:none; border-radius:4px; font-weight:700; cursor:pointer">Print Slip</button>
+        </div>
+      </body>
+      </html>`;
+
+      printWindow.document.write(html);
+      printWindow.document.close();
+      showToast('success', 'Salary slip ready to download!');
+    }
+
+    function showPolicy() {
+      document.getElementById('policyModal').classList.add('open');
+    }
+    function closePolicy() {
+      document.getElementById('policyModal').classList.remove('open');
+    }
+
+    function showToast(type, msg) {
+      const tc = document.getElementById('toastContainer');
+      const t = document.createElement('div');
+      t.className = `toast toast-${type}`;
+      t.innerHTML = `<i class="bi bi-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${msg}`;
+      tc.appendChild(t);
+      setTimeout(() => {
+        t.style.animation = 'toastIn .3s ease reverse forwards';
+        setTimeout(() => t.remove(), 300);
+      }, 3000);
+    }
+
+    async function handleLogout() {
+      try {
+        await fetch('backend/api/auth/logout.php', { method: 'POST' });
+      } catch (err) { }
+      localStorage.clear();
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <script src="responsive_helper.js"></script>
+</body>
+
+</html>
