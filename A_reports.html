@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports & Analytics – Admin | Emp Track</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="responsive_modern.css">
+
+  <style>
+    :root {
+      --brand: #2563eb;
+      --brand-light: #e0e7ff;
+      --bg: #f0f2f9;
+      --surface: #ffffff;
+      --border: #e4e7f0;
+      --text: #141928;
+      --muted: #7b82a0;
+      --green: #16a34a;
+      --green-bg: #d1fae5;
+      --orange: #ea8c1a;
+      --orange-bg: #fef3c7;
+      --red: #e03535;
+      --red-bg: #fee2e2;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --sw: 230px;
+      --r: 13px;
+      --shadow: 0 1px 4px rgba(0, 0, 0, .06), 0 2px 12px rgba(0, 0, 0, .04);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      height: 68px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 200;
+    }
+
+    .h-logo {
+      width: var(--sw);
+      min-width: var(--sw);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 20px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .logo-ring {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-text .app-name {
+      font-size: .92rem;
+      font-weight: 800;
+      color: var(--brand);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .logo-text .app-tag {
+      font-size: .67rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      flex-shrink: 0;
+      padding-left: 16px;
+    }
+
+    .h-greeting .g-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-greeting .g-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .h-search {
+      flex: 1;
+      max-width: 360px;
+      position: relative;
+      margin-left: auto;
+    }
+
+    .h-search i {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .h-search input {
+      width: 100%;
+      padding: 8px 12px 8px 32px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: .2s;
+    }
+
+    .h-search input:focus {
+      background: #fff;
+      border-color: var(--brand);
+    }
+
+    .h-search input::placeholder {
+      color: var(--muted);
+    }
+
+    .h-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .h-user {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-left: 16px;
+      margin-right: 14px;
+    }
+
+    .h-avatar-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .15s;
+    }
+
+    .h-avatar-box i {
+      font-size: 27px;
+      color: var(--brand);
+      margin-top: 6px;
+    }
+
+    .h-avatar-box:hover {
+      transform: scale(1.05);
+    }
+
+    .h-user .uid {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    .body-wrap {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: var(--sw);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: background .12s, color .12s;
+      position: relative;
+      margin-bottom: 2px;
+    }
+
+    .nav-item i {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .nav-item.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--brand);
+    }
+
+    .content {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+      border-color: var(--brand);
+    }
+
+    .stat-card:hover .stat-icon {
+      transform: scale(1.1);
+    }
+
+    .stat-card:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: transform 0.3s;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .panel-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f8fafc;
+      padding: 14px 24px;
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 16px 24px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    .prog-bar {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 10px;
+      overflow: hidden;
+      width: 100px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    #deptTableBody tr {
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #deptTableBody tr:hover {
+      background: #fbfcfe;
+    }
+
+    .modal-content {
+      border-radius: 15px;
+      border: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+    }
+
+    .modal-body {
+      padding: 0;
+    }
+
+    .member-row {
+      padding: 12px 24px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .member-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="h-logo">
+      <div class="logo-ring">
+        <img src="public/logo.png" alt="Logo" style="width:75px; margin-bottom:2px;">
+      </div>
+      <div class="logo-text">
+        <b class="app-name">Emp Track</b>
+        <span class="app-tag">Admin Control</span>
+      </div>
+    </div>
+
+    <div class="h-greeting">
+      <span class="g-label" id="greetLabel">Good Morning</span>
+      <span class="g-name" id="userNameHeader">Admin 👋</span>
+    </div>
+
+    <div class="h-search">
+      <i class="bi bi-search"></i>
+      <input type="text" id="reportSearch" placeholder="Search analytics..." onkeyup="handleSearch()">
+    </div>
+
+    <div class="h-actions">
+      <div class="h-user">
+        <div class="dropdown">
+          <div class="h-avatar-box" data-bs-toggle="dropdown">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+            <li><a class="dropdown-item py-2 px-3 fw-600" href="A_settings.html"><i class="bi bi-person me-2"></i>
+                Settings</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item py-2 px-3 fw-600 text-danger" href="javascript:handleLogout()"><i
+                  class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+          </ul>
+        </div>
+        <span class="uid" id="userIdHeader">ID: ADM-001</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="body-wrap">
+    <aside class="sidebar">
+      <a class="nav-item" href="A_dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="nav-item" href="A_Employee.html"><i class="bi bi-people"></i> Employees</a>
+      <a class="nav-item" href="A_leave.html"><i class="bi bi-calendar-event"></i> Leave</a>
+      <a class="nav-item" href="A_payroll.html"><i class="bi bi-cash-stack"></i> Payroll</a>
+      <a class="nav-item active" href="A_reports.html"><i class="bi bi-bar-chart-line"></i> Reports</a>
+      <a class="nav-item" href="A_policy.html"><i class="bi bi-book"></i> Policy</a>
+      <a class="nav-item" href="A_settings.html"><i class="bi bi-gear"></i> Settings</a>
+      <div style="flex:1"></div>
+      <a class="nav-item" href="javascript:void(0)" onclick="handleLogout()"
+        style="margin-top:8px; background:var(--bg); border:1px solid var(--border);">
+        <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+        <span style="color:var(--red); font-weight:600;">Logout</span>
+      </a>
+    </aside>
+
+    <main class="content">
+      <div class="mb-4">
+        <h2 style="font-weight:800;">Analytics & Insights</h2>
+        <p style="color:var(--muted);">Visualizing organizational performance and employee metrics.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card" onclick="location.href='A_Employee.html'">
+          <div class="stat-icon" style="background:var(--brand-light); color:var(--brand)"><i class="bi bi-people"></i>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--muted);">EMPLOYEES</div>
+            <div style="font-size:22px; font-weight:800;" id="statTotal">0</div>
+          </div>
+        </div>
+        <div class="stat-card" onclick="location.href='A_reports.html'">
+          <div class="stat-icon" style="background:var(--green-bg); color:var(--green)"><i
+              class="bi bi-check2-circle"></i></div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--muted);">ATTENDANCE</div>
+            <div style="font-size:22px; font-weight:800;" id="statAttend">0%</div>
+          </div>
+        </div>
+        <div class="stat-card" onclick="location.href='A_payroll.html'">
+          <div class="stat-icon" style="background:var(--orange-bg); color:var(--orange)"><i
+              class="bi bi-cash-stack"></i></div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--muted);">PAYROLL</div>
+            <div style="font-size:22px; font-weight:800;" id="statPayroll">₹0</div>
+          </div>
+        </div>
+        <div class="stat-card" onclick="location.href='A_leave.html'">
+          <div class="stat-icon" style="background:var(--red-bg); color:var(--red)"><i class="bi bi-calendar-x"></i>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--muted);">PENDING LEAVES</div>
+            <div style="font-size:22px; font-weight:800;" id="statLeaves">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="panel h-100 mb-0">
+            <div class="panel-head">
+              <h3 style="font-weight:800; font-size:16px;">Payroll Expense Trend</h3>
+              <select class="form-select w-auto form-select-sm fw-600 border-0 bg-light text-muted"
+                id="chartYearFilter">
+                <option>2026</option>
+                <option>2025</option>
+              </select>
+            </div>
+            <div class="p-4" style="height: 300px; width: 100%;">
+              <canvas id="payrollChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="panel h-100 mb-0 d-flex flex-column"
+            style="background: linear-gradient(145deg, var(--brand), #1d4ed8); color: white; border: none;">
+            <div class="p-4 d-flex flex-column h-100">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div
+                  style="width:45px; height:45px; border-radius:12px; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:22px;">
+                  <i class="bi bi-cloud-arrow-down-fill text-white"></i>
+                </div>
+                <div>
+                  <h4 style="font-weight:800; margin:0; font-size:16px;">Custom Export</h4>
+                  <p class="mb-0" style="font-size:11px; color:rgba(255,255,255,0.8);">Download advanced reports</p>
+                </div>
+              </div>
+
+              <div class="flex-grow-1 d-flex flex-column gap-3"
+                style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 18px;">
+                <div>
+                  <label class="small fw-700 mb-1"
+                    style="color:rgba(255,255,255,0.9); font-size:11px; letter-spacing:0.5px;">SELECT MODULE</label>
+                  <select class="form-select form-select-sm border-0 fw-600" id="exportModule"
+                    style="background:#fff; color:var(--text); padding-top:6px; padding-bottom:6px;">
+                    <option value="employees">All Employees</option>
+                    <option value="payroll">Payroll History</option>
+                    <option value="leave">Leave Records</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="small fw-700 mb-1"
+                    style="color:rgba(255,255,255,0.9); font-size:11px; letter-spacing:0.5px;">DATE RANGE</label>
+                  <select class="form-select form-select-sm border-0 fw-600" id="exportRange"
+                    style="background:#fff; color:var(--text); padding-top:6px; padding-bottom:6px;">
+                    <option value="all">All Time</option>
+                    <option value="this_month">This Month</option>
+                    <option value="last_month">Last Month</option>
+                  </select>
+                </div>
+                <div class="mt-auto pt-3">
+                  <button class="btn btn-light w-100 fw-800" onclick="handleCustomExport()"
+                    style="color: var(--brand); font-size:13px; padding:10px;">
+                    <i class="bi bi-download me-1"></i> Generate Download
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 style="font-weight:800; font-size:16px;">Department Distribution</h3>
+          <button class="btn btn-sm btn-outline-primary fw-700" onclick="fetchData()">Refresh Analytics</button>
+        </div>
+        <table id="deptTable">
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th>Headcount</th>
+              <th>Distribution</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="deptTableBody">
+            <!-- dynamic -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Dept Members Modal -->
+  <div class="modal fade" id="deptModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="modal-title fw-800 mb-0" id="deptModalLabel">Department Members</h5>
+            <p class="text-muted small mb-0" id="deptMemberCount">0 members listed</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary fw-700" onclick="exportDeptCsv()">
+              <i class="bi bi-download me-1"></i> Export Dept CSV
+            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+        </div>
+        <div class="modal-body" id="deptMemberList" style="max-height:450px; overflow-y:auto;">
+          <!-- dynamic -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="modal-title fw-800 mb-0" id="quickViewLabel">Data Details</h5>
+            <p class="text-muted small mb-0" id="quickViewSub">Showing real-time records</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button id="quickExportBtn" class="btn btn-sm btn-outline-primary fw-700">
+              <i class="bi bi-download me-1"></i> Export CSV
+            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+        </div>
+        <div class="modal-body" id="quickViewList" style="max-height:450px; overflow-y:auto;">
+          <!-- dynamic -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const API_BASE = 'backend/api';
+    let qvModal;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      qvModal = new bootstrap.Modal(document.getElementById('quickViewModal'));
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.id || user.role !== 'Admin') { location.href = 'login.html'; return; }
+
+      // GREETING & HEADER INFO
+      const hrs = new Date().getHours();
+      let greet = "Good Morning";
+      if (hrs >= 12 && hrs < 17) greet = "Good Afternoon";
+      if (hrs >= 17) greet = "Good Evening";
+
+      if (document.getElementById('greetLabel')) {
+        document.getElementById('greetLabel').textContent = greet;
+        document.getElementById('userNameHeader').textContent = (user.name || 'Admin') + ' 👋';
+        document.getElementById('userIdHeader').textContent = 'ID: ADM-' + String(user.id).padStart(3, '0');
+      }
+
+      await fetchData();
+      renderPayrollChart();
+    });
+
+    let currentDept = '';
+
+    let payrollChartInstance = null;
+    function renderPayrollChart() {
+      const ctx = document.getElementById('payrollChart');
+      if (!ctx) return;
+
+      if (payrollChartInstance) payrollChartInstance.destroy();
+
+      const data = {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+        datasets: [{
+          label: 'Payroll Expenditure (\u20B9)',
+          data: [210000, 235000, 240000, 230000, 245000, 260000, 275000, 290000, 310000, 320000],
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37, 99, 235, 0.1)',
+          borderWidth: 3,
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#fff',
+          pointBorderColor: '#2563eb',
+          pointBorderWidth: 2,
+          pointRadius: 4,
+        }]
+      };
+
+      payrollChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: data,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { padding: 12, cornerRadius: 8 } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: { callback: function (value) { return '\u20B9' + (value / 1000) + 'k'; }, font: { size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 11 } }
+            }
+          },
+          interaction: { mode: 'index', intersect: false }
+        }
+      });
+    }
+
+    function handleCustomExport() {
+      const module = document.getElementById('exportModule').value;
+      const range = document.getElementById('exportRange').value;
+      const btn = document.querySelector('button[onclick="handleCustomExport()"]');
+      const ogHtml = btn.innerHTML;
+
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Processing...';
+
+      setTimeout(() => {
+        btn.innerHTML = ogHtml;
+        window.location.href = `${API_BASE}/${module}/index.php?action=list&format=csv&range=${range}`;
+      }, 700);
+    }
+
+    async function fetchData() {
+      try {
+        const res = await fetch(`${API_BASE}/dashboard/stats.php`, { credentials: 'include' });
+        const result = await res.json();
+
+        if (result.success) {
+          const stats = result.stats.dashboard || {};
+          document.getElementById('statTotal').textContent = stats.total_employees || 0;
+          document.getElementById('statAttend').textContent = (stats.attendance_rate || 0) + '%';
+
+          // Fix for statPayroll display - some responses might have it as null if no payments made
+          const payroll = stats.total_payroll || 0;
+          document.getElementById('statPayroll').textContent = '₹' + Number(payroll).toLocaleString();
+          document.getElementById('statLeaves').textContent = stats.pending_leave || 0;
+
+          renderDeptTable(stats.department_breakdown || [], stats.total_employees || 0);
+        }
+      } catch (e) { console.error('Data loading error:', e); }
+    }
+
+    function renderDeptTable(depts, total) {
+      const tbody = document.getElementById('deptTableBody');
+      if (!depts || !depts.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-muted">No data found</td></tr>';
+        return;
+      }
+      tbody.innerHTML = depts.map(d => {
+        const pct = total > 0 ? Math.round((d.count / total) * 100) : 0;
+        return `
+            <tr onclick="showDeptMembers('${d.department}')">
+                <td class="fw-700">${d.department}</td>
+                <td class="fw-600">${d.count} Members</td>
+                <td>
+                    <div class="prog-bar"><div class="prog-fill" style="width:${pct}%; background:var(--brand)"></div></div>
+                    <span class="fw-700 small text-muted">${pct}%</span>
+                </td>
+                <td><span class="badge bg-success-subtle text-success fw-700 px-3 py-1 rounded-pill small">Optimal</span></td>
+            </tr>
+        `;
+      }).join('');
+    }
+
+    async function showDeptMembers(dept) {
+      currentDept = dept;
+      document.getElementById('deptModalLabel').textContent = `${dept} Department Members`;
+      document.getElementById('deptMemberList').innerHTML = '<div class="p-5 text-center"><div class="spinner-border text-primary spinner-border-sm"></div> Loading members...</div>';
+
+      const modal = new bootstrap.Modal(document.getElementById('deptModal'));
+      modal.show();
+
+      try {
+        const res = await fetch(`${API_BASE}/employees/index.php?action=list&department=${encodeURIComponent(dept)}`, { credentials: 'include' });
+        const result = await res.json();
+
+        if (result.success) {
+          const members = result.employees || [];
+          document.getElementById('deptMemberCount').textContent = `${members.length} members listed`;
+
+          if (members.length === 0) {
+            document.getElementById('deptMemberList').innerHTML = '<div class="p-5 text-center text-muted">No members found in this department.</div>';
+            return;
+          }
+
+          document.getElementById('deptMemberList').innerHTML = members.map(m => `
+            <div class="member-row">
+              <div class="member-avatar">${m.name.charAt(0)}</div>
+              <div class="flex-grow-1">
+                <div class="fw-700">${m.name}</div>
+                <div class="text-muted small">${m.position || 'Employee'} • ${m.employee_code || 'ID-000'}</div>
+              </div>
+              <div class="text-end">
+                <div class="badge bg-light text-dark border fw-600 rounded-pill small">${m.employment_type || 'Full-time'}</div>
+              </div>
+            </div>
+          `).join('');
+        }
+      } catch (e) {
+        document.getElementById('deptMemberList').innerHTML = '<div class="p-5 text-center text-danger">Failed to load members.</div>';
+      }
+    }
+
+    function exportDeptCsv() {
+      if (!currentDept) return;
+      window.location.href = `${API_BASE}/employees/index.php?action=list&department=${encodeURIComponent(currentDept)}&format=csv`;
+    }
+
+    async function showQuickView(type) {
+      const list = document.getElementById('quickViewList');
+      const label = document.getElementById('quickViewLabel');
+      const sub = document.getElementById('quickViewSub');
+      const exportBtn = document.getElementById('quickExportBtn');
+
+      list.innerHTML = '<div class="p-5 text-center"><div class="spinner-border text-primary spinner-border-sm"></div> Fetching data...</div>';
+      qvModal.show();
+
+      try {
+        let url = '';
+        let renderFn = null;
+        let exportUrl = '';
+
+        if (type === 'employees') {
+          label.textContent = 'All Employees';
+          url = `${API_BASE}/employees/index.php?action=list`;
+          exportUrl = url + '&format=csv';
+          renderFn = (data) => data.map(m => `
+            <div class="member-row">
+              <div class="member-avatar">${m.name.charAt(0)}</div>
+              <div class="flex-grow-1">
+                <div class="fw-700">${m.name}</div>
+                <div class="text-muted small">${m.department || 'General'} • ${m.employee_code || 'ID'}</div>
+              </div>
+              <div class="text-end">
+                <span class="badge ${m.is_active != 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'} fw-700 rounded-pill small">
+                  ${m.is_active != 0 ? 'Active' : 'Inactive'}
+                </span>
+              </div>
+            </div>
+          `).join('');
+        } else if (type === 'payroll') {
+          label.textContent = 'Recent Payroll Status';
+          url = `${API_BASE}/payroll/index.php?action=list`;
+          exportUrl = url + '&format=csv';
+          renderFn = (data) => data.slice(0, 20).map(p => `
+            <div class="member-row">
+              <div class="member-avatar bg-warning-subtle text-warning"><i class="bi bi-cash"></i></div>
+              <div class="flex-grow-1">
+                <div class="fw-700">${p.employee_name}</div>
+                <div class="text-muted small">₹${Number(p.net_salary).toLocaleString()} • ${p.month}/${p.year}</div>
+              </div>
+              <div class="text-end">
+                <span class="badge ${p.payment_status === 'Paid' ? 'bg-success' : 'bg-warning'} fw-700 rounded-pill small">
+                  ${p.payment_status}
+                </span>
+              </div>
+            </div>
+          `).join('');
+        } else if (type === 'leaves') {
+          label.textContent = 'Pending Leave Requests';
+          // Using LIKE for broader fetch if backend supports or standard list with status
+          url = `${API_BASE}/leave/index.php?action=list&status=Pending`;
+          exportUrl = url + '&format=csv';
+          renderFn = (data) => data.map(l => `
+            <div class="member-row">
+              <div class="member-avatar bg-danger-subtle text-danger"><i class="bi bi-calendar-x"></i></div>
+              <div class="flex-grow-1">
+                <div class="fw-700">${l.employee_name}</div>
+                <div class="text-muted small">${l.leave_type} • ${l.total_days} Days</div>
+              </div>
+              <div class="text-end">
+                <div class="text-muted x-small">${l.start_date}</div>
+                <span class="badge bg-danger-subtle text-danger fw-700 rounded-pill small">Pending</span>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        exportBtn.onclick = () => window.location.href = exportUrl;
+
+        const res = await fetch(url, { credentials: 'include' });
+        const result = await res.json();
+
+        if (result.success) {
+          const data = result.employees || result.requests || result.list || [];
+          sub.textContent = `${data.length} records found`;
+          if (data.length === 0) {
+            list.innerHTML = '<div class="p-5 text-center text-muted">No records found.</div>';
+          } else {
+            list.innerHTML = renderFn(data);
+          }
+        }
+      } catch (e) {
+        list.innerHTML = '<div class="p-5 text-center text-danger">Failed to load real-time data.</div>';
+      }
+    }
+
+    function handleLogout() {
+      localStorage.clear();
+      location.href = 'login.html';
+    }
+
+    function handleSearch() {
+      const q = document.getElementById('reportSearch').value.toLowerCase();
+      const rows = document.querySelectorAll('#deptTableBody tr');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+
+    function exportData() {
+      window.location.href = API_BASE + '/employees/index.php?action=list&format=csv';
+      // Note: ensure backend handles format=csv or implement client side export as in Employee list
+    }
+  </script>
+  <script src="responsive_helper.js"></script>
+</body>
+
+</html>

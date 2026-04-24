@@ -1,0 +1,92 @@
+/* Shared site styles for consistent header/topbar/sidebar and typography */
+:root{
+  --primary:#5b6df8;
+  --primary-dark:#4758e6;
+  --muted:#666666;
+  --bg:#f3f4f8;
+  --surface:#ffffff;
+  --sidebar-width:220px;
+  --topbar-height:60px;
+  --base-font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:var(--base-font);
+  font-size:14px; /* base text size */
+  color:#222;
+  background:var(--bg);
+  margin:0;
+}
+
+/* Topbar / Header */
+.site-topbar, .site-header{
+  height:var(--topbar-height);
+  background:var(--surface);
+  display:flex;
+  align-items:center;
+  padding:0 18px;
+  border-bottom:1px solid #e6e9f0;
+  font-size:15px; /* topbar text size */
+}
+.site-topbar .title, .site-header .title{
+  font-weight:600;
+  color:var(--primary-dark);
+}
+
+/* Sidebar */
+.site-sidebar{
+  width:var(--sidebar-width);
+  min-width:var(--sidebar-width);
+  background:#fafbff;
+  border-right:1px solid #e6e9f0;
+  padding:18px;
+  font-size:14px; /* sidebar text size */
+  height:calc(100vh - var(--topbar-height));
+  position:fixed;
+  top:var(--topbar-height);
+  left:0;
+  overflow-y:auto;
+}
+.site-sidebar a{display:block;color:#333;text-decoration:none;padding:8px 6px;border-radius:6px}
+.site-sidebar a:hover{background:#eef2ff;color:var(--primary)}
+
+/* Page content spacer when sidebar present */
+.with-sidebar{
+  margin-left:var(--sidebar-width);
+}
+.with-topbar{padding-top:var(--topbar-height)}
+
+/* Typography helpers */
+.text-sm{font-size:12px}
+.text-md{font-size:14px}
+.text-lg{font-size:16px}
+.text-xl{font-size:18px}
+
+h1,h2,h3{margin:0 0 8px}
+
+/* Form defaults */
+label{font-size:13px;color:#444}
+input,select,textarea,button{font-family:inherit}
+
+/* Utility container used across pages */
+.container-fixed{
+  max-width:1100px;
+  margin:20px auto;
+  background:var(--surface);
+  border-radius:10px;
+  box-shadow:0 8px 24px rgba(20,20,50,0.04);
+  overflow:hidden;
+}
+
+/* Scrollbar style (webkit) */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#f1f1f1}
+::-webkit-scrollbar-thumb{background:#cfd8ff;border-radius:8px}
+
+/* Small responsive tweaks */
+@media (max-width:900px){
+  .site-sidebar{position:relative;width:100%;height:auto;border-right:none}
+  .with-sidebar{margin-left:0}
+}

@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings – Emp Track</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand: #4a55e0;
+      --brand-light: #eef0ff;
+      --bg: #f0f2f9;
+      --surface: #ffffff;
+      --border: #e4e7f0;
+      --text: #141928;
+      --muted: #7b82a0;
+      --green: #16a34a;
+      --green-bg: #d1fae5;
+      --orange: #d97706;
+      --orange-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --sw: 220px;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, .05), 0 2px 10px rgba(0, 0, 0, .04);
+      --r: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      height: 68px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .h-logo {
+      width: var(--sw);
+      min-width: var(--sw);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 20px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .logo-ring {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-ring i {
+      font-size: 20px;
+      color: var(--brand);
+    }
+
+    .logo-text .app-name {
+      font-size: .92rem;
+      font-weight: 800;
+      color: var(--brand);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .logo-text .app-tag {
+      font-size: .67rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .h-spacer {
+      flex: 1;
+    }
+
+    .h-search {
+      max-width: 340px;
+      width: 100%;
+      position: relative;
+    }
+
+    .h-search i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .h-search input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: .2s;
+    }
+
+    .h-search input::placeholder {
+      color: var(--muted);
+    }
+
+    .h-search input:focus {
+      background: #fff;
+      border-color: var(--brand);
+    }
+
+    .h-user {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin-left: 12px;
+    }
+
+    .h-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .h-avatar i {
+      font-size: 26px;
+      color: var(--brand);
+      margin-top: 5px;
+    }
+
+    .h-user .uid {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ── BODY ── */
+    .body-wrap {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sw);
+      min-width: var(--sw);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      text-decoration: none;
+      transition: .17s;
+      position: relative;
+      margin-bottom: 2px;
+    }
+
+    .nav-item i {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .nav-item.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--brand);
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px 32px;
+    }
+
+    .content::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .content::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 10px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      animation: fadeUp .3s ease both;
+    }
+
+    .page-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .page-hero-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--brand-light);
+      border: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-hero-icon i {
+      font-size: 22px;
+      color: var(--brand);
+    }
+
+    .page-hero-title {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .page-hero-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: .17s;
+    }
+
+    .btn-outline:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+      border-color: #c7cbff;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .17s;
+      box-shadow: 0 2px 10px rgba(74, 85, 224, .25);
+    }
+
+    .btn-primary:hover {
+      background: #3540b8;
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1.5px solid #fca5a5;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .17s;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+      transform: translateY(-1px);
+    }
+
+    /* ── SETTINGS LAYOUT ── */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+      animation: fadeUp .3s .08s ease both;
+    }
+
+    /* ── SETTINGS NAV ── */
+    .settings-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 10px;
+      box-shadow: var(--shadow-sm);
+      height: fit-content;
+    }
+
+    .sn-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .15s;
+      position: relative;
+    }
+
+    .sn-item i {
+      font-size: 15px;
+      width: 17px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sn-item:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+
+    .sn-item.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .sn-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--brand);
+    }
+
+    .sn-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 4px;
+    }
+
+    /* ── PANEL ── */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .panel:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel-title {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title i {
+      color: var(--brand);
+      font-size: 16px;
+    }
+
+    /* ── FORM ELEMENTS ── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+    }
+
+    .form-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: .2s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--brand);
+      background: #fff;
+    }
+
+    .field textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* ── TOGGLE SWITCH ── */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .toggle-info .t-label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .toggle-info .t-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #d1d5db;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      left: 3px;
+      top: 3px;
+      transition: .25s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+    }
+
+    .switch input:checked+.slider {
+      background: var(--brand);
+    }
+
+    .switch input:checked+.slider::before {
+      transform: translateX(18px);
+    }
+
+    /* ── AVATAR SECTION ── */
+    .avatar-section {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .big-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      border: 2.5px solid var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .big-avatar i {
+      font-size: 42px;
+      color: var(--brand);
+      margin-top: 6px;
+    }
+
+    .avatar-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .avatar-btns .btn-sm {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .15s;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .avatar-btns .btn-sm:hover {
+      background: var(--brand-light);
+      color: var(--brand);
+      border-color: #c7cbff;
+    }
+
+    .avatar-btns .btn-sm.danger:hover {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: #fca5a5;
+    }
+
+    .avatar-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── DANGER ZONE ── */
+    .danger-box {
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff5f5;
+    }
+
+    .danger-box+.danger-box {
+      margin-top: 10px;
+    }
+
+    .dz-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 2px;
+    }
+
+    .dz-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ── SECURITY ── */
+    .session-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .session-item:last-child {
+      border-bottom: none;
+    }
+
+    .session-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .session-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--brand-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .session-icon i {
+      font-size: 16px;
+      color: var(--brand);
+    }
+
+    .session-name {
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .session-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .session-badge {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .session-badge.current {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .session-badge.other {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .revoke-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--red);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      padding: 0;
+    }
+
+    .revoke-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* ── TOAST ── */
+    .toast-wrap {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .toast {
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+      border: 1px solid;
+      min-width: 200px;
+    }
+
+    .toast.success {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: #86efac;
+      animation: toastIn .3s ease both;
+    }
+
+    .toast.info {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: #93c5fd;
+      animation: toastIn .3s ease both;
+    }
+
+    .toast.error {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: #fca5a5;
+      animation: toastIn .3s ease both;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateX(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes toastOut {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+        transform: translateX(16px);
+      }
+    }
+
+    /* ── SECTIONS (show/hide) ── */
+    .settings-section {
+      display: none;
+    }
+
+    .settings-section.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="h-logo">
+      <div class="logo-ring">
+        <img src="public/logo.png" alt="EMP Logo" style="width:75px; margin-bottom:2px;">
+      </div>
+      <div class="logo-text">
+        <span class="app-name">Emp Track</span>
+        <span class="app-tag">Team Manager</span>
+      </div>
+    </div>
+    <div class="h-spacer"></div>
+    <div class="h-search">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Search…">
+    </div>
+    <div class="h-user">
+      <div class="h-avatar" id="topAvatar"><i class="bi bi-person-fill"></i></div>
+      <span class="uid" id="topUid">ID: ---</span>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="body-wrap">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a class="nav-item" href="L_dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="nav-item" href="L_profile.html"><i class="bi bi-person"></i> Profile</a>
+      <a class="nav-item" href="L_Employee.html"><i class="bi bi-people"></i> Employees</a>
+      <a class="nav-item" href="L_tasks.html"><i class="bi bi-list-task"></i> Tasks</a>
+      <a class="nav-item" href="L_leave.html"><i class="bi bi-calendar-event"></i> Leave</a>
+      <a class="nav-item" href="L_payroll.html"><i class="bi bi-cash-stack"></i> Payroll</a>
+      <a class="nav-item" href="L_policy.html"><i class="bi bi-book"></i> Policy</a>
+      <a class="nav-item active" href="L_Settings.html"><i class="bi bi-gear"></i> Settings</a>
+      <div style="flex:1"></div>
+      <a class="nav-item" href="login.html" style="margin-top:8px;background:var(--bg);border:1px solid var(--border);">
+        <i class="bi bi-box-arrow-right" style="color:var(--red)"></i>
+        <span style="color:var(--red);font-weight:600;">Logout</span>
+      </a>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- Page Hero -->
+      <div class="page-hero">
+        <div class="page-hero-left">
+          <div class="page-hero-icon"><i class="bi bi-gear-fill"></i></div>
+          <div>
+            <div class="page-hero-title">Settings</div>
+            <div class="page-hero-sub">Manage your account, preferences &amp; security</div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-outline" onclick="resetAll()"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+          <button class="btn-primary" onclick="saveAll()"><i class="bi bi-check-lg"></i> Save Changes</button>
+        </div>
+      </div>
+
+      <!-- Settings Grid -->
+      <div class="settings-grid">
+
+        <!-- Left Nav -->
+        <div class="settings-nav">
+          <div class="sn-item active" data-section="profile" onclick="switchSection(this)"><i
+              class="bi bi-person-circle"></i> Profile</div>
+          <div class="sn-item" data-section="account" onclick="switchSection(this)"><i class="bi bi-shield-lock"></i>
+            Account</div>
+          <div class="sn-item" data-section="notifications" onclick="switchSection(this)"><i class="bi bi-bell"></i>
+            Notifications</div>
+          <div class="sn-item" data-section="appearance" onclick="switchSection(this)"><i class="bi bi-palette"></i>
+            Appearance</div>
+          <div class="sn-divider"></div>
+          <div class="sn-item" data-section="team" onclick="switchSection(this)"><i class="bi bi-people"></i> Team</div>
+          <div class="sn-item" data-section="privacy" onclick="switchSection(this)"><i class="bi bi-eye-slash"></i>
+            Privacy</div>
+          <div class="sn-divider"></div>
+          <div class="sn-item" data-section="danger" onclick="switchSection(this)" style="color:var(--red)"><i
+              class="bi bi-exclamation-triangle" style="color:var(--red)"></i> Danger Zone</div>
+        </div>
+
+        <!-- Right Panels -->
+        <div>
+
+          <!-- ═══ PROFILE ═══ -->
+          <div class="settings-section active" id="section-profile">
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-person-circle"></i> Profile Photo</div>
+              <div class="avatar-section">
+                <div class="big-avatar"><i class="bi bi-person-fill"></i></div>
+                <div>
+                  <div class="avatar-btns">
+                    <button class="btn-sm"><i class="bi bi-upload"></i> Upload Photo</button>
+                    <button class="btn-sm danger"><i class="bi bi-trash"></i> Remove Photo</button>
+                  </div>
+                  <div class="avatar-hint">JPG, PNG or GIF · Max 2MB</div>
+                </div>
+              </div>
+
+              <div class="panel-title" style="margin-top:4px;"><i class="bi bi-person-lines-fill"></i> Personal
+                Information</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>First Name</label>
+                  <input type="text" id="profFirstName" placeholder="First name">
+                </div>
+                <div class="field">
+                  <label>Last Name</label>
+                  <input type="text" id="profLastName" placeholder="Last name">
+                </div>
+                <div class="field">
+                  <label>Email Address</label>
+                  <input type="email" id="profEmail" readonly style="opacity:0.6; cursor:not-allowed;">
+                </div>
+                <div class="field">
+                  <label>Phone Number</label>
+                  <input type="tel" id="profPhone" placeholder="+1 (123) 456-7890">
+                </div>
+                <div class="field">
+                  <label>Date of Birth</label>
+                  <input type="date" id="profDob">
+                </div>
+                <div class="field">
+                  <label>Location</label>
+                  <input type="text" id="profAddress" placeholder="Enter Full Address...">
+                </div>
+                <div class="field form-grid single" style="grid-column:1/-1;">
+                  <label>Bio / About</label>
+                  <textarea id="profBio" placeholder="Write a short bio about yourself…"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-briefcase"></i> Work Information</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Job Title</label>
+                  <input type="text" id="workPosition" disabled style="background:#f9f9fb; opacity:0.8;">
+                </div>
+                <div class="field">
+                  <label>Department</label>
+                  <input type="text" id="workDept" disabled style="background:#f9f9fb; opacity:0.8;">
+                </div>
+                <div class="field">
+                  <label>Direct Manager</label>
+                  <input type="text" value="Nilesh Modi" disabled style="background:#f9f9fb; opacity:0.8;">
+                </div>
+                <div class="field">
+                  <label>Employee Type</label>
+                  <input type="text" id="workType" disabled style="background:#f9f9fb; opacity:0.8;">
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ═══ ACCOUNT ═══ -->
+          <div class="settings-section" id="section-account">
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-key"></i> Change Password</div>
+              <div class="form-grid">
+                <div class="field" style="grid-column:1/-1;">
+                  <label>Current Password</label>
+                  <input type="password" placeholder="Enter current password">
+                </div>
+                <div class="field">
+                  <label>New Password</label>
+                  <input type="password" placeholder="Min 8 characters" id="newPass">
+                </div>
+                <div class="field">
+                  <label>Confirm New Password</label>
+                  <input type="password" placeholder="Repeat new password" id="confirmPass">
+                </div>
+              </div>
+              <div style="margin-top:14px;">
+                <button class="btn-primary" onclick="changePassword()"><i class="bi bi-lock"></i> Update
+                  Password</button>
+              </div>
+              <!-- Password strength bar -->
+              <div style="margin-top:14px;" id="strengthWrap" class="hidden">
+                <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;">Password Strength
+                </div>
+                <div style="height:5px;background:var(--border);border-radius:10px;overflow:hidden;">
+                  <div id="strengthBar" style="height:100%;border-radius:10px;transition:.3s;width:0;"></div>
+                </div>
+                <div id="strengthLabel" style="font-size:11px;font-weight:600;margin-top:4px;"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-phone"></i> Two-Factor Authentication</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Enable 2FA</div>
+                  <div class="t-desc">Add an extra layer of security to your account via authenticator app</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="twofa" onchange="toggle2FA(this)"><span
+                    class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">SMS Verification</div>
+                  <div class="t-desc">Receive a code on +1 (123) 456-7890 when signing in</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-laptop"></i> Active Sessions</div>
+              <div class="session-item">
+                <div class="session-left">
+                  <div class="session-icon"><i class="bi bi-laptop"></i></div>
+                  <div>
+                    <div class="session-name">MacBook Pro — Chrome</div>
+                    <div class="session-meta">California, USA · Active now</div>
+                  </div>
+                </div>
+                <span class="session-badge current">Current</span>
+              </div>
+              <div class="session-item">
+                <div class="session-left">
+                  <div class="session-icon" style="background:var(--orange-bg);"><i class="bi bi-phone"
+                      style="color:var(--orange)"></i></div>
+                  <div>
+                    <div class="session-name">iPhone 15 — Safari</div>
+                    <div class="session-meta">California, USA · 2 hours ago</div>
+                  </div>
+                </div>
+                <button class="revoke-btn" onclick="revokeSession(this)">Revoke</button>
+              </div>
+              <div class="session-item">
+                <div class="session-left">
+                  <div class="session-icon" style="background:var(--purple-bg);"><i class="bi bi-display"
+                      style="color:var(--purple)"></i></div>
+                  <div>
+                    <div class="session-name">Windows PC — Firefox</div>
+                    <div class="session-meta">New York, USA · 3 days ago</div>
+                  </div>
+                </div>
+                <button class="revoke-btn" onclick="revokeSession(this)">Revoke</button>
+              </div>
+              <div style="margin-top:14px;">
+                <button class="btn-danger" onclick="revokeAll()"><i class="bi bi-shield-x"></i> Revoke All Other
+                  Sessions</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ═══ NOTIFICATIONS ═══ -->
+          <div class="settings-section" id="section-notifications">
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-bell-fill"></i> Email Notifications</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Leave Approval</div>
+                  <div class="t-desc">Get notified when your leave request is approved or rejected</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Payroll Processed</div>
+                  <div class="t-desc">Email when your salary is credited</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Task Assignments</div>
+                  <div class="t-desc">Notify when a new task is assigned to you</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Team Announcements</div>
+                  <div class="t-desc">Company-wide news and announcements</div>
+                </div>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-phone-vibrate"></i> Push Notifications</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Desktop Alerts</div>
+                  <div class="t-desc">Show browser push notifications when the app is open</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Mobile Push</div>
+                  <div class="t-desc">Receive alerts on your registered mobile device</div>
+                </div>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Digest Emails</div>
+                  <div class="t-desc">Weekly summary email every Monday at 9 AM</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ═══ APPEARANCE ═══ -->
+          <div class="settings-section" id="section-appearance">
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-palette2"></i> Theme</div>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <div class="theme-option selected" id="theme-light" onclick="setTheme('light')"
+                  style="padding:14px 22px;border-radius:10px;border:2px solid var(--brand);background:var(--brand-light);cursor:pointer;font-size:13px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:7px;transition:.15s;">
+                  <i class="bi bi-sun-fill"></i> Light
+                </div>
+                <div class="theme-option" id="theme-dark" onclick="setTheme('dark')"
+                  style="padding:14px 22px;border-radius:10px;border:2px solid var(--border);background:var(--bg);cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:7px;transition:.15s;">
+                  <i class="bi bi-moon-fill"></i> Dark
+                </div>
+                <div class="theme-option" id="theme-system" onclick="setTheme('system')"
+                  style="padding:14px 22px;border-radius:10px;border:2px solid var(--border);background:var(--bg);cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:7px;transition:.15s;">
+                  <i class="bi bi-circle-half"></i> System
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-layout-sidebar"></i> Display Preferences</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Compact Sidebar</div>
+                  <div class="t-desc">Show only icons in the sidebar to save space</div>
+                </div>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Animations</div>
+                  <div class="t-desc">Enable page transitions and micro-animations</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Dense Tables</div>
+                  <div class="t-desc">Reduce row height in data tables for more rows visible</div>
+                </div>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-translate"></i> Language &amp; Region</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Language</label>
+                  <select>
+                    <option selected>English (US)</option>
+                    <option>Hindi</option>
+                    <option>Gujarati</option>
+                    <option>Spanish</option>
+                    <option>French</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Timezone</label>
+                  <select>
+                    <option>UTC-8 (Pacific)</option>
+                    <option>UTC-5 (Eastern)</option>
+                    <option selected>UTC+5:30 (IST)</option>
+                    <option>UTC+0 (London)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Date Format</label>
+                  <select>
+                    <option selected>DD / MM / YYYY</option>
+                    <option>MM / DD / YYYY</option>
+                    <option>YYYY-MM-DD</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Currency</label>
+                  <select>
+                    <option selected>₹ INR</option>
+                    <option>$ USD</option>
+                    <option>€ EUR</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ═══ TEAM ═══ -->
+          <div class="settings-section" id="section-team">
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-people-fill"></i> Team Visibility</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Show in Team Directory</div>
+                  <div class="t-desc">Let other team members find your profile in the directory</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Show Availability Status</div>
+                  <div class="t-desc">Display your online/offline/busy status to teammates</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Allow Direct Messages</div>
+                  <div class="t-desc">Let any team member message you directly</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-calendar2-check"></i> Working Hours</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Work Start Time</label>
+                  <input type="time" value="09:00">
+                </div>
+                <div class="field">
+                  <label>Work End Time</label>
+                  <input type="time" value="18:00">
+                </div>
+                <div class="field" style="grid-column:1/-1;">
+                  <label>Working Days</label>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:2px;">
+                    <span id="day-Mon" class="day-chip active" onclick="toggleDay(this)">Mon</span>
+                    <span id="day-Tue" class="day-chip active" onclick="toggleDay(this)">Tue</span>
+                    <span id="day-Wed" class="day-chip active" onclick="toggleDay(this)">Wed</span>
+                    <span id="day-Thu" class="day-chip active" onclick="toggleDay(this)">Thu</span>
+                    <span id="day-Fri" class="day-chip active" onclick="toggleDay(this)">Fri</span>
+                    <span id="day-Sat" class="day-chip" onclick="toggleDay(this)">Sat</span>
+                    <span id="day-Sun" class="day-chip" onclick="toggleDay(this)">Sun</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ═══ PRIVACY ═══ -->
+          <div class="settings-section" id="section-privacy">
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-eye-slash-fill"></i> Profile Privacy</div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Show Email to Team</div>
+                  <div class="t-desc">Display your email address on your public profile</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Show Phone Number</div>
+                  <div class="t-desc">Display your phone number on your public profile</div>
+                </div>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Show Performance Stats</div>
+                  <div class="t-desc">Let managers and HR see your KPI and task data</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="t-label">Activity Tracking</div>
+                  <div class="t-desc">Allow the system to log your activity for analytics</div>
+                </div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title"><i class="bi bi-download"></i> Data Export</div>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.6;">Download a copy of all
+                your personal data stored in Emp Track — including profile, activity, payroll records, and leave
+                history.</p>
+              <div style="display:flex;gap:9px;">
+                <button class="btn-outline"
+                  onclick="showToast('info','<i class=\'bi bi-file-earmark-zip\'></i> Preparing your data export...')"><i
+                    class="bi bi-file-earmark-zip"></i> Export as ZIP</button>
+                <button class="btn-outline"
+                  onclick="showToast('info','<i class=\'bi bi-file-earmark-pdf\'></i> Generating PDF report...')"><i
+                    class="bi bi-file-earmark-pdf"></i> Export as PDF</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ═══ DANGER ZONE ═══ -->
+          <div class="settings-section" id="section-danger">
+
+            <div class="panel" style="border-color:#fca5a5;">
+              <div class="panel-title" style="color:var(--red);"><i class="bi bi-exclamation-triangle-fill"
+                  style="color:var(--red);"></i> Danger Zone</div>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;line-height:1.6;">These actions are
+                irreversible. Please proceed with caution.</p>
+
+              <div class="danger-box">
+                <div>
+                  <div class="dz-title">Deactivate Account</div>
+                  <div class="dz-desc">Temporarily disable your account. You can reactivate at any time.</div>
+                </div>
+                <button class="btn-danger" onclick="confirmAction('deactivate')"><i class="bi bi-pause-circle"></i>
+                  Deactivate</button>
+              </div>
+
+              <div class="danger-box" style="margin-top:10px;">
+                <div>
+                  <div class="dz-title">Delete Account</div>
+                  <div class="dz-desc">Permanently delete your account and all associated data. This cannot be undone.
+                  </div>
+                </div>
+                <button class="btn-danger" onclick="confirmAction('delete')"><i class="bi bi-trash3"></i> Delete
+                  Account</button>
+              </div>
+
+              <div class="danger-box" style="margin-top:10px;">
+                <div>
+                  <div class="dz-title">Reset All Settings</div>
+                  <div class="dz-desc">Restore all settings to their factory defaults.</div>
+                </div>
+                <button class="btn-danger" onclick="confirmAction('reset')"><i class="bi bi-arrow-counterclockwise"></i>
+                  Reset All</button>
+              </div>
+            </div>
+
+          </div>
+
+        </div><!-- end right -->
+      </div><!-- end settings-grid -->
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <style>
+    .day-chip {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: .15s;
+      user-select: none;
+    }
+
+    .day-chip.active {
+      background: var(--brand-light);
+      color: var(--brand);
+      border-color: #c7cbff;
+    }
+  </style>
+
+  <script>
+    // ── Section switcher ─────────────────────────────
+    function switchSection(el) {
+      document.querySelectorAll('.sn-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('section-' + el.dataset.section).classList.add('active');
+    }
+
+    // ── Save / Reset ─────────────────────────────────
+    async function saveAll() {
+      const fn = document.getElementById('profFirstName').value.trim();
+      const ln = document.getElementById('profLastName').value.trim();
+      const fullName = ln ? `${fn} ${ln}` : fn;
+
+      // Only personal info is usually editable by the user directly via API payload
+      const payload = {
+        name: fullName,
+        phone: document.getElementById('profPhone').value,
+        dob: document.getElementById('profDob').value,
+        address: document.getElementById('profAddress').value
+      };
+
+      try {
+        const res = await fetch('backend/api/employees/index.php?action=update', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('success', '<i class="bi bi-check-circle-fill"></i> Settings saved successfully!');
+          // Update local state
+          currentSettingsUser = { ...currentSettingsUser, ...payload };
+          localStorage.setItem('user', JSON.stringify(currentSettingsUser));
+          updateSettingsUI();
+        } else {
+          showToast('error', '<i class="bi bi-x-circle-fill"></i> ' + (data.message || 'Error updating profile.'));
+        }
+      } catch (e) {
+        showToast('error', '<i class="bi bi-x-circle-fill"></i> Server error.');
+      }
+    }
+    function resetAll() {
+      if (confirm('Reset all settings to defaults?')) {
+        showToast('info', '<i class="bi bi-arrow-counterclockwise"></i> Settings have been reset.');
+      }
+    }
+
+    // ── Password ─────────────────────────────────────
+    document.getElementById('newPass')?.addEventListener('input', function () {
+      const v = this.value;
+      const wrap = document.getElementById('strengthWrap');
+      const bar = document.getElementById('strengthBar');
+      const lbl = document.getElementById('strengthLabel');
+      if (!v) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      let score = 0;
+      if (v.length >= 8) score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      const levels = [
+        { w: '25%', color: '#ef4444', label: 'Weak' },
+        { w: '50%', color: '#f97316', label: 'Fair' },
+        { w: '75%', color: '#eab308', label: 'Good' },
+        { w: '100%', color: '#16a34a', label: 'Strong' },
+      ];
+      const lvl = levels[score - 1] || levels[0];
+      bar.style.width = lvl.w;
+      bar.style.background = lvl.color;
+      lbl.textContent = lvl.label;
+      lbl.style.color = lvl.color;
+    });
+
+    function changePassword() {
+      const np = document.getElementById('newPass').value;
+      const cp = document.getElementById('confirmPass').value;
+      if (!np || !cp) { showToast('error', '<i class="bi bi-x-circle-fill"></i> Please fill in all password fields.'); return; }
+      if (np !== cp) { showToast('error', '<i class="bi bi-x-circle-fill"></i> Passwords do not match.'); return; }
+      if (np.length < 8) { showToast('error', '<i class="bi bi-x-circle-fill"></i> Password must be at least 8 characters.'); return; }
+      showToast('success', '<i class="bi bi-lock-fill"></i> Password updated successfully!');
+      document.getElementById('newPass').value = '';
+      document.getElementById('confirmPass').value = '';
+      document.getElementById('strengthWrap').classList.add('hidden');
+    }
+
+    // ── 2FA ──────────────────────────────────────────
+    function toggle2FA(cb) {
+      showToast(cb.checked ? 'success' : 'info',
+        cb.checked
+          ? '<i class="bi bi-shield-check"></i> Two-factor authentication enabled!'
+          : '<i class="bi bi-shield-x"></i> Two-factor authentication disabled.');
+    }
+
+    // ── Sessions ─────────────────────────────────────
+    function revokeSession(btn) {
+      const item = btn.closest('.session-item');
+      const name = item.querySelector('.session-name').textContent;
+      if (confirm('Revoke session: ' + name + '?')) {
+        item.style.animation = 'toastOut .3s ease forwards';
+        setTimeout(() => item.remove(), 300);
+        showToast('success', '<i class="bi bi-shield-check"></i> Session revoked.');
+      }
+    }
+    function revokeAll() {
+      if (confirm('Revoke all other active sessions?')) {
+        document.querySelectorAll('.revoke-btn').forEach(btn => {
+          const item = btn.closest('.session-item');
+          item.style.animation = 'toastOut .3s ease forwards';
+          setTimeout(() => item.remove(), 300);
+        });
+        showToast('success', '<i class="bi bi-shield-check"></i> All other sessions revoked.');
+      }
+    }
+
+    // ── Theme ────────────────────────────────────────
+    function setTheme(t) {
+      document.querySelectorAll('.theme-option').forEach(o => {
+        o.style.borderColor = 'var(--border)';
+        o.style.background = 'var(--bg)';
+        o.style.color = 'var(--muted)';
+      });
+      const el = document.getElementById('theme-' + t);
+      el.style.borderColor = 'var(--brand)';
+      el.style.background = 'var(--brand-light)';
+      el.style.color = 'var(--brand)';
+      showToast('info', '<i class="bi bi-palette"></i> Theme set to <strong>' + t.charAt(0).toUpperCase() + t.slice(1) + '</strong>');
+    }
+
+    // ── Working days ─────────────────────────────────
+    function toggleDay(el) { el.classList.toggle('active'); }
+
+    // ── Danger zone ──────────────────────────────────
+    function confirmAction(action) {
+      const msgs = {
+        deactivate: 'Are you sure you want to deactivate your account?',
+        delete: '⚠️ This will PERMANENTLY DELETE your account and all data. Are you absolutely sure?',
+        reset: 'Reset ALL settings to factory defaults? This cannot be undone.'
+      };
+      const toasts = {
+        deactivate: ['info', '<i class="bi bi-pause-circle"></i> Account deactivated.'],
+        delete: ['error', '<i class="bi bi-trash3"></i> Account deletion requested.'],
+        reset: ['info', '<i class="bi bi-arrow-counterclockwise"></i> Settings reset to defaults.'],
+      };
+      if (confirm(msgs[action])) {
+        showToast(toasts[action][0], toasts[action][1]);
+      }
+    }
+
+    // ── Toast ─────────────────────────────────────────
+    function showToast(type, html) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast ' + type;
+      el.innerHTML = html;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.animation = 'toastOut .3s ease forwards';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    let currentSettingsUser = {};
+
+    function updateSettingsUI() {
+      const name = currentSettingsUser.name || 'User';
+      const split = name.split(' ');
+      const fName = split[0] || '';
+      const lName = split.slice(1).join(' ') || '';
+      const initials = name.substring(0, 2).toUpperCase();
+      const empId = currentSettingsUser.id || '---';
+
+      document.getElementById('topUid').textContent = 'ID: EMP-' + String(empId).padStart(3, '0');
+
+      const avatarEl = document.getElementById('topAvatar');
+      if (avatarEl) {
+        avatarEl.innerHTML = `<span style="font-weight:800;font-size:16px;color:var(--brand);margin-top:2px;">${initials}</span>`;
+      }
+
+      // Also try to update the big avatar in the profile section
+      const bigAvatars = document.querySelectorAll('.big-avatar');
+      bigAvatars.forEach(av => {
+        av.innerHTML = `<span style="font-weight:800;font-size:32px;color:var(--brand);margin-top:2px;">${initials}</span>`;
+      });
+
+      document.getElementById('profFirstName').value = fName;
+      document.getElementById('profLastName').value = lName;
+      document.getElementById('profEmail').value = currentSettingsUser.email || '';
+      document.getElementById('profPhone').value = currentSettingsUser.phone || '';
+      document.getElementById('profDob').value = currentSettingsUser.dob || '';
+      document.getElementById('profAddress').value = currentSettingsUser.address || '';
+
+      document.getElementById('workPosition').value = currentSettingsUser.position || 'N/A';
+      document.getElementById('workDept').value = currentSettingsUser.department || 'N/A';
+      document.getElementById('workType').value = currentSettingsUser.employment_type || 'N/A';
+    }
+
+    // ── Active nav on load ────────────────────────────
+    document.addEventListener('DOMContentLoaded', async () => {
+      const page = window.location.pathname.split('/').pop();
+      document.querySelectorAll('.nav-item').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === page);
+      });
+
+      try {
+        let local = JSON.parse(localStorage.getItem('user')) || {};
+        const sess = await fetch('backend/api/auth/session.php', { credentials: 'include' });
+        const sd = await sess.json();
+
+        if (sd.success && sd.user) {
+          currentSettingsUser = { ...local, ...sd.user, ...(sd.employee || {}) };
+
+          // Re-fetch fresh employee data just to be fully synced
+          const pRes = await fetch('backend/api/employees/index.php?action=get', { credentials: 'include' });
+          const pData = await pRes.json();
+          if (pData.success && pData.employee) {
+            currentSettingsUser = { ...currentSettingsUser, ...pData.employee };
+            localStorage.setItem('user', JSON.stringify(currentSettingsUser));
+          }
+        } else if (!local.id) {
+          window.location.href = 'login.html'; return;
+        } else {
+          currentSettingsUser = local;
+        }
+      } catch (e) {
+        let local = JSON.parse(localStorage.getItem('user'));
+        if (!local) { window.location.href = 'login.html'; return; }
+        currentSettingsUser = local;
+      }
+
+      updateSettingsUI();
+    });
+  </script>
+</body>
+
+</html>

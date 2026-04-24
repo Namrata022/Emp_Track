@@ -1,0 +1,140 @@
+/* Responsive Global fixes for Emp Track Modern Pages */
+
+/* Mobile Toggle Button */
+.mobile-nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.7rem;
+    color: var(--brand, #4a55e0);
+    cursor: pointer;
+    padding: 8px;
+    margin-right: 12px;
+    z-index: 2001;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.mobile-nav-toggle:hover {
+    background: var(--brand-light, #eef0ff);
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1999;
+    backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+@media (max-width: 1024px) {
+    .stat-row { 
+        grid-template-columns: repeat(2, 1fr) !important; 
+        gap: 12px !important;
+    }
+}
+
+@media (max-width: 850px) {
+    .mid-grid { 
+        grid-template-columns: 1fr !important; 
+    }
+    
+    .body-wrap {
+        position: relative;
+    }
+
+    .sidebar {
+        position: fixed !important;
+        left: -100% !important;
+        top: 70px !important;
+        bottom: 0 !important;
+        z-index: 2000 !important;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        box-shadow: 15px 0 35px rgba(0,0,0,0.15) !important;
+        width: 260px !important;
+        background: white !important;
+    }
+    
+    .sidebar.open { 
+        left: 0 !important; 
+    }
+    
+    .mobile-nav-toggle { 
+        display: block !important; 
+    }
+    
+    .h-logo { 
+        width: auto !important; 
+        min-width: auto !important; 
+        border: none !important; 
+        padding-right: 10px !important;
+    }
+    
+    .logo-ring {
+        width: 45px !important;
+        height: 45px !important;
+    }
+
+    .h-greeting { 
+        display: none !important; 
+    }
+    
+    .h-search { 
+        max-width: 180px !important; 
+        margin-left: auto !important;
+    }
+    
+    .content {
+        padding: 16px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .stat-row { 
+        grid-template-columns: 1fr !important; 
+    }
+    
+    .h-search { 
+        display: none !important; 
+    }
+    
+    .header { 
+        padding: 0 12px !important; 
+        gap: 8px !important;
+    }
+
+    .h-user {
+        margin-left: auto !important;
+    }
+
+    .stat-card {
+        padding: 12px !important;
+    }
+
+    /* Table Responsiveness */
+    .panel { 
+        overflow-x: auto !important; 
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    table { 
+        min-width: 650px !important; 
+    }
+
+    /* Grid layouts */
+    .form-row, .m-row {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Modal adjustments */
+    .modal-box {
+        width: 95% !important;
+        padding: 20px !important;
+    }
+}
